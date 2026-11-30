@@ -1,5 +1,7 @@
 import { ImageSourcePropType, StyleProp, ViewStyle } from "react-native";
 
+import type { IBuddyFaceLook } from "@/components/buddy";
+
 export type ILatLng = readonly [number, number];
 
 export interface IMapRegionBubble {
@@ -16,6 +18,8 @@ export interface IMapFriend {
 	position: ILatLng;
 	// Foto do perfil (sem ela, as iniciais de `name`)
 	image?: ImageSourcePropType;
+	// Bud dele (cor e acessórios): vai no lugar da foto
+	look?: IBuddyFaceLook | null;
 	name?: string;
 	label: string;
 }
@@ -31,6 +35,8 @@ export interface IRunMapProps {
 	me?: ILatLng | null;
 	// Foto do atleta no lugar do ponto branco (correndo com a equipe)
 	meImage?: ImageSourcePropType;
+	// Bud do atleta (cor e acessórios) na bolinha dele, no lugar da foto
+	meLook?: IBuddyFaceLook | null;
 	regions?: readonly IMapRegionBubble[];
 	friends?: readonly IMapFriend[];
 	// Corrida em grupo: por onde passou quem vai na frente (outra cor)

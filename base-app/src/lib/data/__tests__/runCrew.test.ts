@@ -1,5 +1,5 @@
 import { fitCrewLines, layoutCrewPins, pinAnchors } from "../crewArt";
-import { buildRunCrew } from "../runCrew";
+import { buildRunCrew, isOwnerPin } from "../runCrew";
 import { ICrewRunner } from "../useRunCrew";
 
 const PATH: [number, number][] = [
@@ -18,20 +18,47 @@ const runner = (over: Partial<ICrewRunner>): ICrewRunner => ({
 	km: 0,
 	seconds: 0,
 	shape: [],
+	look: null,
 	...over,
 });
 
 describe("buildRunCrew", () => {
-	it("sozinho: o próprio percurso com a sua foto redonda na chegada", () => {
+	it("sozinho: o próprio percurso com a sua bolinha (do dono) na chegada", () => {
 		const crew = buildRunCrew({ name: "Wesley", photo: "w.jpg", route: PATH }, []);
 		expect(crew.route).toBe(PATH);
 		expect(crew.lines).toEqual([{ points: PATH, isOwner: true }]);
-		expect(crew.crew).toEqual([{ image: { uri: "w.jpg" }, name: "Wesley", line: 0, at: 1 }]);
+		expect(crew.crew).toEqual([
+			{ image: { uri: "w.jpg" }, name: "Wesley", line: 0, at: 1, isOwner: true },
+		]);
 	});
 
-	it("sozinho e sem foto de perfil: só o percurso", () => {
+	it("sozinho e sem foto de perfil: a bolinha continua (o Bud vai nela)", () => {
 		const crew = buildRunCrew({ name: "Wesley", photo: null, route: PATH }, []);
-		expect(crew.crew).toEqual([]);
+		expect(crew.crew).toEqual([
+			{ image: undefined, name: "Wesley", line: 0, at: 1, isOwner: true },
+		]);
+	});
+
+	it("cada um que correu leva o próprio Bud para a bolinha", () => {
+		const look = { color: "azul" as const, accessories: ["fone" as const] };
+		const crew = buildRunCrew({ name: "Wesley", photo: null, route: PATH }, [
+			runner({ name: "Wesley", isOwner: true, shape: PATH }),
+			runner({ name: "Dutra", photo: "m.jpg", shape: PATH, look }),
+		]);
+		expect(crew.crew[0]?.look).toBeUndefined();
+		expect(crew.crew[1]?.look).toEqual(look);
+	});
+
+	it("marca qual bolinha é a do dono, também em posts antigos", () => {
+		const lines = [
+			{ points: PATH, isOwner: false },
+			{ points: PATH, isOwner: true },
+		];
+		expect(isOwnerPin({ name: "A", at: 1, isOwner: true }, { size: 3 })).toBe(true);
+		expect(isOwnerPin({ name: "A", at: 1 }, { size: 1 })).toBe(true);
+		expect(isOwnerPin({ name: "A", at: 1, line: 1 }, { size: 2, lines })).toBe(true);
+		expect(isOwnerPin({ name: "B", at: 1, line: 0 }, { size: 2, lines })).toBe(false);
+		expect(isOwnerPin({ name: "C", at: 1, line: -1 }, { size: 2, lines })).toBe(false);
 	});
 
 	it("em grupo: o percurso de cada um e a foto de todos, mesmo de quem andou pouco", () => {

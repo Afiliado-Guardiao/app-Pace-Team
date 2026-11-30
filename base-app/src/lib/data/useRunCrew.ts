@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
+import { IShareLook, toShareLook } from "@/lib/buddy/shareLook";
 import { avatarUrlOf, getRunCrew, ICrewRunnerRow } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 
@@ -17,6 +18,8 @@ export interface ICrewRunner {
 	seconds: number;
 	// Desenho do percurso (graus relativos ao ponto comum de todos)
 	shape: [number, number][];
+	// Bud dele (cor e acessórios) para a bolinha do percurso
+	look?: IShareLook | null;
 }
 
 interface IUseRunCrewReturn {
@@ -37,6 +40,7 @@ export const toCrewRunner = (r: ICrewRunnerRow): ICrewRunner => ({
 	km: r.meters / 1000,
 	seconds: r.seconds,
 	shape: r.shape,
+	look: toShareLook(r.look),
 });
 
 // Todos que correram junto numa corrida (uma fonte só para compartilhar,

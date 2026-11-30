@@ -1,14 +1,21 @@
 import React from "react";
 import { Image, ImageSourcePropType, Text, View } from "react-native";
 
+import { BuddyFace } from "@/components/buddy";
 import { ITheme, useTheme } from "@/theme";
+import type { IShareLook } from "@/lib/buddy";
 
-interface IStoryPinProps {
+interface IStoryPinWho {
 	// Sem foto: a inicial do nome
 	image?: ImageSourcePropType;
+	// Dono da corrida: o Bud dele (cor e acessórios) no lugar da foto
+	look?: IShareLook;
 	name: string;
 	// "Wesley · 1,2 km", embaixo do ponto
 	label?: string;
+}
+
+interface IStoryPinAt {
 	// Ponta do alfinete no percurso
 	x: number;
 	y: number;
@@ -17,6 +24,11 @@ interface IStoryPinProps {
 	// Ponto no percurso, quando a foto foi afastada para o lado
 	dotX?: number;
 	dotY?: number;
+}
+
+interface IStoryPinProps {
+	who: IStoryPinWho;
+	at: IStoryPinAt;
 	radius?: number;
 }
 
@@ -115,33 +127,31 @@ const createStoryPinStyles = (
 	};
 };
 
-// Alfinete com foto de quem correu junto, como o avatarPin do canvas.
-export const StoryPin: React.FC<IStoryPinProps> = ({
-	image,
-	name,
-	label,
-	x,
-	y,
-	labelAbove = false,
-	dotX,
-	dotY,
-	radius = 54,
-}) => {
+// Alfinete de quem correu junto, como o avatarPin do canvas: o dono com o
+// Bud dele, os colegas com a foto (sem foto, a inicial).
+export const StoryPin: React.FC<IStoryPinProps> = ({ who, at, radius = 54 }) => {
 	const { theme } = useTheme();
-	const dot: [number, number] = [dotX ?? x, dotY ?? y];
-	const styles = createStoryPinStyles(theme, { x, y, radius, labelAbove, dot });
+	const dot: [number, number] = [at.dotX ?? at.x, at.dotY ?? at.y];
+	const styles = createStoryPinStyles(theme, {
+		x: at.x,
+		y: at.y,
+		radius,
+		labelAbove: at.labelAbove ?? false,
+		dot,
+	});
+	const photo = who.image ? (
+		<Image source={who.image} style={styles.photo} />
+	) : (
+		<Text style={styles.initial}>{who.name.charAt(0).toUpperCase()}</Text>
+	);
 
 	return (
 		<>
 			<View style={styles.ring} />
 			<View style={styles.arrow} />
-			{image ? (
-				<Image source={image} style={styles.photo} />
-			) : (
-				<Text style={styles.initial}>{name.charAt(0).toUpperCase()}</Text>
-			)}
+			{who.look ? <BuddyFace look={who.look} size={radius * 2} style={styles.photo} /> : photo}
 			<View style={styles.dot} />
-			{label ? <Text style={styles.label}>{label}</Text> : null}
+			{who.label ? <Text style={styles.label}>{who.label}</Text> : null}
 		</>
 	);
 };

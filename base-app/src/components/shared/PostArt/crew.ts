@@ -4,6 +4,7 @@ import {
 	fitCrewLines,
 	ICrewLine,
 	IRunCrewPin,
+	isOwnerPin,
 	layoutCrewPins,
 	linePath,
 	pinAnchors,
@@ -31,6 +32,7 @@ export interface IPostCrewPin {
 	x: number;
 	y: number;
 	labelAbove: boolean;
+	isOwner: boolean;
 }
 
 export interface IPostCrewArt {
@@ -79,6 +81,7 @@ export const postCrewArt = (track: {
 			x: placed[i]?.x ?? 50,
 			y: ((placed[i]?.y ?? 70) / 140) * 100,
 			labelAbove: placed[i]?.labelAbove ?? false,
+			isOwner: isOwnerPin(pin, { size: crew.length, lines: track.lines }),
 		})),
 	};
 };

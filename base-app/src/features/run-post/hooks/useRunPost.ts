@@ -5,7 +5,7 @@ import { CameraType, CameraView, useCameraPermissions } from "expo-camera";
 import { useRouter } from "expo-router";
 
 import { IPostArtLayers } from "@/components/shared/PostArt";
-import { toShareLook, useBuddyLook } from "@/lib/buddy";
+import { useShareLook } from "@/lib/buddy";
 import { routeShape, toStoredCrew, useMyTeam, usePostActions } from "@/lib/data";
 import { pickFromGallery } from "@/lib/media";
 import { useRunStore } from "@/lib/run";
@@ -51,9 +51,9 @@ export const useRunPost = () => {
 		? { name: myTeam.name, rank: myTeam.position, isUp: true, logoUrl: myTeam.logoUrl }
 		: null;
 	const track = usePostTrack();
-	// Quem usa acessório pago do Buddy Studio: o Bud vai junto no post (topo)
-	const look = useBuddyLook();
-	const shown = { ...layers, bud: toShareLook(look) };
+	// O Bud do atleta (grátis ou do Studio) vai junto no post, na bolinha dele
+	const look = useShareLook();
+	const shown = { ...layers, bud: look };
 
 	// No iPhone abre direto na câmera ao vivo quando há permissão
 	useEffect(() => {

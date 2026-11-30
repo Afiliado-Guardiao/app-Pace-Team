@@ -12,6 +12,8 @@ export interface ICrewRunnerRow {
 	meters: number;
 	seconds: number;
 	shape: [number, number][];
+	// Bud de cada um (cor e acessórios), para a bolinha do percurso
+	look?: unknown;
 }
 
 const isPoint = (value: unknown): value is [number, number] =>

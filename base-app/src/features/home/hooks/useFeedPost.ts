@@ -11,7 +11,7 @@ import {
 	withTiming,
 } from "react-native-reanimated";
 
-import { useBuddyLive } from "@/lib/buddy";
+import { toShareLook, useBuddyLive } from "@/lib/buddy";
 import { buildRunCrew, fromStoredCrew, IRunCrewPin, usePostActions } from "@/lib/data";
 import { formatKm, IFeedPost } from "@/lib/pace";
 import { LEGAL_URLS } from "@/constants/legal";
@@ -98,13 +98,20 @@ export const useFeedPost = (post: IFeedPost): IUseFeedPostReturn => {
 		const route = post.art?.route;
 		const runners = post.art?.runners ?? [];
 		if (runners.length > 0) {
-			const owner = { name: post.name, photo: post.avatarUrl ?? null, route: route ?? [] };
+			const owner = {
+				name: post.name,
+				photo: post.avatarUrl ?? null,
+				route: route ?? [],
+				look: toShareLook(post.art?.layers.bud),
+			};
 			return buildRunCrew(owner, runners);
 		}
 		if (!route) return undefined;
 		const stored = post.art?.crew ?? [];
-		const author: IRunCrewPin[] = post.avatarUrl
-			? [{ image: { uri: post.avatarUrl }, name: post.name, at: 1 }]
+		// Sem alfinetes guardados: o do autor (com o Bud dele, ou a foto)
+		const hasAuthorPin = Boolean(post.avatarUrl) || Boolean(post.art?.layers.bud);
+		const author: IRunCrewPin[] = hasAuthorPin
+			? [{ image: post.avatarUrl ? { uri: post.avatarUrl } : undefined, name: post.name, at: 1 }]
 			: [];
 		return { route, crew: stored.length > 0 ? fromStoredCrew(stored) : author };
 	}, [post.art, post.avatarUrl, post.name]);

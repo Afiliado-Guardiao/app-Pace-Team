@@ -113,6 +113,8 @@ export interface IFeedRow {
 	seconds: number;
 	km: number;
 	layers: { route: boolean; stats: boolean; badge: boolean; bud?: unknown };
+	// Bud do autor hoje (posts antigos não guardaram o Bud no post)
+	authorLook?: unknown;
 	caption: string;
 	createdAt: string;
 	likes: number;

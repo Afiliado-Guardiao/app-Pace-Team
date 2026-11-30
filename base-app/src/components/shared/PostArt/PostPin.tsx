@@ -1,25 +1,20 @@
 import React from "react";
 import { Image, ImageSourcePropType, Text, View } from "react-native";
 
+import { BuddyFace } from "@/components/buddy";
 import { ITheme, useTheme } from "@/theme";
 
+import type { IArtPin } from "./pins";
+
 interface IPostPinProps {
-	// Sem foto: a inicial do nome
-	image?: ImageSourcePropType;
-	name: string;
-	// "Wesley · 1,2 km", embaixo da foto
-	label?: string;
-	// Posição da ponta do alfinete em % da arte
-	x: number;
-	y: number;
-	// Nome em cima da foto (quando embaixo cobriria outro)
-	labelAbove?: boolean;
+	// Foto (ou Bud do dono), nome e onde fica a ponta (em % da arte)
+	pin: IArtPin;
 	cqw: number;
 }
 
 const createPostPinStyles = (
 	theme: ITheme,
-	{ x, y, cqw, labelAbove }: Pick<IPostPinProps, "x" | "y" | "cqw" | "labelAbove">,
+	{ x, y, cqw, labelAbove }: Pick<IArtPin, "x" | "y" | "labelAbove"> & { cqw: number },
 ) => {
 	const { colors } = theme.pace;
 	const size = 9 * cqw;
@@ -41,6 +36,7 @@ const createPostPinStyles = (
 			backgroundColor: colors.ink.white,
 		},
 		photo: { width: "100%" as const, height: "100%" as const, borderRadius: size / 2 },
+		budSize: size - 1.4 * cqw,
 		initial: {
 			width: "100%" as const,
 			height: "100%" as const,
@@ -79,18 +75,39 @@ const createPostPinStyles = (
 	};
 };
 
-// Alfinete com a foto de quem correu junto, sobre o percurso da arte.
-export const PostPin: React.FC<IPostPinProps> = ({ image, name, label, x, y, labelAbove, cqw }) => {
+// Sem Bud: a foto ou, sem foto, a inicial do nome
+const PinPhoto: React.FC<{
+	image?: ImageSourcePropType;
+	name: string;
+	styles: IPinPhotoStyles;
+}> = ({ image, name, styles }) =>
+	image ? (
+		<Image source={image} style={styles.photo} />
+	) : (
+		<Text style={styles.initial}>{name.charAt(0).toUpperCase()}</Text>
+	);
+
+type IPinPhotoStyles = Pick<ReturnType<typeof createPostPinStyles>, "photo" | "initial">;
+
+// Alfinete de quem correu junto, sobre o percurso da arte: o dono com o Bud
+// dele (cor e acessórios), os colegas com a foto.
+export const PostPin: React.FC<IPostPinProps> = ({ pin, cqw }) => {
 	const { theme } = useTheme();
-	const styles = createPostPinStyles(theme, { x, y, cqw, labelAbove });
+	const { image, name, label, look } = pin;
+	const styles = createPostPinStyles(theme, {
+		x: pin.x,
+		y: pin.y,
+		cqw,
+		labelAbove: pin.labelAbove,
+	});
 
 	return (
 		<View style={styles.root} pointerEvents="none">
 			<View style={styles.disc}>
-				{image ? (
-					<Image source={image} style={styles.photo} />
+				{look ? (
+					<BuddyFace look={look} size={styles.budSize} />
 				) : (
-					<Text style={styles.initial}>{name.charAt(0).toUpperCase()}</Text>
+					<PinPhoto image={image} name={name} styles={styles} />
 				)}
 			</View>
 			<View style={styles.arrow} />

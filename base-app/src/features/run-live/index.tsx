@@ -46,6 +46,7 @@ export const RunLiveScreen: React.FC = () => {
 				route={live.route}
 				me={live.me}
 				meImage={live.meImage}
+				meLook={live.meLook}
 				friends={live.friends}
 				leaderTrail={live.leaderTrail}
 				showMe

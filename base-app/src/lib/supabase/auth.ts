@@ -1,8 +1,9 @@
-import { User } from "@supabase/supabase-js";
+import { isAuthRetryableFetchError, User } from "@supabase/supabase-js";
 
 import { useStore } from "@/store";
 
 import { supabase } from "./client";
+import { rememberedUser, rememberUser } from "./offlineUser";
 import { claimTeamHandoff, startTeamHandoff } from "./teamHandoff";
 import { ITeamHandoff } from "./teamHandoff.types";
 import { IUser, ProfileRow } from "./types";
@@ -26,15 +27,16 @@ function mapUser(authUser: User, profile: ProfileRow): IUser {
 	};
 }
 
-// Retorna o usuário logado (não-anônimo) com os dados do profile, ou null.
-export async function getCurrentUser(): Promise<IUser | null> {
+// O usuário logado (não-anônimo) com os dados do profile; null = ninguém
+// logado; undefined = não deu para conferir (sem internet).
+async function fetchUser(): Promise<IUser | null | undefined> {
 	const {
 		data: { session },
+		error: sessionError,
 	} = await supabase.auth.getSession();
-
-	if (!session || session.user.is_anonymous === true) {
-		return null;
-	}
+	// Login vencido e sem internet para renovar: o login continua no aparelho
+	if (sessionError) return isAuthRetryableFetchError(sessionError) ? undefined : null;
+	if (!session || session.user.is_anonymous === true) return null;
 
 	const { data: profile, error } = await supabase
 		.from("profiles")
@@ -42,29 +44,47 @@ export async function getCurrentUser(): Promise<IUser | null> {
 		.eq("id", session.user.id)
 		.maybeSingle();
 
-	if (error || !profile) {
-		return null;
-	}
+	if (error) return undefined;
+	return profile ? mapUser(session.user, profile) : null;
+}
 
-	return mapUser(session.user, profile);
+// Retorna o usuário logado (não-anônimo) com os dados do profile, ou null.
+export async function getCurrentUser(): Promise<IUser | null> {
+	return (await fetchUser()) ?? null;
 }
 
 // Sincroniza o store Zustand com o estado de autenticação atual do Supabase.
+// Sem internet, o atleta segue logado com os dados guardados no aparelho
+// (corridas salvas, equipe e perfil abrem; o resto volta com a conexão).
 export async function syncAuthState(): Promise<void> {
-	const user = await getCurrentUser();
+	const user = await fetchUser().catch(() => undefined);
+	if (user === undefined) {
+		await restoreOfflineUser();
+		return;
+	}
+	void rememberUser(user);
 	useStore.getState().setUser(user);
 }
 
+// Sem resposta do servidor: entra com o atleta guardado no aparelho (se o
+// app ainda não tem ninguém logado)
+export async function restoreOfflineUser(): Promise<void> {
+	if (useStore.getState().user) return;
+	const user = await rememberedUser();
+	if (user && !useStore.getState().user) useStore.getState().setUser(user);
+}
+
 // Garante que existe uma sessão (anônima, se necessário) para o onboarding.
+// Sem internet não trava a abertura: o login guardado continua valendo.
 export async function ensureSession(): Promise<void> {
 	const {
 		data: { session },
+		error,
 	} = await supabase.auth.getSession();
 
-	if (!session) {
-		const { error } = await supabase.auth.signInAnonymously();
-		if (error) throw error;
-	}
+	if (session || (error && isAuthRetryableFetchError(error))) return;
+	const { error: anonError } = await supabase.auth.signInAnonymously();
+	if (anonError && !isAuthRetryableFetchError(anonError)) throw anonError;
 }
 
 // Assina mudanças de autenticação. Retorna a subscription para cleanup.

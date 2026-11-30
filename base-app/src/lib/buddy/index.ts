@@ -18,3 +18,4 @@ export { useBuddyLook } from "./useBuddyLook";
 export type { IBuddyMood } from "./useBuddyMood";
 export { useBuddyMood } from "./useBuddyMood";
 export { useBuddyPresence } from "./useBuddyPresence";
+export { useShareLook } from "./useShareLook";

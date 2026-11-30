@@ -1,6 +1,6 @@
 import React from "react";
 
-import { fitCrewLines, IArtPoint, layoutCrewPins, pinAnchors } from "@/lib/data";
+import { fitCrewLines, IArtPoint, isOwnerPin, layoutCrewPins, pinAnchors } from "@/lib/data";
 
 import { STORY } from "../../constants";
 import { projectRoute } from "../../utils/storyRoute";
@@ -47,7 +47,7 @@ const anchorsOf = (run: IStoryRun, box: IStoryCrewProps["box"]): IArtPoint[] => 
 	);
 };
 
-// Foto de cada um que correu junto no fim do percurso dele, com o nome e
+// Bud do atleta e a foto de cada colega no fim do percurso de cada um, com o nome e
 // quanto correu; foto e nome nunca cobrem os de outro
 export const StoryCrew: React.FC<IStoryCrewProps> = ({ box, run, radius = 54 }) => {
 	const crew = run.crew.slice(0, MAX_PINS);
@@ -63,6 +63,11 @@ export const StoryCrew: React.FC<IStoryCrewProps> = ({ box, run, radius = 54 }) 
 		hasLabel: crew.map((p) => Boolean(p.label)),
 		bounds: { minX: EDGE, maxX: STORY.width - EDGE },
 	});
+	// Todo mundo vai com o próprio Bud; o dono, com o visual de agora
+	const looks = crew.map((pin) => {
+		const isOwner = isOwnerPin(pin, { size: crew.length, lines: run.lines });
+		return (isOwner ? run.look : null) ?? pin.look;
+	});
 
 	return (
 		<>
@@ -70,14 +75,14 @@ export const StoryCrew: React.FC<IStoryCrewProps> = ({ box, run, radius = 54 }) 
 			{[...crew.entries()].reverse().map(([i, pin]) => (
 				<StoryPin
 					key={`${pin.name}-${String(i)}`}
-					image={pin.image}
-					name={pin.name}
-					label={pin.label}
-					x={placed[i]?.x ?? 0}
-					y={placed[i]?.y ?? 0}
-					labelAbove={placed[i]?.labelAbove}
-					dotX={placed[i]?.anchorX}
-					dotY={placed[i]?.anchorY}
+					who={{ image: pin.image, look: looks[i], name: pin.name, label: pin.label }}
+					at={{
+						x: placed[i]?.x ?? 0,
+						y: placed[i]?.y ?? 0,
+						labelAbove: placed[i]?.labelAbove,
+						dotX: placed[i]?.anchorX,
+						dotY: placed[i]?.anchorY,
+					}}
 					radius={radius}
 				/>
 			))}

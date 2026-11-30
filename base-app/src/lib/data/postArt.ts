@@ -1,3 +1,5 @@
+import { toShareLook } from "@/lib/buddy/shareLook";
+
 import type { IRunCrewPin } from "./runCrew";
 
 type IPoint = readonly [number, number];
@@ -9,6 +11,9 @@ export interface IStoredCrewPin {
 	label?: string;
 	at: number;
 	line?: number;
+	// Dono da corrida e o Bud de cada um (vai no lugar da foto)
+	isOwner?: boolean;
+	look?: unknown;
 }
 
 // O banco aceita até 600 pontos no desenho do post
@@ -42,6 +47,8 @@ export const toStoredCrew = (crew: readonly IRunCrewPin[]): IStoredCrewPin[] =>
 		...(pin.label ? { label: pin.label } : {}),
 		at: pin.at,
 		...(pin.line === undefined ? {} : { line: pin.line }),
+		...(pin.isOwner ? { isOwner: true } : {}),
+		...(pin.look ? { look: pin.look } : {}),
 	}));
 
 export const fromStoredCrew = (crew: readonly IStoredCrewPin[]): IRunCrewPin[] =>
@@ -51,4 +58,6 @@ export const fromStoredCrew = (crew: readonly IStoredCrewPin[]): IRunCrewPin[] =
 		label: pin.label,
 		at: pin.at,
 		line: pin.line,
+		isOwner: pin.isOwner,
+		look: toShareLook(pin.look) ?? undefined,
 	}));

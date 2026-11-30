@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useRouter } from "expo-router";
 
+import { useShareLook } from "@/lib/buddy";
 import { runPayload, useSaveRun, useTeamLive } from "@/lib/data";
 import { formatDistance, formatKm, ONLINE } from "@/lib/pace";
 import { elapsedSeconds, stopTracking, useGpsStore, useRunStore } from "@/lib/run";
@@ -50,6 +51,7 @@ export const useRunLive = () => {
 	);
 	const km = meters / 1000;
 	const myPhoto = useStore((s) => s.user?.avatarUrl ?? null);
+	const meLook = useShareLook();
 
 	// Correndo com a equipe: a foto de cada colega anda no mapa, ao vivo
 	const live = useTeamLive({
@@ -66,6 +68,8 @@ export const useRunLive = () => {
 				id: m.id,
 				position: m.position,
 				image: m.avatarUrl ? { uri: m.avatarUrl } : undefined,
+				// O Bud do colega na bolinha dele (sem Bud, a foto)
+				look: m.look,
 				name: m.name,
 				label: `${m.name.split(" ")[0] ?? m.name} · ${formatDistance(m.meters / 1000)}`,
 			}));
@@ -103,8 +107,10 @@ export const useRunLive = () => {
 		km,
 		route,
 		me,
-		// A sua foto redonda anda no mapa (sozinho ou com a equipe)
+		// A sua bolinha anda no mapa (sozinho ou com a equipe): o seu Bud,
+		// com a cor e os acessórios que ele está usando
 		meImage: myPhoto ? { uri: myPhoto } : undefined,
+		meLook,
 		friends,
 		// Rastro de quem vai na frente na corrida em grupo (outra cor)
 		leaderTrail: live.leaderTrail,

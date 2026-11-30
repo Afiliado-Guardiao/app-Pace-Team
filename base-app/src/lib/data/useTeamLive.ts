@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { useQuery } from "@tanstack/react-query";
 
+import { IShareLook, toShareLook } from "@/lib/buddy/shareLook";
 import {
 	avatarUrlOf,
 	clearLivePosition,
@@ -20,6 +21,8 @@ export interface ILiveMate {
 	avatarUrl: string | null;
 	position: readonly [number, number];
 	meters: number;
+	// Bud dele (cor e acessórios): vai na bolinha do mapa
+	look: IShareLook | null;
 }
 
 interface IUseTeamLiveOptions {
@@ -46,6 +49,7 @@ const toMate = (p: ILivePosition): ILiveMate => ({
 	avatarUrl: p.avatarPath ? avatarUrlOf(p.avatarPath) : null,
 	position: [p.lat, p.lng],
 	meters: p.meters ?? 0,
+	look: toShareLook(p.look),
 });
 
 const NO_TRAIL: readonly (readonly [number, number])[] = [];

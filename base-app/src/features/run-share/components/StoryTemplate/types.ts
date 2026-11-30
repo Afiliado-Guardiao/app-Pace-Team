@@ -1,3 +1,4 @@
+import type { IShareLook } from "@/lib/buddy";
 import { ICrewLine, IRunCrewPin } from "@/lib/data";
 
 export type IStoryPoint = readonly [number, number];
@@ -31,6 +32,8 @@ export interface IStoryRun {
 	team: IStoryTeam | null;
 	// Quem correu junto (você e os colegas): foto, nome e km no traçado
 	crew: IRunCrewPin[];
+	// Bud do atleta (cor e acessórios): vai na bolinha dele no percurso
+	look: IShareLook | null;
 	// Integrantes por km na semana (modelo "Integrantes")
 	members: IStoryMember[];
 }

@@ -1,5 +1,7 @@
 import { ImageSourcePropType } from "react-native";
 
+import type { IShareLook } from "@/lib/buddy/shareLook";
+
 export type IRunStatus = "valid" | "pending" | "invalid";
 
 export interface IAthlete {
@@ -73,7 +75,8 @@ export interface IOnlineFriend {
 export interface IFeedPostArt {
 	seconds: number;
 	km: number;
-	layers: { route: boolean; stats: boolean; badge: boolean };
+	// bud = Bud de quem postou (vai na bolinha dele no percurso)
+	layers: { route: boolean; stats: boolean; badge: boolean; bud?: unknown };
 	// Desenho do percurso (posts reais); sem ele, o traçado de exemplo da prévia
 	route?: readonly (readonly [number, number])[];
 	// Fotos redondas no percurso (foto, nome e "Nome · km · ritmo")
@@ -94,6 +97,8 @@ export interface IFeedCrewRunner {
 	km: number;
 	seconds: number;
 	shape: [number, number][];
+	// Bud dele (cor e acessórios) para a bolinha do percurso
+	look?: IShareLook | null;
 }
 
 export interface IFeedPost {

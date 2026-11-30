@@ -10,12 +10,43 @@ import {
 } from "@expo-google-fonts/inter";
 
 import { paceFontAssets } from "@/theme/pace/fonts";
-import { ensureSession, onAuthChange, syncAuthState } from "@/lib/supabase";
+import { queryClient, restoreQueryCache } from "@/lib/react-query";
+import { ensureSession, onAuthChange, restoreOfflineUser, syncAuthState } from "@/lib/supabase";
 import { useStore } from "@/store";
 import { initializeI18n } from "@/i18n";
 import { IS_PREVIEW } from "@/constants/preview";
 
 void SplashScreen.preventAutoHideAsync();
+
+// Sem internet, o login vencido fica até 30 s tentando renovar: a abertura
+// espera no máximo isso e entra com o atleta guardado no aparelho (quando a
+// conexão voltar, o login renova sozinho e tudo atualiza)
+const BOOT_WAIT_MS = 4000;
+
+const startSession = async (): Promise<void> => {
+	// Garante uma sessão anônima para o onboarding pré-cadastro.
+	await ensureSession();
+	await syncAuthState();
+};
+
+const startSessionWithin = async (ms: number): Promise<void> => {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const late = new Promise<"late">((resolve) => {
+		timer = setTimeout(() => {
+			resolve("late");
+		}, ms);
+	});
+	// Depois do prazo, segue em segundo plano (erro aí não derruba o app)
+	const session = startSession();
+	const result = await Promise.race([session, late]);
+	clearTimeout(timer);
+	if (result === "late") {
+		session.catch(() => undefined);
+		await restoreOfflineUser();
+		return;
+	}
+	await session;
+};
 
 export const useAppInitialization = (): {
 	isReady: boolean;
@@ -49,9 +80,9 @@ export const useAppInitialization = (): {
 				await initializeI18n();
 				// Prévia por link: sem servidor (o link bloqueia chamadas externas)
 				if (IS_PREVIEW) return;
-				// Garante uma sessão anônima para o onboarding pré-cadastro.
-				await ensureSession();
-				await syncAuthState();
+				// Corridas, equipe e perfil guardados: abrem mesmo sem internet
+				await restoreQueryCache(queryClient);
+				await startSessionWithin(BOOT_WAIT_MS);
 			} catch (err) {
 				setError(err as Error);
 			} finally {

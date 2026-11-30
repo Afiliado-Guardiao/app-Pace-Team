@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+import { useShareLook } from "@/lib/buddy";
 import { IRunCrewPin, ITeamView, useLastRunCrew, useMyTeam, useTeamOnline } from "@/lib/data";
 import { MEMBERS, MY_TEAM } from "@/lib/pace";
 import { ROUTE, useRunStore } from "@/lib/run";
@@ -34,6 +35,7 @@ const DEMO_RUN: IStoryRun = {
 	team: { name: MY_TEAM.name, initials: initialsOf(MY_TEAM.name), rank: MY_TEAM.rank, isUp: true },
 	lines: [{ points: ROUTE, isOwner: true }],
 	crew: [],
+	look: null,
 	members: MEMBERS.map((m) => ({ name: m.name, km: m.km, isYou: Boolean(m.you) })),
 };
 
@@ -58,6 +60,8 @@ export const useStoryRun = (): IUseStoryRunReturn => {
 	const { team } = useMyTeam();
 	const { mates } = useTeamOnline();
 	const together = useLastRunCrew();
+	// Bud que o atleta está usando agora (grátis ou do Buddy Studio)
+	const look = useShareLook();
 
 	return useMemo(() => {
 		if (IS_PREVIEW) {
@@ -82,6 +86,7 @@ export const useStoryRun = (): IUseStoryRunReturn => {
 				lines: together.lines,
 				team: storyTeam(team),
 				crew: together.crew,
+				look,
 				members: (team?.members ?? []).map((m) => ({
 					name: m.name,
 					km: m.km,
@@ -89,5 +94,5 @@ export const useStoryRun = (): IUseStoryRunReturn => {
 				})),
 			},
 		};
-	}, [lastResult, team, mates, together]);
+	}, [lastResult, team, mates, together, look]);
 };

@@ -29,6 +29,7 @@ export const RunMap: React.FC<IRunMapProps> = ({
 	showMe = false,
 	me,
 	meImage,
+	meLook,
 	regions,
 	friends,
 	leaderTrail,
@@ -55,6 +56,13 @@ export const RunMap: React.FC<IRunMapProps> = ({
 	);
 	const hasRoute = showRoute && map.drawn.length > 1;
 	const isFinished = showRoute && progress >= 1 && !showMe;
+	// O atleta: o Bud dele (ou a foto) com "Você"; sem nenhum, o ponto branco
+	const hasBadge = Boolean(meLook ?? meImage);
+	const mePin = hasBadge ? (
+		<FriendPin image={meImage} look={meLook} name="Você" label="Você" />
+	) : (
+		<MePin />
+	);
 
 	return (
 		<View
@@ -135,9 +143,9 @@ export const RunMap: React.FC<IRunMapProps> = ({
 					identifier="me"
 					at={showMe || showRoute ? map.mePosition : null}
 					hiddenAt={map.home}
-					anchorY={meImage ? PHOTO_ANCHOR : undefined}
+					anchorY={hasBadge ? PHOTO_ANCHOR : undefined}
 				>
-					{meImage ? <FriendPin image={meImage} name="Você" label="Você" /> : <MePin />}
+					{mePin}
 				</MapPin>
 				{padSlots(friends, friendSlots).map((f, i) => (
 					<MapPin
@@ -147,7 +155,12 @@ export const RunMap: React.FC<IRunMapProps> = ({
 						hiddenAt={map.home}
 						anchorY={PHOTO_ANCHOR}
 					>
-						<FriendPin image={f?.image} name={f?.name ?? f?.label ?? ""} label={f?.label ?? ""} />
+						<FriendPin
+							image={f?.image}
+							look={f?.look}
+							name={f?.name ?? f?.label ?? ""}
+							label={f?.label ?? ""}
+						/>
 					</MapPin>
 				))}
 				{regions?.map((r, i) => (

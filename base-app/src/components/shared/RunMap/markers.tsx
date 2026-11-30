@@ -1,6 +1,7 @@
 import React from "react";
 import { Image, ImageSourcePropType, Text, View } from "react-native";
 
+import { BuddyFace, IBuddyFaceLook } from "@/components/buddy";
 import { Avatar } from "@/components/pace";
 import { useTheme } from "@/theme";
 
@@ -28,21 +29,28 @@ export const MePin: React.FC = () => {
 	);
 };
 
-// Colega no mapa: foto do perfil (ou as iniciais, sem foto) e o rótulo
-export const FriendPin: React.FC<{ image?: ImageSourcePropType; name: string; label: string }> = ({
-	image,
-	name,
-	label,
-}) => {
+interface IFriendPinProps {
+	image?: ImageSourcePropType;
+	// O próprio atleta: o Bud dele no lugar da foto
+	look?: IBuddyFaceLook | null;
+	name: string;
+	label: string;
+}
+
+// Colega no mapa: foto do perfil (ou as iniciais, sem foto) e o rótulo; o
+// atleta aparece com o Bud dele
+export const FriendPin: React.FC<IFriendPinProps> = ({ image, look, name, label }) => {
 	const { theme } = useTheme();
 	const styles = createRunMapStyles(theme);
+	const size = styles.friendPhoto.width as number;
+	const photo = image ? (
+		<Image source={image} style={styles.friendPhoto} />
+	) : (
+		<Avatar name={name} size={size} ring />
+	);
 	return (
 		<View style={styles.friend}>
-			{image ? (
-				<Image source={image} style={styles.friendPhoto} />
-			) : (
-				<Avatar name={name} size={styles.friendPhoto.width as number} ring />
-			)}
+			{look ? <BuddyFace look={look} size={size} style={styles.friendPhoto} /> : photo}
 			<View style={styles.friendLabel}>
 				<Text style={styles.friendText}>{label}</Text>
 			</View>

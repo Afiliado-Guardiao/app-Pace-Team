@@ -131,7 +131,8 @@ export const toFeedPost = (row: IFeedRow): IFeedPost => ({
 	art: {
 		seconds: row.seconds,
 		km: row.km,
-		layers: row.layers,
+		// O Bud do autor vai na bolinha dele (o do post ou, nos antigos, o de hoje)
+		layers: { ...row.layers, bud: row.layers.bud ?? row.authorLook },
 		route: row.route ?? [],
 		crew: row.crew ?? [],
 		runners: cleanCrew(row.runCrew).map(toCrewRunner),

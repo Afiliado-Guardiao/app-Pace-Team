@@ -45,6 +45,8 @@ export interface ILivePosition {
 	meters?: number;
 	trail?: [number, number][];
 	at: string;
+	// Bud do colega (cor e acessórios), para a bolinha dele no mapa
+	look?: unknown;
 }
 
 const isPoint = (value: unknown): value is [number, number] =>

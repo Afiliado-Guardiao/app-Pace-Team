@@ -5,11 +5,13 @@ import Svg, { Path } from "react-native-svg";
 
 import { GradientLayers, useLayoutSize } from "@/components/pace";
 import { useTheme } from "@/theme";
+import { toShareLook } from "@/lib/buddy";
 import type { ICrewLine, IRunCrewPin } from "@/lib/data";
-import { CREW, formatDistance, formatDurationText, formatPace, MY_TEAM } from "@/lib/pace";
+import { formatDistance, formatDurationText, formatPace, MY_TEAM } from "@/lib/pace";
 import { IS_PREVIEW } from "@/constants/preview";
 
 import { IPostCrewPath, postCrewArt } from "./crew";
+import { artPins } from "./pins";
 import { PostLogo } from "./PostLogo";
 import { PostPin } from "./PostPin";
 import { PostTeamBadge } from "./PostTeamBadge";
@@ -29,7 +31,7 @@ export interface IPostArtLayers {
 	route: boolean;
 	stats: boolean;
 	badge: boolean;
-	// Visual do Bud (Buddy Studio) de quem postou, sentado em cima do logo
+	// Visual do Bud de quem postou: vai na bolinha dele no percurso
 	bud?: unknown;
 }
 
@@ -59,40 +61,6 @@ const ALL_LAYERS: IPostArtLayers = { route: true, stats: true, badge: true };
 const DEFAULT_TEAM: IPostArtTeam | null = IS_PREVIEW
 	? { name: MY_TEAM.name, rank: MY_TEAM.rank, isUp: true }
 	: null;
-const PINS: IArtPin[] = IS_PREVIEW
-	? [
-			{ image: CREW[0], name: "", x: 33, y: 49.5 },
-			{ image: CREW[1], name: "", x: 63, y: 44 },
-		]
-	: [];
-const MAX_PINS = 3;
-// Sem percurso desenhado (ninguém andou): as fotos ficam no meio da arte
-const CENTER = [50, 64] as const;
-// Duas fotos no mesmo lugar ficam lado a lado (em % da largura)
-const NEAR = 4;
-const SPREAD = 12;
-
-interface IArtPin {
-	image?: ImageSourcePropType;
-	name: string;
-	label?: string;
-	x: number;
-	y: number;
-	labelAbove?: boolean;
-}
-
-const placePins = (
-	crew: readonly IRunCrewPin[],
-	at: (fraction: number) => readonly [number, number],
-): IArtPin[] => {
-	const placed: (readonly [number, number])[] = [];
-	return crew.slice(0, MAX_PINS).map((pin) => {
-		const [x, y] = at(pin.at);
-		const crowd = placed.filter(([px, py]) => Math.abs(px - x) < NEAR && Math.abs(py - y) < NEAR);
-		placed.push([x, y]);
-		return { image: pin.image, name: pin.name, label: pin.label, x: x + crowd.length * SPREAD, y };
-	});
-};
 const COPY = { distance: "Distância", pace: "Pace", time: "Tempo" } as const;
 
 // Foto da corrida com a marca PACE TEAM: métricas, percurso, equipe e logo.
@@ -116,8 +84,7 @@ export const PostArt: React.FC<IPostArtProps> = ({
 		: null;
 	const real = track && !crewArt ? postTrack(track.route) : null;
 	const paths: IPostCrewPath[] = crewArt?.paths ?? [{ d: real ? real.d : ROUTE_D, isOwner: true }];
-	const legacyPins = track ? placePins(track.crew, real ? real.at : () => CENTER) : PINS;
-	const pins: IArtPin[] = crewArt?.pins ?? legacyPins;
+	const pins = artPins({ track, real, look: toShareLook(layers.bud) });
 	// Corrida real sem percurso gravado: sem traçado (nada de desenho de exemplo)
 	const hasRoute = layers.route && (crewArt !== null || real !== null || !track);
 	const hasPins = layers.route && pins.length > 0;
@@ -174,16 +141,7 @@ export const PostArt: React.FC<IPostArtProps> = ({
 					) : null}
 					{hasPins
 						? pins.map((pin) => (
-								<PostPin
-									key={`${pin.name}-${String(pin.x)}`}
-									image={pin.image}
-									name={pin.name}
-									label={pin.label}
-									x={pin.x}
-									y={pin.y}
-									labelAbove={pin.labelAbove}
-									cqw={cqw}
-								/>
+								<PostPin key={`${pin.name}-${String(pin.x)}`} pin={pin} cqw={cqw} />
 							))
 						: null}
 					{layers.badge && team ? (
@@ -195,7 +153,7 @@ export const PostArt: React.FC<IPostArtProps> = ({
 							cqw={cqw}
 						/>
 					) : null}
-					<PostLogo cqw={cqw} boxHeight={size.height} bud={layers.bud} logoStyle={styles.logo} />
+					<PostLogo cqw={cqw} logoStyle={styles.logo} />
 				</>
 			) : null}
 		</View>
