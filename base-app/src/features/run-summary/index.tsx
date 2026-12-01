@@ -16,6 +16,7 @@ import { RouteCompareCard } from "@/components/shared/RouteCompareCard";
 import { RunMap } from "@/components/shared/RunMap";
 import { useTheme } from "@/theme";
 import { formatDistance } from "@/lib/pace";
+import { useReviewAfterRun } from "@/lib/review";
 
 import { GroupRunDetail } from "./components/GroupRunDetail";
 import { PointsCard } from "./components/PointsCard";
@@ -38,6 +39,8 @@ export const RunSummaryScreen: React.FC<IRunSummaryScreenProps> = ({ variant }) 
 	const insets = useSafeAreaInsets();
 	const { size, onLayout } = useLayoutSize();
 	const run = useRunSummary(variant);
+	// Corrida que acabou de terminar: a janelinha de avaliação da Apple
+	useReviewAfterRun(variant !== "detail");
 	const compare = useSummaryCompare(run);
 	const styles = createRunSummaryStyles(theme, insets);
 	const halfway = formatDistance(run.km / 2);

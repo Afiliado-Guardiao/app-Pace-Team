@@ -98,6 +98,11 @@ jest.mock("react-native-view-shot", () => ({
 	captureRef: jest.fn(() => Promise.resolve("file:///story.png")),
 }));
 
+jest.mock("expo-store-review", () => ({
+	hasAction: jest.fn(() => Promise.resolve(false)),
+	requestReview: jest.fn(() => Promise.resolve()),
+}));
+
 jest.mock("expo-sharing", () => ({
 	isAvailableAsync: jest.fn(() => Promise.resolve(true)),
 	shareAsync: jest.fn(() => Promise.resolve()),
