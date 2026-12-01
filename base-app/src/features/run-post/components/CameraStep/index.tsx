@@ -41,6 +41,7 @@ export const CameraStep: React.FC<ICameraStepProps> = ({ post }) => {
 							<PostArt
 								seconds={post.run.seconds}
 								km={post.run.km}
+								layers={post.layers}
 								team={post.team}
 								track={post.track}
 							/>
@@ -51,6 +52,7 @@ export const CameraStep: React.FC<ICameraStepProps> = ({ post }) => {
 						image={post.image}
 						seconds={post.run.seconds}
 						km={post.run.km}
+						layers={post.layers}
 						team={post.team}
 						track={post.track}
 					/>

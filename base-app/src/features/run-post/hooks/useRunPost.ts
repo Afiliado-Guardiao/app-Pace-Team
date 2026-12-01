@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ImageSourcePropType, Platform } from "react-native";
 
 import { CameraType, CameraView, useCameraPermissions } from "expo-camera";
@@ -53,7 +53,7 @@ export const useRunPost = () => {
 	const track = usePostTrack();
 	// O Bud do atleta (grátis ou do Studio) vai junto no post, na bolinha dele
 	const look = useShareLook();
-	const shown = { ...layers, bud: look };
+	const shown = useMemo(() => ({ ...layers, bud: look }), [layers, look]);
 
 	// No iPhone abre direto na câmera ao vivo quando há permissão
 	useEffect(() => {
