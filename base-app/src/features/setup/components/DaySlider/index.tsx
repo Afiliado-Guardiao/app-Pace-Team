@@ -3,6 +3,7 @@ import { View } from "react-native";
 
 import { ITheme, useTheme } from "@/theme";
 
+import { SETUP_COPY } from "../../constants";
 import { useDaySlider } from "../../hooks/useDaySlider";
 import { pctWidth } from "../../utils/pct";
 
@@ -57,7 +58,7 @@ export const DaySlider: React.FC<IDaySliderProps> = ({ value, max, onChange }) =
 			onResponderGrant={slider.onTouch}
 			onResponderMove={slider.onTouch}
 			accessibilityRole="adjustable"
-			accessibilityLabel="Dias sem correr"
+			accessibilityLabel={SETUP_COPY.careDays}
 			testID="setup-days-slider"
 		>
 			<View style={styles.track} pointerEvents="none" />

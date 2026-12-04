@@ -6,6 +6,7 @@ import Animated from "react-native-reanimated";
 import { useTheme } from "@/theme";
 
 import { staggerDelay, useEntrance } from "../../animations";
+import { PACE_UI_COPY } from "../../constants";
 import { Avatar } from "../../core/Avatar";
 import { CountUp } from "../../core/CountUp";
 import { Icon } from "../../core/Icon";
@@ -66,7 +67,7 @@ export const RankRow: React.FC<IRankRowProps> = ({
 							</Text>
 							{isYou ? (
 								<View style={styles.youTag}>
-									<Text style={styles.youText}>VOCÊ</Text>
+									<Text style={styles.youText}>{PACE_UI_COPY.you}</Text>
 								</View>
 							) : null}
 						</View>
@@ -75,7 +76,7 @@ export const RankRow: React.FC<IRankRowProps> = ({
 					<View style={styles.right}>
 						<Text style={styles.points}>
 							<CountUp value={points} delay={delay} />
-							<Text style={styles.pointsUnit}> pts</Text>
+							<Text style={styles.pointsUnit}>{PACE_UI_COPY.pointsUnit}</Text>
 						</Text>
 						<View style={styles.delta}>
 							<Animated.View style={deltaEntrance}>

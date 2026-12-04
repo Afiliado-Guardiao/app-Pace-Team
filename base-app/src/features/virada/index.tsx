@@ -73,7 +73,7 @@ export const ViradaScreen: React.FC = () => {
 					onBack={virada.goBack}
 					right={{
 						icon: "bell",
-						label: "Notificações",
+						label: VIRADA_COPY.notifications,
 						badge: virada.hasNotifications,
 						onPress: virada.goNotifications,
 					}}

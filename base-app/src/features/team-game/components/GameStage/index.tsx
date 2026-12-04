@@ -39,7 +39,7 @@ export const GameStage: React.FC<IGameStageProps> = ({ s }) => {
 	const showResult = useGameResultStore((st) => st.show);
 	if (!game) return null;
 	// Só o primeiro nome cabe no anel
-	const names = game.players.map((p) => (p.isYou ? "Você" : (p.name.split(" ")[0] ?? p.name)));
+	const names = game.players.map((p) => (p.isYou ? C.you : (p.name.split(" ")[0] ?? p.name)));
 	const last = wheel.latest;
 	const showFell =
 		phase === "spinning" && wheel.hit !== null && last?.km != null && last.pace != null;
@@ -59,7 +59,7 @@ export const GameStage: React.FC<IGameStageProps> = ({ s }) => {
 			{showFell ? (
 				<GameBanner
 					lead={C.fell}
-					name={`${last.isYou ? "Você" : last.name} ${C.runs}`}
+					name={last.isYou ? C.youRun : `${last.name} ${C.runs}`}
 					task={{ km: last.km ?? 0, pace: last.pace ?? 0 }}
 				/>
 			) : null}

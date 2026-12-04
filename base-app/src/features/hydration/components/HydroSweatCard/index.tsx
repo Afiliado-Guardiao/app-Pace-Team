@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { Button, GlassCard } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 import { ISweatTest, sweatRateOf } from "@/lib/hydration";
+import { decimalMark } from "@/i18n";
 
 import { HYDRO_COPY as C } from "../../constants";
 
@@ -44,7 +45,7 @@ const createHydroSweatCardStyles = (theme: ITheme) => {
 	};
 };
 
-const lph = (v: number): string => `${v.toFixed(2).replace(".", ",")} L`;
+const lph = (v: number): string => `${v.toFixed(2).replace(".", decimalMark())} L`;
 const date = (t: number): string => {
 	const d = new Date(t);
 	return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;

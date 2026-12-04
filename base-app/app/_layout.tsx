@@ -11,11 +11,14 @@ import { AppProviders } from "@/components/core/AppProviders";
 import { BootSplash } from "@/components/core/BootSplash";
 import { ErrorBoundary } from "@/components/core/ErrorBoundary";
 import { useAppInitialization } from "@/lib/hooks/useAppInitialization";
+import { useLocaleKey } from "@/i18n";
 
 const rootStyle = { flex: 1 };
 
 export default function RootLayout() {
 	const { isReady, error, onLayoutRootView } = useAppInitialization();
+	// Trocar a língua desenha o app de novo, já traduzido
+	const locale = useLocaleKey();
 
 	if (error) {
 		throw error;
@@ -30,7 +33,7 @@ export default function RootLayout() {
 			<ErrorBoundary>
 				<AppProviders>
 					<KeyboardProvider>
-						<Slot />
+						<Slot key={locale} />
 						<BootSplash />
 					</KeyboardProvider>
 				</AppProviders>

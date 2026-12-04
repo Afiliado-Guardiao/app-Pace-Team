@@ -1,0 +1,33 @@
+{
+	"title": "Accueil",
+	"welcome": "Bienvenue dans l'app",
+	"greeting": {
+		"morning": "Bonjour, {{name}} !",
+		"afternoon": "Bon après-midi, {{name}} !",
+		"evening": "Bonsoir, {{name}} !",
+		"morningNoName": "Bonjour !",
+		"afternoonNoName": "Bon après-midi !",
+		"eveningNoName": "Bonsoir !"
+	},
+	"yourData": {
+		"title": "Vos données",
+		"email": "E-mail",
+		"birthday": "Date de naissance",
+		"memberSince": "Membre depuis",
+		"notProvided": "Non renseigné"
+	},
+	"starter": {
+		"title": "Votre point de départ",
+		"subtitle": "Voici la base de votre app. Commencez à construire à partir d'ici."
+	},
+	"referralPrompt": {
+		"title": "Quelqu'un vous a parrainé ?",
+		"message": "Si quelqu'un vous a parrainé, saisissez le code. (Facultatif)",
+		"confirmLabel": "Oui, j'ai un code",
+		"skipLabel": "Passer",
+		"inputTitle": "Code de parrainage",
+		"inputPlaceholder": "ex. : ABC123",
+		"applied": "Code appliqué avec succès",
+		"errorInvalid": "Code invalide"
+	}
+}

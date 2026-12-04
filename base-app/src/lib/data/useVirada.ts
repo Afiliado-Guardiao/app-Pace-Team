@@ -5,6 +5,7 @@ import { getVirada } from "@/lib/supabase";
 import { useStore } from "@/store";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { DATA_COPY } from "./copy";
 import { DATA_KEYS } from "./keys";
 import { IViradaRankRow, IViradaView, toViradaView } from "./viradaView";
 
@@ -50,7 +51,7 @@ const demoView = (state: keyof typeof VIRADA): IViradaView => {
 		team: { name: MY_TEAM.name, city: DEMO_US.city },
 		rival: { name: RIVAL.name, city: RIVAL.city },
 		move: isDone
-			? `Agora em ${String(scenario.pos)}º`
+			? DATA_COPY.nowAt(scenario.pos)
 			: `${String(scenario.pos)}º → ${String(scenario.rivalPos)}º`,
 		rows: [{ ...leader, delta: 0, position: 2 }, ...(isDone ? [us, rival] : [rival, us])],
 		week: { us: WEEK.us, them: WEEK.them },

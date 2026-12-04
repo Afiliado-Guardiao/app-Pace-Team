@@ -24,7 +24,7 @@ interface IUseHistoryGamesReturn {
 const toEntry = (g: IGamePoints): IGameEntry => {
 	const goal =
 		g.km != null && g.pace != null
-			? `${C.gameGoal} ${String(g.km)} km em até ${formatDuration(g.km * g.pace)}`
+			? C.gameGoalText(C.gameGoal, g.km, formatDuration(g.km * g.pace))
 			: "";
 	return {
 		id: g.gameId,

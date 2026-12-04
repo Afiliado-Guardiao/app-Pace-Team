@@ -1,3 +1,7 @@
+import { localize } from "@/i18n";
+
+import { MEDALS_TRANSLATIONS } from "./medals.translations";
+
 // Medalhas individuais (ids iguais aos de athlete_medals no banco) e o que
 // libera cada uma. Cores: tokens usados nas telas de Desafios e Perfil.
 export type IMedalColor = "rankGold" | "orange400" | "orange300";
@@ -11,7 +15,8 @@ export interface IMedal {
 	rule: string;
 }
 
-export const MEDALS: readonly IMedal[] = [
+// Textos em português (base); as outras línguas ficam em medals.translations.ts
+export const MEDALS_PT: readonly IMedal[] = [
 	{
 		id: "top5",
 		icon: "medal",
@@ -49,6 +54,8 @@ export const MEDALS: readonly IMedal[] = [
 		rule: "Bater o recorde de 5 km",
 	},
 ];
+
+export const MEDALS = localize(MEDALS_PT, MEDALS_TRANSLATIONS);
 
 // Prévia por link: as medalhas acesas do design (Perfil e "Desbloqueadas")
 export const DEMO_MEDAL_IDS: readonly IMedal["id"][] = [

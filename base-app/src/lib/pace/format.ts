@@ -1,3 +1,5 @@
+import { decimalMark } from "@/i18n";
+
 // Formatação no padrão brasileiro do PACE TEAM: vírgula decimal, ponto de
 // milhar, ritmo 5'12" e tempos 45:25 / 1:24:30.
 
@@ -27,7 +29,7 @@ export const formatPace = (secondsPerKm: number): string => {
 
 // 10.583 → "10,58"
 export const formatKm = (km: number, decimals = 2): string =>
-	km.toFixed(decimals).replace(".", ",");
+	km.toFixed(decimals).replace(".", decimalMark());
 
 // 2140 → "2.140"
 // (à mão: o toLocaleString do iPhone nem sempre tem o português)
@@ -36,7 +38,7 @@ export const formatPoints = (points: number): string =>
 
 // km/h com uma casa: 11,7
 export const formatSpeed = (km: number, seconds: number): string =>
-	(seconds > 0 ? km / (seconds / 3600) : 0).toFixed(1).replace(".", ",");
+	(seconds > 0 ? km / (seconds / 3600) : 0).toFixed(1).replace(".", decimalMark());
 
 // Tempo curto da arte do post: 1610 s → "26m 50s" · 5070 s → "1h 24m"
 export const formatDurationShort = (totalSeconds: number): string => {

@@ -137,7 +137,7 @@ export const WeekHero: React.FC<IWeekHeroProps> = ({ week, hero, onOpenTeam, onO
 						lineA={HOME_COPY.pointsA}
 						lineB={HOME_COPY.pointsB}
 						value={week.points}
-						unit="pts"
+						unit={HOME_COPY.ptsUnit.trim()}
 						onPress={() => {
 							pointsHint.done();
 							onOpenPoints();

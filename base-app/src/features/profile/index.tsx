@@ -12,6 +12,7 @@ import {
 	SectionHeader,
 	Sheet,
 } from "@/components/pace";
+import { LanguageFlag } from "@/components/shared/LanguageFlag";
 import { RunRow } from "@/components/shared/RunRow";
 import { SwipeToDelete } from "@/components/shared/SwipeToDelete";
 import { ITheme, useTheme } from "@/theme";
@@ -26,7 +27,7 @@ import { ProfileHeader } from "./components/ProfileHeader";
 import { ProfileTotals } from "./components/ProfileTotals";
 import { StatsCard } from "./components/StatsCard";
 import { SubscriptionSection } from "./components/SubscriptionSection";
-import { NO_RUNS, PROFILE_COPY } from "./constants";
+import { PROFILE_COPY } from "./constants";
 import { useDeleteAccount } from "./hooks/useDeleteAccount";
 import { useEditProfile } from "./hooks/useEditProfile";
 import { usePrivacy } from "./hooks/usePrivacy";
@@ -68,6 +69,7 @@ export const ProfileScreen: React.FC = () => {
 						onPress={profile.openBuddy}
 						testID="profile-buddy"
 					/>
+					<LanguageFlag />
 					<IconButton
 						icon="shield"
 						label={PROFILE_COPY.privacy}
@@ -104,7 +106,9 @@ export const ProfileScreen: React.FC = () => {
 					onAction={profile.openHistory}
 				/>
 				<View style={styles.runs}>
-					{profile.recentRuns.length ? null : <InfoNote icon="footprints">{NO_RUNS}</InfoNote>}
+					{profile.recentRuns.length ? null : (
+						<InfoNote icon="footprints">{PROFILE_COPY.noRuns}</InfoNote>
+					)}
 					{profile.recentRuns.map((run, i) => (
 						<SwipeToDelete
 							key={run.id}

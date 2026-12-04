@@ -8,6 +8,8 @@ import { IMyInvite } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 import { ROUTES } from "@/constants/routes";
 
+import { SETUP_COPY } from "../constants";
+
 interface IUseStepTeamReturn {
 	mode: "choose" | "join";
 	code: string;
@@ -33,7 +35,7 @@ export const useStepTeam = (showToast: (t: IFloatingToastData) => void): IUseSte
 	const [code, setCodeState] = useState("");
 
 	const fail = (error: unknown) => {
-		showToast({ tone: "danger", title: "Equipe", message: teamErrorMessage(error) });
+		showToast({ tone: "danger", title: SETUP_COPY.teamError, message: teamErrorMessage(error) });
 	};
 
 	return {

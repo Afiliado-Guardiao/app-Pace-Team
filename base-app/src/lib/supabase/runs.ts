@@ -15,7 +15,12 @@ export interface ISavedRun {
 	source?: "app" | "watch";
 	// Média de batimentos (só corridas do relógio que medem)
 	avgHr?: number | null;
+	// "treadmill" = esteira (sem GPS); proof = tem a foto do painel
+	place?: IRunPlace;
+	proof?: boolean;
 }
+
+export type IRunPlace = "street" | "treadmill";
 
 export interface ISaveRunPayload {
 	mode: string;
@@ -23,13 +28,17 @@ export interface ISaveRunPayload {
 	km: number;
 	finishedAt: number;
 	route: readonly (readonly [number, number])[];
+	// Esteira só com o iPhone: estimativa pelos passos e a foto do painel
+	place?: IRunPlace;
+	estimatedKm?: number;
+	proofPath?: string | null;
 }
 
 // Percurso guardado com no máximo ~400 pontos (o suficiente para o desenho)
 const MAX_ROUTE_POINTS = 400;
 const COORD_DECIMALS = 5;
 const RUN_COLUMNS =
-	"id, started_at, duration_s, distance_m, status, points, route, mode, source, avg_hr";
+	"id, started_at, duration_s, distance_m, status, points, route, mode, source, avg_hr, place, proof_path";
 
 const simplify = (route: ISaveRunPayload["route"]): [number, number][] => {
 	const step = Math.max(1, Math.ceil(route.length / MAX_ROUTE_POINTS));
@@ -52,6 +61,8 @@ const toSavedRun = (row: {
 	mode?: string;
 	source?: "app" | "watch";
 	avg_hr?: number | null;
+	place?: string | null;
+	proof_path?: string | null;
 }): ISavedRun => ({
 	id: row.id,
 	startedAt: row.started_at,
@@ -63,6 +74,8 @@ const toSavedRun = (row: {
 	mode: row.mode,
 	source: row.source ?? "app",
 	avgHr: row.avg_hr ?? null,
+	place: row.place === "treadmill" ? "treadmill" : "street",
+	proof: Boolean(row.proof_path),
 });
 
 // Salva a corrida; o banco valida (ritmo humano, mínimos) e calcula os pontos.
@@ -78,6 +91,10 @@ export async function saveRun(payload: ISaveRunPayload): Promise<ISavedRun> {
 			duration_s: Math.round(payload.seconds),
 			distance_m: Math.round(payload.km * 10000) / 10,
 			route: simplify(payload.route),
+			place: payload.place ?? "street",
+			estimated_m:
+				payload.estimatedKm === undefined ? null : Math.round(payload.estimatedKm * 1000),
+			proof_path: payload.proofPath ?? null,
 		})
 		.select(RUN_COLUMNS)
 		.single();
@@ -94,6 +111,8 @@ export interface IWatchRunPayload {
 	route: readonly (readonly [number, number])[];
 	avgHr: number | null;
 	deviceName: string | null;
+	// Treino indoor do relógio = esteira (o relógio mede a distância)
+	place?: IRunPlace;
 }
 
 // Já está no PACE TEAM: a mesma corrida (código do app Saúde) ou uma corrida
@@ -117,6 +136,7 @@ export async function importWatchRun(run: IWatchRunPayload): Promise<ISavedRun |
 			route: simplify(run.route),
 			avg_hr: run.avgHr,
 			device_name: run.deviceName,
+			place: run.place ?? "street",
 		})
 		.select(RUN_COLUMNS)
 		.single();

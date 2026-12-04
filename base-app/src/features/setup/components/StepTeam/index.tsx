@@ -91,7 +91,7 @@ export const StepTeam: React.FC<IStepTeamProps> = ({ team, onSolo }) => {
 						<Text style={styles.label}>{`${C.teamInvites}: ${inv.teamName}`}</Text>
 						<Text
 							style={styles.optSub}
-						>{`${inv.city} · ${String(inv.members)} de ${String(inv.size)}`}</Text>
+						>{`${inv.city} · ${C.teamOf(String(inv.members), String(inv.size))}`}</Text>
 						<View style={styles.row}>
 							<View style={styles.half}>
 								<Button

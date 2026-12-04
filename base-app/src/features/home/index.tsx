@@ -9,6 +9,7 @@ import {
 	ScreenScroll,
 	Toast,
 } from "@/components/pace";
+import { LanguageFlag } from "@/components/shared/LanguageFlag";
 import { ITheme, useTheme } from "@/theme";
 import { PHOTOS } from "@/lib/pace";
 
@@ -65,7 +66,7 @@ export const HomeScreen: React.FC = () => {
 					<Pressable
 						onPress={home.openProfile}
 						accessibilityRole="button"
-						accessibilityLabel="Perfil"
+						accessibilityLabel={HOME_COPY.profile}
 					>
 						<Avatar name={home.userName} src={home.avatarUrl} size={AVATAR} />
 					</Pressable>
@@ -73,6 +74,7 @@ export const HomeScreen: React.FC = () => {
 						<Text style={styles.name}>{home.userName}</Text>
 						<Text style={styles.greeting}>{HOME_COPY.greeting}</Text>
 					</View>
+					<LanguageFlag size={AVATAR} />
 					<IconButton
 						icon="bell"
 						badge={home.hasNotifications}

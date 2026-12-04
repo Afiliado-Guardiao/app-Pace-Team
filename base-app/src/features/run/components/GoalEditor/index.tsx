@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { ITheme, useTheme } from "@/theme";
 import { formatPace } from "@/lib/pace";
 import { IRunGoal } from "@/lib/run";
+import { decimalMark } from "@/i18n";
 
 import { RUN_COPY } from "../../constants";
 import { parseKm, parseMinutes, parsePace, useGoalEditor } from "../../hooks/useGoalEditor";
@@ -36,7 +37,7 @@ export const GoalEditor: React.FC<IGoalEditorProps> = ({ goal, onChange }) => {
 	const { theme } = useTheme();
 	const styles = createGoalEditorStyles(theme);
 	const editor = useGoalEditor(goal, onChange);
-	const km = goal.km.toFixed(1).replace(".", ",");
+	const km = goal.km.toFixed(1).replace(".", decimalMark());
 	const minutes = formatMinutes(goal.min);
 	const pace = formatPace(goal.pace);
 

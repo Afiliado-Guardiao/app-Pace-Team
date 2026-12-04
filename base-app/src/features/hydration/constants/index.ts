@@ -1,4 +1,9 @@
-export const HYDRO_COPY = {
+import { localize } from "@/i18n";
+
+import { DAY_LETTERS_TRANSLATIONS, HYDRO_TRANSLATIONS } from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const HYDRO_PT = {
 	title: "PACE HYDRATION",
 	todayLabel: "Hoje",
 	of: (target: string) => `de cerca de ${target}`,
@@ -74,7 +79,19 @@ export const HYDRO_COPY = {
 	disclaimer:
 		"PACE HYDRATION faz acompanhamento e estimativas de hidratação, não diagnóstico nem tratamento. Não force beber além da sede. Em caso de dúvida, procure um profissional de saúde.",
 	saved: "Registrado",
+	// Complemento de cada registro (o de "day" fica sem nada)
+	kinds: {
+		pre: " · antes da corrida",
+		during: " · durante a corrida",
+		post: " · reposição",
+	},
+	ageValue: (age: string) => `${age} anos`,
+	// Botões − e + do horário (leitor de tela)
+	hourEarlier: (label: string) => `${label}: uma hora antes`,
+	hourLater: (label: string) => `${label}: uma hora depois`,
 } as const;
+
+export const HYDRO_COPY = localize(HYDRO_PT, HYDRO_TRANSLATIONS);
 
 // Copos rápidos (ml)
 export const QUICK_ML = [150, 250, 350, 500] as const;
@@ -87,4 +104,6 @@ export const EVERY_OPTIONS = [
 // Lembretes só entre 7h e 22h
 export const HOURS = { min: 7, max: 22 } as const;
 
-export const DAY_LETTERS = ["D", "S", "T", "Q", "Q", "S", "S"] as const;
+export const DAY_LETTERS_PT = ["D", "S", "T", "Q", "Q", "S", "S"] as const;
+
+export const DAY_LETTERS = localize(DAY_LETTERS_PT, DAY_LETTERS_TRANSLATIONS);

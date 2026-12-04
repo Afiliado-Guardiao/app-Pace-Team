@@ -76,20 +76,21 @@ const statusOf = (p: ITeamGamePlayer, game: ITeamGameStatus, isHidden: boolean):
 	return p.status;
 };
 
-const LABELS: Record<IStatusKey, string> = {
+// Lido na hora (a língua pode mudar)
+const labels = (): Record<IStatusKey, string> => ({
 	pending: C.statusPending,
 	waiting: C.statusWaiting,
 	drawn: C.statusDrawn,
 	done: C.statusDone,
 	failed: C.statusFailed,
-};
+});
 
 const taskOf = (p: ITeamGamePlayer, isHidden: boolean): string =>
 	!isHidden && p.km !== null && p.pace !== null ? `${String(p.km)} km · ${formatPace(p.pace)}` : "";
 
 const pointsOf = (p: ITeamGamePlayer): string => {
 	if (!p.points) return "";
-	return `${p.points > 0 ? "+" : "−"}${String(Math.abs(p.points))} pts`;
+	return `${p.points > 0 ? "+" : "−"}${String(Math.abs(p.points))} ${C.pts}`;
 };
 
 interface IGamePlayersProps {
@@ -121,9 +122,9 @@ export const GamePlayers: React.FC<IGamePlayersProps> = ({ players, status, hidd
 							<Text style={styles.initial}>{p.name.charAt(0).toUpperCase()}</Text>
 						</View>
 						<View style={styles.texts}>
-							<Text style={[styles.badge, styles[key]]}>{LABELS[key]}</Text>
+							<Text style={[styles.badge, styles[key]]}>{labels()[key]}</Text>
 							<Text style={styles.name} numberOfLines={1}>
-								{p.isYou ? `${p.name} (você)` : p.name}
+								{p.isYou ? C.youSuffix(p.name) : p.name}
 							</Text>
 							<Text style={styles.task}>{taskOf(p, isHidden)}</Text>
 						</View>

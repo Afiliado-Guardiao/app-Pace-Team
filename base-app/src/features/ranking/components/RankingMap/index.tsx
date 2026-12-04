@@ -27,14 +27,6 @@ export interface IRankingMapProps {
 	onOpenTeam: (team: IRankedTeam) => void;
 }
 
-const COPY = {
-	list: "Ver em lista",
-	rules: "Como pontuamos",
-	top: "Ir ao cume",
-	mine: "Minha equipe",
-	more: "equipes",
-} as const;
-
 // Ranking imersivo: a trilha da floresta até o cume, cada equipe com a sua
 // bandeira; abre no cume e desliza até a sua equipe
 export const RankingMap: React.FC<IRankingMapProps> = (props) => {
@@ -78,7 +70,7 @@ export const RankingMap: React.FC<IRankingMapProps> = (props) => {
 				))}
 				{map.more > 0 ? (
 					<View style={[styles.more, { left: map.moreX - 70, top: map.moreY }]}>
-						<Text style={styles.moreText}>{`+${String(map.more)} ${COPY.more}`}</Text>
+						<Text style={styles.moreText}>{`+${String(map.more)} ${RANKING_COPY.map.more}`}</Text>
 					</View>
 				) : null}
 			</Animated.ScrollView>
@@ -94,13 +86,13 @@ export const RankingMap: React.FC<IRankingMapProps> = (props) => {
 					</View>
 					<IconButton
 						icon="list"
-						label={COPY.list}
+						label={RANKING_COPY.map.list}
 						onPress={props.onList}
 						testID="ranking-to-list"
 					/>
 					<IconButton
 						icon="info"
-						label={COPY.rules}
+						label={RANKING_COPY.map.rules}
 						onPress={props.onRules}
 						testID="ranking-rules"
 					/>
@@ -111,13 +103,13 @@ export const RankingMap: React.FC<IRankingMapProps> = (props) => {
 				<View style={styles.controls}>
 					<IconButton
 						icon="mountain-snow"
-						label={COPY.top}
+						label={RANKING_COPY.map.top}
 						onPress={map.goTop}
 						testID="ranking-map-top"
 					/>
 					<IconButton
 						icon="locate-fixed"
-						label={COPY.mine}
+						label={RANKING_COPY.map.mine}
 						onPress={map.goMine}
 						testID="ranking-map-mine"
 					/>

@@ -8,6 +8,7 @@ import {
 	IBuddyColorId,
 	IBuddyRank,
 } from "./constants";
+import { buddyAccessoryName } from "./copy";
 import { effectiveColor, IBuddyContext, sickAt, withStudio, wornAccessories } from "./rules";
 import { IBuddyAlarm, IBuddyStudio } from "./store";
 
@@ -75,7 +76,7 @@ export const buildSharedState = (input: IBuddyInputs): IBuddySharedState => {
 		color: look.color,
 		accessories: look.accessories,
 		goals: input.goals,
-		next: next ? { name: next.name, need: next.need ?? 0 } : null,
+		next: next ? { name: buddyAccessoryName(next), need: next.need ?? 0 } : null,
 		kms: BUDDY_KMS,
 		kmIdx: input.kmIdx,
 		lastRunAt: input.lastRunAt,

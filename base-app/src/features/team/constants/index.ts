@@ -1,6 +1,14 @@
 import { IPaceGradientName } from "@/theme";
+import { localize } from "@/i18n";
 
-export const TEAM_COPY = {
+import {
+	MEDALS_TRANSLATIONS,
+	PODIUM_METRICS_TRANSLATIONS,
+	TEAM_TRANSLATIONS,
+} from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const TEAM_PT = {
 	category: "5 x 5",
 	settings: "Configurações da equipe",
 	name: "Pace Sharks",
@@ -45,16 +53,26 @@ export const TEAM_COPY = {
 	joinCode: "Código da equipe",
 	joinConfirm: "Entrar",
 	cancel: "Cancelar",
+	captain: "Capitão",
+	athlete: "Atleta",
+	pts: "pts",
+	medalOf: (name: string) => `Medalha de ${name}`,
+	codePlaceholder: "EX.: 8F3K2Q1A",
 } as const;
 
-export type IPodiumMetric = "Pontos" | "Km";
-export const PODIUM_METRICS: readonly IPodiumMetric[] = ["Pontos", "Km"];
+export const TEAM_COPY = localize(TEAM_PT, TEAM_TRANSLATIONS);
+
+// Rótulo da métrica do pódio na língua atual: [pontos, km]
+export type IPodiumMetric = string;
+export const PODIUM_METRICS_PT: readonly IPodiumMetric[] = ["Pontos", "Km"];
+
+export const PODIUM_METRICS = localize(PODIUM_METRICS_PT, PODIUM_METRICS_TRANSLATIONS);
 
 // Ordem visual do pódio: 2º, 1º, 3º, com as alturas das colunas
 export const PODIUM_SLOTS = [1, 0, 2] as const;
 export const PODIUM_HEIGHTS = [124, 96, 78] as const;
 
-export const MEDALS: readonly {
+export const MEDALS_PT: readonly {
 	name: string;
 	gradient: IPaceGradientName;
 	glow: "medalGoldGlow" | "medalSilverGlow" | "medalBronzeGlow";
@@ -64,3 +82,5 @@ export const MEDALS: readonly {
 	{ name: "Prata", gradient: "medalSilver", glow: "medalSilverGlow", ink: "medalSilverInk" },
 	{ name: "Bronze", gradient: "medalBronze", glow: "medalBronzeGlow", ink: "medalBronzeInk" },
 ];
+
+export const MEDALS = localize(MEDALS_PT, MEDALS_TRANSLATIONS);

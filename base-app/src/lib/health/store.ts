@@ -35,6 +35,13 @@ export const useWatchStore = create<IWatchState>()(
 		{
 			name: "@pace-team:watch",
 			storage: createJSONStorage(() => AsyncStorage),
+			// v2 (1.0.2): até aqui as corridas do relógio ficavam com 0 km e eram
+			// puladas. Zera a última busca para buscar de novo as recentes.
+			version: 2,
+			migrate: (persisted, version) => {
+				const state = (persisted ?? {}) as Partial<IWatchState>;
+				return version < 2 ? { ...state, lastSyncAt: null } : state;
+			},
 			partialize: (s) => ({
 				connectedAt: s.connectedAt,
 				lastSyncAt: s.lastSyncAt,

@@ -16,6 +16,8 @@
 import Anthropic from "npm:@anthropic-ai/sdk@1.8.0";
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 
+import { AI_LANGUAGE, localeOf } from "../_shared/pushText.ts";
+
 const MODEL = "claude-haiku-5-5";
 const DAILY_LIMIT = 20;
 const MAX_QUESTION = 500;
@@ -218,6 +220,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const conversationId = await conversationFor(admin, uid, wanted, question);
   if (!conversationId) return json({ error: "conversation_failed" }, 500);
   const history = await historyOf(admin, conversationId);
+  // Responde na língua que o atleta escolheu no app (bandeirinha)
+  const { data: profile } = await admin.from("profiles").select("locale").eq("id", uid).maybeSingle();
+  const language = AI_LANGUAGE[localeOf(profile?.locale)];
 
   const client = new Anthropic({ apiKey });
   let message: Anthropic.Message;
@@ -229,6 +234,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
       system: [
         { type: "text", text: SYSTEM },
         { type: "text", text: `DADOS DO ATLETA (JSON):\n${JSON.stringify(prepare(context))}` },
+        {
+          type: "text",
+          text: `IDIOMA: responda sempre em ${language}, mesmo que as instruções acima estejam em português. Datas e números no formato usual desse idioma.`,
+        },
       ],
       messages: [...history, { role: "user", content: question }],
     });

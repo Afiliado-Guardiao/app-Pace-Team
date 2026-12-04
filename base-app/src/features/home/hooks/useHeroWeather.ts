@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 
 import { useWeather } from "@/lib/data";
-import { IWeather, WEATHER_CREDIT, weatherIcon, weatherLabel } from "@/lib/weather";
+import { IWeather, weatherCredit, weatherIcon, weatherLabel } from "@/lib/weather";
 
 export interface IHeroWeather {
 	weather: IWeather;
@@ -28,7 +28,7 @@ export const useHeroWeather = (): IHeroWeather => {
 		icon: weatherIcon(weather.preset),
 		temp,
 		label: `${weatherLabel(weather.preset)}${temp ? ` ${temp}` : ""}`,
-		credit: showCredit ? WEATHER_CREDIT : null,
+		credit: showCredit ? weatherCredit() : null,
 		onLongPress,
 	};
 };

@@ -1,7 +1,7 @@
 import { formatKm, formatPoints } from "@/lib/pace";
 import { IGamePoints, ISavedRun } from "@/lib/supabase";
 
-import { MONTH_NAMES } from "../constants";
+import { HISTORY_COPY, MONTH_NAMES } from "../constants";
 
 export interface IRunDate {
 	// "2026-10"
@@ -48,14 +48,13 @@ export const monthLabel = (key: string, currentYear: number): string => {
 // "16 de nov"
 export const dayLabel = (key: string, day: number): string => {
 	const [, month] = parseKey(key);
-	const name = (MONTH_NAMES.at(month - 1) ?? "").slice(0, 3).toLowerCase();
-	return `${String(day)} de ${name}`;
+	return HISTORY_COPY.dayShort(day, MONTH_NAMES.at(month - 1) ?? "");
 };
 
 // "16 de novembro" (leitor de tela)
 export const dayLabelLong = (key: string, day: number): string => {
 	const [, month] = parseKey(key);
-	return `${String(day)} de ${(MONTH_NAMES.at(month - 1) ?? "").toLowerCase()}`;
+	return HISTORY_COPY.dayLong(day, MONTH_NAMES.at(month - 1) ?? "");
 };
 
 // Grade do mês começando no domingo: espaços vazios + um quadrado por dia,

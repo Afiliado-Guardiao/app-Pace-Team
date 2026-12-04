@@ -1,0 +1,33 @@
+{
+	"title": "Home",
+	"welcome": "Benvenuto nell'app",
+	"greeting": {
+		"morning": "Buongiorno, {{name}}!",
+		"afternoon": "Buon pomeriggio, {{name}}!",
+		"evening": "Buonasera, {{name}}!",
+		"morningNoName": "Buongiorno!",
+		"afternoonNoName": "Buon pomeriggio!",
+		"eveningNoName": "Buonasera!"
+	},
+	"yourData": {
+		"title": "I tuoi dati",
+		"email": "E-mail",
+		"birthday": "Data di nascita",
+		"memberSince": "Membro dal",
+		"notProvided": "Non indicato"
+	},
+	"starter": {
+		"title": "Il tuo punto di partenza",
+		"subtitle": "Questa è la base della tua app. Inizia a costruire da qui."
+	},
+	"referralPrompt": {
+		"title": "Qualcuno ti ha invitato?",
+		"message": "Se qualcuno ti ha invitato, inserisci il codice. (Facoltativo)",
+		"confirmLabel": "Sì, ho un codice",
+		"skipLabel": "Salta",
+		"inputTitle": "Codice invito",
+		"inputPlaceholder": "es.: ABC123",
+		"applied": "Codice applicato",
+		"errorInvalid": "Codice non valido"
+	}
+}

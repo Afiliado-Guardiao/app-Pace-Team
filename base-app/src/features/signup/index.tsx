@@ -135,7 +135,7 @@ export const SignupScreen: React.FC = () => {
 				<Checkbox
 					checked={signup.accepted}
 					onChange={signup.setAccepted}
-					accessibilityLabel="Aceito os Termos de Uso e a Política de Privacidade"
+					accessibilityLabel={SIGNUP_COPY.acceptLabel}
 					label={
 						<Text>
 							{SIGNUP_COPY.termsStart}

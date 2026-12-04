@@ -44,32 +44,34 @@ const createPointsCardStyles = (theme: ITheme) => {
 	};
 };
 
-const STATUS_COPY = {
-	valid: {
-		label: RUN_SUMMARY_COPY.pointsConfirmed,
-		tone: "success",
-		badge: RUN_SUMMARY_COPY.validated,
-		note: RUN_SUMMARY_COPY.noteValid,
-	},
-	pending: {
-		label: RUN_SUMMARY_COPY.pointsPending,
-		tone: "warning",
-		badge: RUN_SUMMARY_COPY.reviewing,
-		note: RUN_SUMMARY_COPY.notePending,
-	},
-	invalid: {
-		label: RUN_SUMMARY_COPY.pointsPending,
-		tone: "danger",
-		badge: RUN_SUMMARY_COPY.invalid,
-		note: RUN_SUMMARY_COPY.noteInvalid,
-	},
-} as const;
+// Lido na hora (a língua pode mudar)
+const statusCopy = () =>
+	({
+		valid: {
+			label: RUN_SUMMARY_COPY.pointsConfirmed,
+			tone: "success",
+			badge: RUN_SUMMARY_COPY.validated,
+			note: RUN_SUMMARY_COPY.noteValid,
+		},
+		pending: {
+			label: RUN_SUMMARY_COPY.pointsPending,
+			tone: "warning",
+			badge: RUN_SUMMARY_COPY.reviewing,
+			note: RUN_SUMMARY_COPY.notePending,
+		},
+		invalid: {
+			label: RUN_SUMMARY_COPY.pointsPending,
+			tone: "danger",
+			badge: RUN_SUMMARY_COPY.invalid,
+			note: RUN_SUMMARY_COPY.noteInvalid,
+		},
+	}) as const;
 
 // Pontos provisórios (em análise), confirmados ou corrida não validada.
 export const PointsCard: React.FC<IPointsCardProps> = ({ points, status }) => {
 	const { theme } = useTheme();
 	const styles = createPointsCardStyles(theme);
-	const copy = STATUS_COPY[status];
+	const copy = statusCopy()[status];
 
 	return (
 		<GlassCard variant="accent">
@@ -78,7 +80,7 @@ export const PointsCard: React.FC<IPointsCardProps> = ({ points, status }) => {
 					<Label>{copy.label}</Label>
 					<Text style={styles.value}>
 						{`+${String(points)}`}
-						<Text style={styles.unit}> pts</Text>
+						<Text style={styles.unit}>{` ${RUN_SUMMARY_COPY.pts}`}</Text>
 					</Text>
 				</View>
 				<Badge tone={copy.tone} dot>

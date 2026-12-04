@@ -48,7 +48,7 @@ export const StartButton: React.FC<IStartButtonProps> = ({ enabled, onPress }) =
 			onPress={onPress}
 			disabled={!enabled}
 			accessibilityRole="button"
-			accessibilityLabel="Iniciar corrida"
+			accessibilityLabel={RUN_COPY.startA11y}
 			accessibilityState={{ disabled: !enabled }}
 			testID="run-start"
 			style={styles.wrap}

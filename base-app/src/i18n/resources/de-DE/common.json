@@ -1,0 +1,30 @@
+{
+	"ok": "OK",
+	"tabs": {
+		"home": "Start",
+		"profile": "Profil"
+	},
+	"buttons": {
+		"continue": "Weiter",
+		"cancel": "Abbrechen",
+		"confirm": "Bestätigen",
+		"save": "Speichern",
+		"back": "Zurück",
+		"next": "Weiter",
+		"finish": "Fertig",
+		"retry": "Erneut versuchen"
+	},
+	"errors": {
+		"generic": "Etwas ist schiefgelaufen. Versuch es noch mal.",
+		"network": "Verbindungsfehler. Prüfe dein Internet.",
+		"notFound": "Nicht gefunden",
+		"unauthorized": "Nicht autorisiert",
+		"serverError": "Serverfehler"
+	},
+	"messages": {
+		"loading": "Wird geladen…",
+		"success": "Erfolg!",
+		"error": "Fehler!",
+		"noData": "Keine Daten verfügbar"
+	}
+}

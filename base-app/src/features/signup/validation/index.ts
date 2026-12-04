@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { SIGNUP_COPY } from "../constants";
+
 const MIN_AGE = 16;
 const BIRTHDAY = /^(\d{2})\/(\d{2})\/(\d{4})$/;
 
@@ -14,23 +16,25 @@ const isOldEnough = (value: string, today = new Date()): boolean => {
 	return date <= limit;
 };
 
-export const signupSchema = z.object({
-	name: z.string().trim().min(2, "Digite seu nome."),
-	email: z.string().trim().email("Digite um e-mail válido."),
-	password: z.string().min(8, "A senha precisa ter pelo menos 8 caracteres."),
-	birthday: z
-		.string()
-		.regex(BIRTHDAY, "Use o formato dd/mm/aaaa.")
-		.refine((value) => isOldEnough(value), "É preciso ter 16 anos ou mais."),
-	city: z.string().min(1),
-	state: z.string().min(1),
-});
+// O esquema é montado na hora de validar: as mensagens saem na língua escolhida
+export const signupSchema = () =>
+	z.object({
+		name: z.string().trim().min(2, SIGNUP_COPY.nameShort),
+		email: z.string().trim().email(SIGNUP_COPY.emailInvalid),
+		password: z.string().min(8, SIGNUP_COPY.passwordShort),
+		birthday: z
+			.string()
+			.regex(BIRTHDAY, SIGNUP_COPY.birthdayFormat)
+			.refine((value) => isOldEnough(value), SIGNUP_COPY.birthdayAge),
+		city: z.string().min(1),
+		state: z.string().min(1),
+	});
 
-export type ISignupForm = z.infer<typeof signupSchema>;
+export type ISignupForm = z.infer<ReturnType<typeof signupSchema>>;
 export type ISignupErrors = Partial<Record<keyof ISignupForm, string>>;
 
 export const validateSignup = (form: ISignupForm): ISignupErrors => {
-	const result = signupSchema.safeParse(form);
+	const result = signupSchema().safeParse(form);
 	if (result.success) return {};
 	const errors: ISignupErrors = {};
 	for (const issue of result.error.issues) {

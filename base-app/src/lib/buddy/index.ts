@@ -1,5 +1,6 @@
 // Pace Buddy: regras, memória no aparelho e ponte com o widget/atalho do iPhone.
 export * from "./constants";
+export { buddyAccessoryName, buddyColorName, buddyEffectName } from "./copy";
 export type { IBuddyEvent } from "./liveStore";
 export { useBuddyLive } from "./liveStore";
 export { BUDDY_KEYS, buddyNative } from "./native";

@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { Button, GlassCard, Icon } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 import { formatMl, IUseHydrationReturn } from "@/lib/hydration";
+import { decimalMark } from "@/i18n";
 
 import { HYDRO_COPY as C } from "../../constants";
 
@@ -52,9 +53,11 @@ const createHydroRunCardStyles = (theme: ITheme) => {
 	};
 };
 
-const DURING = { none: C.duringNone, sips: C.duringSips, plan: C.duringPlan } as const;
+// Lido na hora de desenhar (segue a língua escolhida)
+const duringText = (during: IUseHydrationReturn["during"]): string =>
+	({ none: C.duringNone, sips: C.duringSips, plan: C.duringPlan })[during];
 
-const litersPerHour = (lph: number): string => `${lph.toFixed(1).replace(".", ",")} L`;
+const litersPerHour = (lph: number): string => `${lph.toFixed(1).replace(".", decimalMark())} L`;
 
 // Antes, durante e depois da corrida, com base no peso, nas corridas e no clima
 export const HydroRunCard: React.FC<IHydroRunCardProps> = ({ hydro, onLogPost }) => {
@@ -68,7 +71,7 @@ export const HydroRunCard: React.FC<IHydroRunCardProps> = ({ hydro, onLogPost })
 			label: C.before,
 			text: C.beforeText(formatMl(hydro.preRun.min), formatMl(hydro.preRun.max)),
 		},
-		{ id: "during", icon: "footprints", label: C.during, text: DURING[hydro.during] },
+		{ id: "during", icon: "footprints", label: C.during, text: duringText(hydro.during) },
 	];
 
 	return (

@@ -1,3 +1,7 @@
+import { localize } from "@/i18n";
+
+import { HINTS_TRANSLATIONS } from "./translations";
+
 // Dicas da primeira vez: cada botão explica o que faz, uma dica por vez,
 // escrita à mão com uma setinha. Some quando o atleta toca no botão.
 
@@ -19,7 +23,8 @@ export interface IHintDef {
 	isTap: boolean;
 }
 
-export const HINTS: Record<IHintId, IHintDef> = {
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const HINTS_PT: Record<IHintId, IHintDef> = {
 	bud: { text: "toque no Bud\npara cuidar dele", order: 1, isTap: true },
 	"tab-run": { text: "comece uma\ncorrida aqui", order: 2, isTap: true },
 	points: { text: "seus pontos: toque\npara ver de onde vêm", order: 3, isTap: true },
@@ -29,6 +34,8 @@ export const HINTS: Record<IHintId, IHintDef> = {
 	"tab-team": { text: "sua equipe\ne convites", order: 7, isTap: true },
 	"tab-profile": { text: "seu perfil\ne histórico", order: 8, isTap: true },
 };
+
+export const HINTS = localize(HINTS_PT, HINTS_TRANSLATIONS);
 
 export const HINT_TIMING = {
 	// Antes da primeira dica (a tela assenta)

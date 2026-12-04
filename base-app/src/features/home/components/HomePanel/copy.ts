@@ -1,7 +1,14 @@
+import { localize } from "@/i18n";
+
 import { IProSectionId } from "./constants";
+import {
+	PANEL_COPY_TRANSLATIONS,
+	PRO_COPY_TRANSLATIONS,
+	PRO_PREVIEW_TRANSLATIONS,
+} from "./translations";
 
 // Textos do painel do Início (título acima do card e cada seção)
-export const PANEL_COPY = {
+export const PANEL_COPY_PT = {
 	points: { title: "Seus pontos", unit: "pts", lineA: "Pontos da semana" },
 	pointsSub: (runs: number) =>
 		runs === 1 ? "Semana · 1 corrida" : `Semana · ${String(runs)} corridas`,
@@ -48,8 +55,10 @@ export const PANEL_COPY = {
 	unlock: "Ver como é",
 } as const;
 
+export const PANEL_COPY = localize(PANEL_COPY_PT, PANEL_COPY_TRANSLATIONS);
+
 // Prévias dos recursos do Pro no card: miniaturas das telas de verdade
-export const PRO_PREVIEW = {
+export const PRO_PREVIEW_PT = {
 	greeting: (name: string) =>
 		name
 			? `Oi, ${name}! Pergunta o que quiser das suas corridas.`
@@ -74,26 +83,31 @@ export const PRO_PREVIEW = {
 	],
 } as const;
 
+export const PRO_PREVIEW = localize(PRO_PREVIEW_PT, PRO_PREVIEW_TRANSLATIONS);
+
 // Atalhos do PACE TEAM PRO (liberados só com o Pro; sem ele, a apresentação)
-export const PRO_COPY: Record<IProSectionId, { title: string; subtitle: string; text: string }> = {
-	ai: {
-		title: "PACE AI",
-		subtitle: "Seu treinador por texto ou voz",
-		text: "O Buddy analisa suas corridas, responde por texto ou voz e ajuda cada um a evoluir.",
-	},
-	hydration: {
-		title: "PACE Hydration",
-		subtitle: "Água no ritmo das suas corridas",
-		text: "Sua hidratação acompanha seu ritmo, com orientações para a sua rotina. Pergunte também pela Siri.",
-	},
-	studio: {
-		title: "Buddy Studio",
-		subtitle: "Visuais exclusivos para o Buddy",
-		text: "Skins, efeitos e visuais exclusivos para o Buddy. O que você ganha correndo continua seu.",
-	},
-	analytics: {
-		title: "Team Analytics",
-		subtitle: "O desempenho da equipe",
-		text: "Relatórios do desempenho coletivo: evolução, participação e quanto falta para a rival.",
-	},
-};
+export const PRO_COPY_PT: Record<IProSectionId, { title: string; subtitle: string; text: string }> =
+	{
+		ai: {
+			title: "PACE AI",
+			subtitle: "Seu treinador por texto ou voz",
+			text: "O Buddy analisa suas corridas, responde por texto ou voz e ajuda cada um a evoluir.",
+		},
+		hydration: {
+			title: "PACE Hydration",
+			subtitle: "Água no ritmo das suas corridas",
+			text: "Sua hidratação acompanha seu ritmo, com orientações para a sua rotina. Pergunte também pela Siri.",
+		},
+		studio: {
+			title: "Buddy Studio",
+			subtitle: "Visuais exclusivos para o Buddy",
+			text: "Skins, efeitos e visuais exclusivos para o Buddy. O que você ganha correndo continua seu.",
+		},
+		analytics: {
+			title: "Team Analytics",
+			subtitle: "O desempenho da equipe",
+			text: "Relatórios do desempenho coletivo: evolução, participação e quanto falta para a rival.",
+		},
+	};
+
+export const PRO_COPY = localize(PRO_COPY_PT, PRO_COPY_TRANSLATIONS);

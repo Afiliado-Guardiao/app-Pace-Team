@@ -6,6 +6,7 @@ import Animated from "react-native-reanimated";
 import { useTheme } from "@/theme";
 
 import { useEntrance } from "../../animations";
+import { PACE_UI_COPY } from "../../constants";
 import { Avatar } from "../../core/Avatar";
 import { CountUp } from "../../core/CountUp";
 import { GlassSurface } from "../../primitives";
@@ -36,7 +37,7 @@ export const PodiumColumn: React.FC<IPodiumColumnProps> = ({ team, place, flex, 
 		<Pressable
 			testID={`pace-podium-${String(place)}`}
 			accessibilityRole="button"
-			accessibilityLabel={`${String(place)}º ${team.name}`}
+			accessibilityLabel={PACE_UI_COPY.place(place, team.name)}
 			disabled={!onSelect}
 			onPress={handlePress}
 			style={styles.column}

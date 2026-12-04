@@ -1,6 +1,12 @@
+import { localize } from "@/i18n";
+
 import { IRulerScale } from "../hooks/useRuler";
 
-export const SETUP_COPY = {
+import { SETUP_STEPS_TRANSLATIONS, SETUP_TRANSLATIONS } from "./translations";
+
+// Textos do passo a passo em português (base); outras línguas em translations.ts
+
+export const SETUP_PT = {
 	title: "PACE HYDRATION",
 	back: "Voltar",
 	kicker: (step: number, total: number) => `PASSO ${String(step)} DE ${String(total)} · SEUS DADOS`,
@@ -8,6 +14,8 @@ export const SETUP_COPY = {
 	done: "Concluir",
 	hint: "← desliza a régua →",
 } as const;
+
+export const SETUP_COPY = localize(SETUP_PT, SETUP_TRANSLATIONS);
 
 export interface ISetupStep {
 	key: "weight" | "height" | "age" | "health";
@@ -20,7 +28,7 @@ export interface ISetupStep {
 }
 
 // Os 4 passos (os 3 primeiros são régua deitada)
-export const SETUP_STEPS: readonly ISetupStep[] = [
+export const SETUP_STEPS_PT: readonly ISetupStep[] = [
 	{
 		key: "weight",
 		label: "Peso",
@@ -53,3 +61,5 @@ export const SETUP_STEPS: readonly ISetupStep[] = [
 		lead: "Se um médico já te orientou sobre quanto beber (rins, coração e outros), o app não mostra meta: só o registro.",
 	},
 ];
+
+export const SETUP_STEPS = localize(SETUP_STEPS_PT, SETUP_STEPS_TRANSLATIONS);

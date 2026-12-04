@@ -1,3 +1,4 @@
+import { WEATHER_COPY } from "./copy";
 import { IWeatherReading } from "./types";
 
 // Previsão da MET Norway (instituto de meteorologia da Noruega): grátis
@@ -51,3 +52,6 @@ export async function fetchMetWeather(lat: number, lng: number): Promise<IWeathe
 }
 
 export const WEATHER_CREDIT = "Previsão: MET Norway (met.no)";
+
+// O crédito na língua atual (lido na hora)
+export const weatherCredit = (): string => WEATHER_COPY.credit;

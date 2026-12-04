@@ -1,4 +1,12 @@
 import { IBuddyAccessoryId } from "@/lib/buddy/constants";
+import { localize } from "@/i18n";
+
+import {
+	GOALS_TRANSLATIONS,
+	INVITE_SHARE_TRANSLATIONS,
+	SETUP_ACCESSORIES_TRANSLATIONS,
+	SETUP_TRANSLATIONS,
+} from "./translations";
 
 // Etapas do onboarding depois de criar a conta (telas 03 a 08 do Cloud Design)
 export type ISetupStep =
@@ -47,8 +55,9 @@ export const SETUP_KEYS = {
 	short: "setupShort",
 } as const;
 
-// 3a · os 8 acessórios da grade 4×2 (a coroa é só do líder)
-export const SETUP_ACCESSORIES: readonly { id: IBuddyAccessoryId; name: string }[] = [
+// 3a · os 8 acessórios da grade 4×2 (a coroa é só do líder).
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const SETUP_ACCESSORIES_PT: readonly { id: IBuddyAccessoryId; name: string }[] = [
 	{ id: "oculos", name: "Óculos escuros" },
 	{ id: "grau", name: "Óculos de grau" },
 	{ id: "faixa", name: "Faixa" },
@@ -59,9 +68,11 @@ export const SETUP_ACCESSORIES: readonly { id: IBuddyAccessoryId; name: string }
 	{ id: "capa", name: "Capa" },
 ];
 
+export const SETUP_ACCESSORIES = localize(SETUP_ACCESSORIES_PT, SETUP_ACCESSORIES_TRANSLATIONS);
+
 export type IGoalId = "start" | "pace" | "rank" | "friends";
 
-export const GOALS: readonly {
+export const GOALS_PT: readonly {
 	id: IGoalId;
 	icon: string;
 	title: string;
@@ -98,8 +109,10 @@ export const GOALS: readonly {
 	},
 ];
 
+export const GOALS = localize(GOALS_PT, GOALS_TRANSLATIONS);
+
 // Texto do convite (o mesmo da tela Convidar)
-export const INVITE_SHARE = {
+export const INVITE_SHARE_PT = {
 	a: "Bora correr com a ",
 	b: " no PACE TEAM? No app, vá em Equipe > Entrar em uma equipe e use o código ",
 	link: "paceteam://invite/",
@@ -107,7 +120,9 @@ export const INVITE_SHARE = {
 	sent: "Convite enviado",
 } as const;
 
-export const SETUP_COPY = {
+export const INVITE_SHARE = localize(INVITE_SHARE_PT, INVITE_SHARE_TRANSLATIONS);
+
+export const SETUP_PT = {
 	// Bolinhas do Bud enquanto ele "chega" na página
 	thinking: "Pensando…",
 	back: "Voltar",
@@ -139,6 +154,8 @@ export const SETUP_COPY = {
 	careCta: "Prometo cuidar de você",
 	// 02
 	profileBubble: "Oi! Como posso te chamar?",
+	// Balão depois que a pessoa digita o nome
+	profileHello: (name: string): string => `Prazer, ${name}!`,
 	profileTitle: "Crie sua conta",
 	profileSub: "Rapidinho. Só o essencial.",
 	profileSection: "SEU PERFIL",
@@ -221,6 +238,10 @@ export const SETUP_COPY = {
 	teamInvites: "Convites recebidos",
 	teamAccept: "Aceitar",
 	teamDecline: "Recusar",
+	// Convite recebido: "3 de 5" integrantes
+	teamOf: (members: string, size: string): string => `${members} de ${size}`,
+	// Título do aviso de erro ao entrar/responder
+	teamError: "Equipe",
 	// 06
 	invitesTitle: "Convide seus amigos para correr com você.",
 	invitesCaptain: "Capitão: ",
@@ -277,3 +298,5 @@ export const SETUP_COPY = {
 	doneSolo: "Correndo solo",
 	doneCta: "ENTRAR NO PACE TEAM",
 } as const;
+
+export const SETUP_COPY = localize(SETUP_PT, SETUP_TRANSLATIONS);

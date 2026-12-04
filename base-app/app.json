@@ -98,6 +98,12 @@
 				}
 			],
 			[
+				"expo-sensors",
+				{
+					"motionPermission": "O PACE TEAM conta seus passos durante a corrida na esteira para estimar a distância (sem GPS)."
+				}
+			],
+			[
 				"expo-notifications",
 				{
 					"color": "#FD5A0C"

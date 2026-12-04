@@ -4,7 +4,14 @@ import { IErrorBoundaryLocale } from "../translations";
 
 const DEFAULT_LOCALE: IErrorBoundaryLocale = "en-US";
 
-const SUPPORTED_LOCALES: IErrorBoundaryLocale[] = ["pt-BR", "en-US", "es-ES"];
+const SUPPORTED_LOCALES: IErrorBoundaryLocale[] = [
+	"pt-BR",
+	"en-US",
+	"es-ES",
+	"fr-FR",
+	"de-DE",
+	"it-IT",
+];
 
 export const detectErrorBoundaryLanguage = (): IErrorBoundaryLocale => {
 	try {

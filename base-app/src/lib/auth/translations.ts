@@ -1,0 +1,61 @@
+import type { ICopyTranslations } from "@/i18n";
+
+import type { AUTH_ERRORS_PT } from "./authErrors";
+
+export const AUTH_ERRORS_TRANSLATIONS: ICopyTranslations<typeof AUTH_ERRORS_PT> = {
+	"en-US": {
+		invalidLogin: "Incorrect email or password.",
+		notConfirmed: "Confirm your email before signing in.",
+		alreadyRegistered: "This email already has an account. Try signing in.",
+		weakPassword: "Your password needs at least 8 characters.",
+		tooMany: "Too many attempts. Wait a bit and try again.",
+		network: "No connection. Check your internet and try again.",
+		badCode: "Invalid or expired code. Request a new one.",
+		samePassword: "Use a password different from the previous one.",
+		fallback: "That didn't work. Try again in a moment.",
+	},
+	"es-ES": {
+		invalidLogin: "Correo o contraseña incorrectos.",
+		notConfirmed: "Confirma tu correo antes de entrar.",
+		alreadyRegistered: "Este correo ya tiene cuenta. Intenta entrar.",
+		weakPassword: "La contraseña debe tener al menos 8 caracteres.",
+		tooMany: "Demasiados intentos. Espera un poco e inténtalo de nuevo.",
+		network: "Sin conexión. Revisa tu internet e inténtalo de nuevo.",
+		badCode: "Código no válido o caducado. Pide uno nuevo.",
+		samePassword: "Usa una contraseña distinta de la anterior.",
+		fallback: "No funcionó. Inténtalo de nuevo en un momento.",
+	},
+	"fr-FR": {
+		invalidLogin: "E-mail ou mot de passe incorrect.",
+		notConfirmed: "Confirmez votre e-mail avant de vous connecter.",
+		alreadyRegistered: "Cet e-mail a déjà un compte. Essayez de vous connecter.",
+		weakPassword: "Le mot de passe doit contenir au moins 8 caractères.",
+		tooMany: "Trop de tentatives. Patientez un peu et réessayez.",
+		network: "Pas de connexion. Vérifiez votre internet et réessayez.",
+		badCode: "Code invalide ou expiré. Demandez-en un nouveau.",
+		samePassword: "Utilisez un mot de passe différent du précédent.",
+		fallback: "Ça n'a pas marché. Réessayez dans un instant.",
+	},
+	"de-DE": {
+		invalidLogin: "E-Mail oder Passwort falsch.",
+		notConfirmed: "Bestätige deine E-Mail, bevor du dich anmeldest.",
+		alreadyRegistered: "Für diese E-Mail gibt es schon ein Konto. Melde dich an.",
+		weakPassword: "Das Passwort muss mindestens 8 Zeichen haben.",
+		tooMany: "Zu viele Versuche. Warte kurz und versuch es noch mal.",
+		network: "Keine Verbindung. Prüfe dein Internet und versuch es noch mal.",
+		badCode: "Ungültiger oder abgelaufener Code. Fordere einen neuen an.",
+		samePassword: "Nutze ein anderes Passwort als vorher.",
+		fallback: "Das hat nicht geklappt. Versuch es gleich noch mal.",
+	},
+	"it-IT": {
+		invalidLogin: "E-mail o password errate.",
+		notConfirmed: "Conferma la tua e-mail prima di accedere.",
+		alreadyRegistered: "Questa e-mail ha già un account. Prova ad accedere.",
+		weakPassword: "La password deve avere almeno 8 caratteri.",
+		tooMany: "Troppi tentativi. Aspetta un po' e riprova.",
+		network: "Nessuna connessione. Controlla internet e riprova.",
+		badCode: "Codice non valido o scaduto. Richiedine uno nuovo.",
+		samePassword: "Usa una password diversa da quella precedente.",
+		fallback: "Non è andata. Riprova tra un attimo.",
+	},
+};

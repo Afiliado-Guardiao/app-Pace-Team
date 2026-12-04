@@ -2,6 +2,8 @@ import { Platform } from "react-native";
 
 import * as Location from "expo-location";
 
+import { pickText } from "@/i18n";
+
 import { ROUTE } from "./demoRoute";
 import { distanceMeters, routeDistance } from "./geo";
 import { RUN_LOCATION_TASK } from "./locationTask";
@@ -70,7 +72,13 @@ export async function startTracking(): Promise<void> {
 		showsBackgroundLocationIndicator: true,
 		foregroundService: {
 			notificationTitle: "PACE TEAM",
-			notificationBody: "Corrida em andamento",
+			notificationBody: pickText("Corrida em andamento", {
+				"en-US": "Run in progress",
+				"es-ES": "Carrera en curso",
+				"fr-FR": "Course en cours",
+				"de-DE": "Lauf läuft",
+				"it-IT": "Corsa in corso",
+			}),
 			notificationColor: "#FD5A0C",
 		},
 	});

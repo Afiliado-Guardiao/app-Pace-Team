@@ -1,0 +1,87 @@
+{
+	"title": "Profilo",
+	"header": {
+		"title": "Profilo"
+	},
+	"sections": {
+		"personal": {
+			"title": "Dati personali",
+			"name": "Nome",
+			"email": "E-mail",
+			"birthday": "Data di nascita",
+			"password": "Password"
+		},
+		"customization": "Personalizzazione",
+		"indication": "Inviti",
+		"legal": "Note legali",
+		"support": "Assistenza"
+	},
+	"referral": {
+		"title": "Inviti",
+		"copy": "Copia",
+		"copied": "Codice copiato!",
+		"applyPlaceholder": "Inserisci un codice",
+		"applyCta": "Applica",
+		"count_one": "{{count}} amico invitato",
+		"count_other": "{{count}} amici invitati",
+		"usedCode": "Hai usato il codice {{code}}",
+		"applySuccess": "Codice applicato!",
+		"applyError": "Impossibile applicare il codice",
+		"applyErrorInvalid": "Codice non valido o già usato"
+	},
+	"menu": {
+		"personalDetails": "Dati personali",
+		"adjustGoals": "Modifica obiettivi",
+		"password": "Password",
+		"affiliate": "Programma di affiliazione",
+		"privacy": "Informativa sulla privacy",
+		"terms": "Termini di utilizzo",
+		"help": "Aiuto e assistenza"
+	},
+	"danger": {
+		"title": "Zona pericolosa",
+		"description": "Azioni irreversibili. Fai attenzione.",
+		"logout": "Esci",
+		"deleteAccount": "Elimina account"
+	},
+	"alerts": {
+		"edit": {
+			"title": {
+				"name": "Modifica nome",
+				"email": "Modifica e-mail",
+				"birthday": "Modifica data di nascita"
+			},
+			"placeholder": {
+				"name": "Il tuo nome",
+				"email": "tu@email.com",
+				"birthday": "AAAA-MM-GG"
+			},
+			"error": "Impossibile salvare. Riprova."
+		},
+		"password": {
+			"currentTitle": "Password attuale",
+			"newTitle": "Nuova password",
+			"success": "Password aggiornata!",
+			"error": "Impossibile aggiornare la password."
+		},
+		"comingSoon": {
+			"title": "In arrivo",
+			"message": "Questa funzione sarà disponibile a breve."
+		},
+		"logout": {
+			"title": "Esci",
+			"message": "Vuoi davvero uscire?",
+			"cancel": "Annulla",
+			"confirm": "Conferma"
+		},
+		"deleteAccount": {
+			"title": "Elimina account",
+			"message": "Questa azione è IRREVERSIBILE. Tutti i tuoi dati verranno eliminati per sempre. Sei sicuro?",
+			"confirmTitle": "Conferma eliminazione",
+			"confirmMessage": "Confermi l'eliminazione dell'account?",
+			"cancel": "Annulla",
+			"continue": "Continua",
+			"delete": "Elimina"
+		}
+	}
+}

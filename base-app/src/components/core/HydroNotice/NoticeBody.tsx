@@ -5,22 +5,12 @@ import { Icon } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 import { formatMl, IHydroNotice } from "@/lib/hydration";
 
+import { HYDRO_NOTICE_COPY as COPY } from "./constants";
 import { noticeRows } from "./rows";
 
 interface INoticeBodyProps {
 	notice: IHydroNotice;
 }
-
-const COPY = {
-	lead: "Beba cerca de",
-	how: "aos poucos, nas próximas 2 a 4 horas",
-	why: "Por que esse valor",
-	personal:
-		"A conta usa a sua taxa de suor da pesagem e o tempo da corrida. Repõe um pouco mais do que você perdeu (125%).",
-	estimated:
-		"A conta usa o tempo da corrida, o seu pace, o peso e a temperatura. Repõe o que você perdeu de suor.",
-	note: "É uma estimativa, não uma orientação médica. Beba pela sede e não force.",
-} as const;
 
 const createNoticeBodyStyles = (theme: ITheme) => {
 	const { colors, spacing, typography } = theme.pace;

@@ -6,6 +6,8 @@ import Purchases, {
 	PurchasesPackage,
 } from "react-native-purchases";
 
+import { i18n } from "@/i18n/config";
+
 import { IS_PURCHASES_ENABLED, PREMIUM_ENTITLEMENT, REVENUECAT_IOS_KEY } from "./config";
 import { IPlan, IPurchaseResult, ISubscriptionStatus } from "./types";
 
@@ -88,16 +90,53 @@ export async function getSubscriptionStatus(): Promise<ISubscriptionStatus> {
 	return toStatus(await Purchases.getCustomerInfo());
 }
 
-// "7 dias", "1 mês"
-const trialLabel = (intro: PurchasesIntroPrice | null): string | null => {
-	if (!intro || intro.price > 0) return null;
-	const units: Record<string, [string, string]> = {
+// Unidades do teste grátis na língua do app ("7 dias", "7 days", "7 Tage"...)
+const TRIAL_UNITS: Record<string, Record<string, [string, string]>> = {
+	"pt-BR": {
 		DAY: ["dia", "dias"],
 		WEEK: ["semana", "semanas"],
 		MONTH: ["mês", "meses"],
 		YEAR: ["ano", "anos"],
-	};
-	const [one, many] = units[intro.periodUnit] ?? ["", ""];
+	},
+	"en-US": {
+		DAY: ["day", "days"],
+		WEEK: ["week", "weeks"],
+		MONTH: ["month", "months"],
+		YEAR: ["year", "years"],
+	},
+	"es-ES": {
+		DAY: ["día", "días"],
+		WEEK: ["semana", "semanas"],
+		MONTH: ["mes", "meses"],
+		YEAR: ["año", "años"],
+	},
+	"fr-FR": {
+		DAY: ["jour", "jours"],
+		WEEK: ["semaine", "semaines"],
+		MONTH: ["mois", "mois"],
+		YEAR: ["an", "ans"],
+	},
+	"de-DE": {
+		DAY: ["Tag", "Tage"],
+		WEEK: ["Woche", "Wochen"],
+		MONTH: ["Monat", "Monate"],
+		YEAR: ["Jahr", "Jahre"],
+	},
+	"it-IT": {
+		DAY: ["giorno", "giorni"],
+		WEEK: ["settimana", "settimane"],
+		MONTH: ["mese", "mesi"],
+		YEAR: ["anno", "anni"],
+	},
+};
+const trialUnits = (): Record<string, [string, string]> =>
+	(TRIAL_UNITS[i18n.language] as Record<string, [string, string]> | undefined) ??
+	(TRIAL_UNITS["pt-BR"]);
+
+// "7 dias", "1 mês"
+const trialLabel = (intro: PurchasesIntroPrice | null): string | null => {
+	if (!intro || intro.price > 0) return null;
+	const [one, many] = trialUnits()[intro.periodUnit] ?? ["", ""];
 	return `${String(intro.periodNumberOfUnits)} ${intro.periodNumberOfUnits === 1 ? one : many}`;
 };
 

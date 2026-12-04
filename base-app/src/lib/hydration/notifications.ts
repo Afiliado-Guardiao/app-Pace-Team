@@ -3,10 +3,12 @@ import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 
 import { ensureNotificationPermission } from "@/lib/buddy/notifications";
+import { localize } from "@/i18n";
 
 import { formatMl } from "./day";
 import { IHydroNotice } from "./notice";
 import { IHydroReminders } from "./store";
+import { HYDRATION_PUSH_TRANSLATIONS } from "./translations";
 
 // Lembretes do PACE HYDRATION: na janela do dia escolhida, nos dias
 // escolhidos, nunca de madrugada, e o aviso de reposição depois da corrida.
@@ -18,18 +20,25 @@ const MAX_SLOTS = 36;
 const QUIET_START = 22;
 const QUIET_END = 7;
 
-const MESSAGES = [
-	"Hora de se hidratar! Seu Buddy está lembrando você.",
-	"Que tal um copo d'água agora? O Bud agradece.",
-	"Você está há um tempo sem registrar água. Bora um gole?",
-] as const;
-
-export const HYDRATION_PUSH = {
+// Textos dos avisos em português (base); outras línguas em translations.ts.
+// Saem na língua escolhida no momento em que o aviso é agendado.
+export const HYDRATION_PUSH_PT = {
 	title: "PACE HYDRATION",
 	// Curto, para caber inteiro na tela bloqueada; a conta fica no pop-up
 	postRun: (amount: string) => `Beba cerca de ${amount} aos poucos. Toque para ver a conta.`,
 	preRun: "Sua corrida está chegando. Prepare sua hidratação!",
+	messages: [
+		"Hora de se hidratar! Seu Buddy está lembrando você.",
+		"Que tal um copo d'água agora? O Bud agradece.",
+		"Você está há um tempo sem registrar água. Bora um gole?",
+	],
+	left: (amount: string) => `Falta você beber ${amount} de água hoje. Já bebeu?`,
+	// Meta de hoje já batida: o lembrete continua, com a meta do dia
+	goal: (amount: string) =>
+		`Sua meta de água é de cerca de ${amount} por dia. Já bebeu um copo agora?`,
 } as const;
+
+export const HYDRATION_PUSH = localize(HYDRATION_PUSH_PT, HYDRATION_PUSH_TRANSLATIONS);
 
 const slotsOf = (r: IHydroReminders): { hour: number; minute: number }[] => {
 	const start = Math.max(QUIET_END, r.startHour);
@@ -70,14 +79,10 @@ export interface IReminderSpec {
 	weekday: number | null;
 }
 
-const leftText = (ml: number): string => `Falta você beber ${formatMl(ml)} de água hoje. Já bebeu?`;
-// Meta de hoje já batida: o lembrete continua, com a meta do dia
-const goalText = (ml: number): string =>
-	`Sua meta de água é de cerca de ${formatMl(ml)} por dia. Já bebeu um copo agora?`;
-
 const bodyFor = (amount: number | null, dayMl: number | null, i: number): string => {
-	if (amount === null || dayMl === null) return MESSAGES[i % MESSAGES.length];
-	return amount > 0 ? leftText(amount) : goalText(dayMl);
+	const messages = HYDRATION_PUSH.messages;
+	if (amount === null || dayMl === null) return messages[i % messages.length] ?? "";
+	return amount > 0 ? HYDRATION_PUSH.left(formatMl(amount)) : HYDRATION_PUSH.goal(formatMl(dayMl));
 };
 
 export const planHydrationReminders = (r: IHydroReminders, left: IHydroLeft): IReminderSpec[] => {

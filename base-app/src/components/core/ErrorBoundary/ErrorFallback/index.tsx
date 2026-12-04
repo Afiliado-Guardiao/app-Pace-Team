@@ -25,7 +25,7 @@ export const ErrorFallback: React.FC<IErrorFallbackProps> = ({ error, resetError
 				<Text style={styles.errorDetails}>{error.message}</Text>
 				<Pressable
 					testID="btn-error-reset"
-					accessibilityLabel="Reset"
+					accessibilityLabel={translations.button}
 					style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
 					onPress={resetError}
 				>

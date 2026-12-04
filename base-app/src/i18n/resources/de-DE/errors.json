@@ -1,0 +1,20 @@
+{
+	"EMAIL_ALREADY_EXISTS": "Diese E-Mail wird schon verwendet",
+	"INVALID_CREDENTIALS": "Ungültige E-Mail oder ungültiges Passwort",
+	"USER_NOT_FOUND": "Benutzer nicht gefunden",
+	"INVALID_TOKEN": "Sitzung abgelaufen. Melde dich erneut an",
+	"UNAUTHORIZED": "Kein Zugriff",
+	"UNAUTHORIZED_ACCESS": "Du hast keinen Zugriff auf diese Ressource",
+	"VALIDATION_ERROR": "Validierungsfehler",
+	"INTERNAL_SERVER_ERROR": "Ein unerwarteter Fehler ist aufgetreten",
+	"SUBSCRIPTION_REQUIRED": "Ein aktives Abo ist erforderlich",
+	"INVALID_PASSWORD": "Das aktuelle Passwort ist falsch",
+	"INVALID_USER_ID": "Ungültige Benutzer-ID",
+	"REFERRAL_CODE_ALREADY_EXISTS": "Dieser Empfehlungscode existiert bereits",
+	"ONBOARDING_NOT_FOUND": "Onboarding-Daten nicht gefunden",
+	"INVALID_ONBOARDING": "Ungültige Onboarding-Daten",
+	"INVALID_WEBHOOK": "Verarbeitungsfehler",
+	"DUPLICATE_EVENT": "Diese Aktion wurde bereits verarbeitet",
+	"NETWORK_ERROR": "Verbindungsfehler. Prüfe dein Internet",
+	"TIMEOUT_ERROR": "Zeitüberschreitung. Versuch es noch mal"
+}

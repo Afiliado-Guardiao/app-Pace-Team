@@ -2,13 +2,14 @@ import { ImageStyle, ViewStyle } from "react-native";
 
 import { BUDDY_H, BUDDY_W, EASE_SPRING } from "@/components/buddy";
 import { ITheme } from "@/theme";
+import { localize } from "@/i18n";
 
 import { ISplashPhase } from "./hooks/useBootSplash";
+import { SPLASH_TRANSLATIONS } from "./translations";
 
-export const SPLASH_COPY = {
-	skip: "Pular abertura",
-	loading: "Carregando…",
-} as const;
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const SPLASH_PT = { skip: "Pular abertura", loading: "Carregando…" } as const;
+export const SPLASH_COPY = localize(SPLASH_PT, SPLASH_TRANSLATIONS);
 
 // Logo escrito do mesmo tamanho da abertura nativa (62% da largura,
 // splash-black.png); proporção do logo-wordmark.png (1659 x 215)

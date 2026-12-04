@@ -1,6 +1,10 @@
 import { IRunMode } from "@/lib/run";
+import { localize } from "@/i18n";
 
-export const RUN_COPY = {
+import { RUN_MODES_TRANSLATIONS, RUN_TOASTS_TRANSLATIONS, RUN_TRANSLATIONS } from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const RUN_PT = {
 	// Roleta da equipe (Jogar com a equipe)
 	game: "Jogar com a equipe · roleta",
 	gameLive: "Roleta rolando · entrar",
@@ -12,6 +16,10 @@ export const RUN_COPY = {
 	gpsSearching: "Procurando GPS…",
 	gpsReady: "GPS pronto · ±",
 	gpsDenied: "Localização desligada",
+	// Esteira: sem GPS (passos do iPhone + distância do painel)
+	treadmill: "Esteira",
+	treadmillPill: "Esteira · sem GPS",
+	subtitleTreadmill: "Sem GPS: o iPhone conta seus passos e no fim você confirma o painel.",
 	map: "Mapa",
 	start: "INICIAR",
 	distance: "Distância",
@@ -23,16 +31,25 @@ export const RUN_COPY = {
 	onlineNone: "Ninguém do time online agora",
 	onlineNoneSub: "Quem abrir o app aparece aqui",
 	ready: "Prontos",
+	startA11y: "Iniciar corrida",
+	edit: (label: string) => `Editar ${label}`,
+	decrease: (label: string) => `Diminuir ${label}`,
+	increase: (label: string) => `Aumentar ${label}`,
+	online: "online",
 } as const;
 
-export const RUN_MODES: readonly { mode: IRunMode; icon: string; label: string }[] = [
+export const RUN_COPY = localize(RUN_PT, RUN_TRANSLATIONS);
+
+export const RUN_MODES_PT: readonly { mode: IRunMode; icon: string; label: string }[] = [
 	{ mode: "free", icon: "infinity", label: "Livre" },
 	{ mode: "dist", icon: "route", label: "Distância" },
 	{ mode: "time", icon: "timer", label: "Tempo" },
 	{ mode: "team", icon: "users", label: "Correr junto" },
 ];
 
-export const RUN_TOASTS = {
+export const RUN_MODES = localize(RUN_MODES_PT, RUN_MODES_TRANSLATIONS);
+
+export const RUN_TOASTS_PT = {
 	denied: {
 		tone: "warning",
 		title: "Precisamos da sua localização",
@@ -44,3 +61,5 @@ export const RUN_TOASTS = {
 		message: "Tente de novo em instantes.",
 	},
 } as const;
+
+export const RUN_TOASTS = localize(RUN_TOASTS_PT, RUN_TOASTS_TRANSLATIONS);

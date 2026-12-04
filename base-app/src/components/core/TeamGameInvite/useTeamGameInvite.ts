@@ -9,6 +9,7 @@ import { useRunStore } from "@/lib/run";
 import { ITeamGamePlayer } from "@/lib/supabase";
 import { ROUTES } from "@/constants/routes";
 
+import { INVITE_COPY } from "./constants";
 import { useSeenGamesStore } from "./seenStore";
 
 export interface IInviteRow {
@@ -29,7 +30,7 @@ interface IUseTeamGameInviteReturn {
 }
 
 const challengeOf = (p: ITeamGamePlayer): string =>
-	p.km != null && p.pace != null ? `${String(p.km)} km · pace ${formatPace(p.pace)}/km` : "—";
+	p.km != null && p.pace != null ? INVITE_COPY.challenge(p.km, formatPace(p.pace)) : "—";
 
 // Convite da roleta: quem chamou girou e sorteou um desafio para você. O
 // pop-up aparece uma vez por roleta (com o app aberto), com o desafio de
@@ -86,7 +87,7 @@ export const useTeamGameInvite = (): IUseTeamGameInviteReturn => {
 		mine: me ? challengeOf(me) : "",
 		rows: (game?.players ?? []).map((p) => ({
 			id: p.userId,
-			name: p.isYou ? "Você" : p.name,
+			name: p.isYou ? INVITE_COPY.you : p.name,
 			challenge: challengeOf(p),
 			isYou: p.isYou,
 		})),

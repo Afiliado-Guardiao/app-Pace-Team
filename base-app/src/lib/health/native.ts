@@ -11,13 +11,9 @@ import {
 import { IHealthWorkout } from "./types";
 
 const HEART_RATE = "HKQuantityTypeIdentifierHeartRate";
+const DISTANCE = "HKQuantityTypeIdentifierDistanceWalkingRunning";
 // Só leitura: o PACE TEAM não escreve nada no app Saúde
-const READ = [
-	WorkoutTypeIdentifier,
-	WorkoutRouteTypeIdentifier,
-	HEART_RATE,
-	"HKQuantityTypeIdentifierDistanceWalkingRunning",
-] as const;
+const READ = [WorkoutTypeIdentifier, WorkoutRouteTypeIdentifier, HEART_RATE, DISTANCE] as const;
 
 const SECONDS: Record<string, number> = { s: 1, ms: 0.001, min: 60, hr: 3600, h: 3600 };
 
@@ -48,12 +44,37 @@ const avgHrOf = async (w: WorkoutProxyTyped): Promise<number | null> => {
 	}
 };
 
+// Distância do treino; sem ela (alguns relógios e o iOS mais novo só gravam a
+// soma das medições), a soma da distância de corrida durante o treino
+const distanceOf = async (w: WorkoutProxyTyped): Promise<IHealthWorkout["distance"]> => {
+	if (w.totalDistance && w.totalDistance.quantity > 0) {
+		return { quantity: w.totalDistance.quantity, unit: w.totalDistance.unit };
+	}
+	try {
+		const sum = (await w.getStatistic(DISTANCE, "m"))?.sumQuantity;
+		return sum && sum.quantity > 0 ? { quantity: sum.quantity, unit: sum.unit } : null;
+	} catch {
+		return null;
+	}
+};
+
 const routeOf = async (w: WorkoutProxyTyped): Promise<IHealthWorkout["route"]> => {
 	try {
 		const routes = await w.getWorkoutRoutes();
 		return routes.flatMap((r) => r.locations);
 	} catch {
 		return [];
+	}
+};
+
+// O app Saúde marca treino indoor (esteira) com HKIndoorWorkout
+const isIndoorOf = (w: WorkoutProxyTyped): boolean => {
+	try {
+		const meta = w.metadata as Record<string, unknown> | undefined;
+		const flag = meta?.HKIndoorWorkout;
+		return flag === true || flag === 1 || flag === "1";
+	} catch {
+		return false;
 	}
 };
 
@@ -65,12 +86,11 @@ const toPlain = async (w: WorkoutProxyTyped): Promise<IHealthWorkout> => ({
 	durationSeconds:
 		w.duration.quantity * (SECONDS[w.duration.unit] ?? 1) ||
 		(w.endDate.getTime() - w.startDate.getTime()) / 1000,
-	distance: w.totalDistance
-		? { quantity: w.totalDistance.quantity, unit: w.totalDistance.unit }
-		: null,
+	distance: await distanceOf(w),
 	avgHr: await avgHrOf(w),
 	sourceName: w.sourceRevision.source.name || null,
 	route: await routeOf(w),
+	isIndoor: isIndoorOf(w),
 });
 
 // Corridas (e só corridas) salvas no app Saúde a partir de `since`

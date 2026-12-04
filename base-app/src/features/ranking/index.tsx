@@ -15,6 +15,7 @@ import {
 	Sheet,
 	tracking,
 } from "@/components/pace";
+import { LanguageFlag } from "@/components/shared/LanguageFlag";
 import { ITheme, useTheme } from "@/theme";
 import { formatPoints, PHOTOS } from "@/lib/pace";
 
@@ -138,9 +139,10 @@ export const RankingScreen: React.FC = () => {
 						</Text>
 						<Text style={styles.sub}>{ranking.week}</Text>
 					</View>
+					<LanguageFlag />
 					<IconButton
 						icon="map"
-						label="Ver no mapa"
+						label={RANKING_COPY.toMap}
 						onPress={ranking.toggleView}
 						testID="ranking-to-map"
 					/>

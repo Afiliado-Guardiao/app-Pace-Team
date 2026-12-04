@@ -115,7 +115,7 @@ export const ProFeatureScreen: React.FC = () => {
 					onPress={screen.goBack}
 					testID="pro-feature-back-app"
 				>
-					Voltar ao app
+					{PRO_FEATURE_COPY.backToApp}
 				</Button>
 			</ScreenScroll>
 		</View>

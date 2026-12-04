@@ -4,6 +4,8 @@ import { Text, View } from "react-native";
 import { IconButton } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 
+import { HYDRO_COPY } from "../../constants";
+
 interface IHourStepperProps {
 	label: string;
 	hour: number;
@@ -57,7 +59,7 @@ export const HourStepper: React.FC<IHourStepperProps> = ({
 			<Text style={styles.label}>{label}</Text>
 			<IconButton
 				icon="minus"
-				label={`${label}: uma hora antes`}
+				label={HYDRO_COPY.hourEarlier(label)}
 				size={BUTTON}
 				disabled={hour <= min}
 				onPress={() => {
@@ -68,7 +70,7 @@ export const HourStepper: React.FC<IHourStepperProps> = ({
 			<Text style={styles.value}>{`${String(hour)}h`}</Text>
 			<IconButton
 				icon="plus"
-				label={`${label}: uma hora depois`}
+				label={HYDRO_COPY.hourLater(label)}
 				size={BUTTON}
 				disabled={hour >= max}
 				onPress={() => {

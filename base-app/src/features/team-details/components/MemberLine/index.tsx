@@ -43,6 +43,8 @@ export const MemberLine: React.FC<IMemberLineProps> = ({ member, onPress }) => {
 	const { theme } = useTheme();
 	const styles = createMemberLineStyles(theme);
 	const isCaptain = member.role === "Capitão";
+	// A função vem em português dos dados: o rótulo sai na língua escolhida
+	const roleLabel = isCaptain ? TEAM_DETAILS_COPY.captain : TEAM_DETAILS_COPY.athlete;
 
 	return (
 		<Pressable
@@ -67,7 +69,7 @@ export const MemberLine: React.FC<IMemberLineProps> = ({ member, onPress }) => {
 						{member.name}
 					</Text>
 					<Text style={styles.sub}>
-						{`${member.role} · ${formatKm(member.km, 1)}${TEAM_DETAILS_COPY.weekKm}`}
+						{`${roleLabel} · ${formatKm(member.km, 1)}${TEAM_DETAILS_COPY.weekKm}`}
 					</Text>
 				</View>
 				{isCaptain ? <Badge tone="solid">{TEAM_DETAILS_COPY.captain}</Badge> : null}

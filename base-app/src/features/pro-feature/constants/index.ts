@@ -1,3 +1,7 @@
+import { localize } from "@/i18n";
+
+import { PRO_FEATURE_TRANSLATIONS, PRO_FEATURES_TRANSLATIONS } from "./translations";
+
 export type IProFeatureKey = "ai" | "studio" | "analytics" | "hydration";
 
 export interface IProFeatureInfo {
@@ -9,7 +13,8 @@ export interface IProFeatureInfo {
 }
 
 // O que cada recurso Pro faz (a tela que o Free vê antes de assinar)
-export const PRO_FEATURES: Record<IProFeatureKey, IProFeatureInfo> = {
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const PRO_FEATURES_PT: Record<IProFeatureKey, IProFeatureInfo> = {
 	ai: {
 		icon: "sparkles",
 		title: "PACE AI",
@@ -67,11 +72,16 @@ export const PRO_FEATURES: Record<IProFeatureKey, IProFeatureInfo> = {
 	},
 };
 
-export const PRO_FEATURE_COPY = {
+export const PRO_FEATURES = localize(PRO_FEATURES_PT, PRO_FEATURES_TRANSLATIONS);
+
+export const PRO_FEATURE_PT = {
 	inPro: "DISPONÍVEL NO PACE TEAM PRO",
 	cta: "Conhecer o Team Pro",
 	unlocked: "LIBERADO PARA A SUA EQUIPE",
 	soon: "Este recurso chega numa próxima atualização do app. O Pro da sua equipe já está garantido.",
 	seePlan: "Ver o meu Team Pro",
 	openNow: "Abrir agora",
+	backToApp: "Voltar ao app",
 } as const;
+
+export const PRO_FEATURE_COPY = localize(PRO_FEATURE_PT, PRO_FEATURE_TRANSLATIONS);

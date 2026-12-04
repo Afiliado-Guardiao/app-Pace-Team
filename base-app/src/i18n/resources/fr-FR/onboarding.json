@@ -1,0 +1,58 @@
+{
+	"navigation": {
+		"back": "Retour",
+		"continue": "Continuer",
+		"skip": "Passer",
+		"finish": "Terminer"
+	},
+	"errors": {
+		"finalizationFailed": "Impossible de terminer",
+		"checkConnectionAndRetry": "Vérifiez votre connexion et réessayez"
+	},
+	"sync": {
+		"errorTitle": "Erreur lors de l'enregistrement",
+		"errorMessage": "Impossible d'enregistrer vos informations. Vérifiez votre connexion et réessayez.",
+		"retry": "Réessayer"
+	},
+	"validation": {
+		"required": "Champ obligatoire",
+		"invalidEmail": "E-mail invalide"
+	},
+	"transition": {
+		"title": "Faisons connaissance",
+		"subtitle": "Cela prend moins d'une minute"
+	},
+	"steps": {
+		"name": {
+			"title": "Comment doit-on vous appeler ?",
+			"placeholder": "Votre nom"
+		},
+		"email": {
+			"title": "Quel est votre e-mail ?",
+			"placeholder": "vous@email.com"
+		},
+		"birthday": {
+			"title": "Quand êtes-vous né ?",
+			"subtitle": "Sélectionnez votre date de naissance",
+			"pickers": {
+				"day": "Jour",
+				"month": "Mois",
+				"year": "Année"
+			},
+			"months": {
+				"january": "Janvier",
+				"february": "Février",
+				"march": "Mars",
+				"april": "Avril",
+				"may": "Mai",
+				"june": "Juin",
+				"july": "Juillet",
+				"august": "Août",
+				"september": "Septembre",
+				"october": "Octobre",
+				"november": "Novembre",
+				"december": "Décembre"
+			}
+		}
+	}
+}

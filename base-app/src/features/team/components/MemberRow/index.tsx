@@ -86,7 +86,8 @@ export const MemberRow: React.FC<IMemberRowProps> = ({ member, position }) => {
 	const { theme } = useTheme();
 	const styles = createMemberRowStyles(theme, Boolean(member.you));
 	const isCaptain = member.role === "Capitão";
-	const sub = `${member.role} · ${formatKm(member.km, 1)}${TEAM_COPY.weekKm}`;
+	const roleLabel = isCaptain ? TEAM_COPY.captain : TEAM_COPY.athlete;
+	const sub = `${roleLabel} · ${formatKm(member.km, 1)}${TEAM_COPY.weekKm}`;
 
 	return (
 		<GlassSurface appearance={styles.appearance} radius={20} style={styles.row}>
@@ -111,7 +112,7 @@ export const MemberRow: React.FC<IMemberRowProps> = ({ member, position }) => {
 			</View>
 			<Text style={styles.points}>
 				{member.pts}
-				<Text style={styles.pointsUnit}> pts</Text>
+				<Text style={styles.pointsUnit}>{` ${TEAM_COPY.pts}`}</Text>
 			</Text>
 			{position < PODIUM_SIZE ? (
 				<Medal place={position} size={24} />

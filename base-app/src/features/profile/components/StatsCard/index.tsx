@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { BarChart, GlassCard, SegmentedControl } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 
-import { PERIOD_LABELS, PERIODS, PROFILE_COPY } from "../../constants";
+import { PERIOD_LABELS, periodOptions, PROFILE_COPY } from "../../constants";
 
 interface IStatsCardProps {
 	period: keyof typeof PERIOD_LABELS;
@@ -41,6 +41,7 @@ export const StatsCard: React.FC<IStatsCardProps> = ({ period, values, onChange 
 	const styles = createStatsCardStyles(theme);
 	const labels = PERIOD_LABELS[period];
 	const data = values.map((value, i) => ({ value, label: labels[i] ?? "" }));
+	const options = periodOptions();
 
 	return (
 		<GlassCard>
@@ -48,7 +49,7 @@ export const StatsCard: React.FC<IStatsCardProps> = ({ period, values, onChange 
 				<Text style={styles.title}>{PROFILE_COPY.stats}</Text>
 				<SegmentedControl
 					size="sm"
-					options={PERIODS}
+					options={options}
 					value={period}
 					onChange={onChange}
 					style={styles.segment}

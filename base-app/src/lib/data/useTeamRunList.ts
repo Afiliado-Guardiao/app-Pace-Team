@@ -4,6 +4,7 @@ import { distanceParts, formatDurationText, formatPace, IRun, PHOTOS } from "@/l
 import { getTeamRuns, ITeamRunRow } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { DATA_COPY } from "./copy";
 import { DATA_KEYS } from "./keys";
 import { runDate, runTitle } from "./mappers";
 
@@ -17,7 +18,7 @@ const toTeamRun = (r: ITeamRunRow): IRun => {
 	const date = new Date(r.startedAt);
 	return {
 		id: r.id,
-		title: `${r.isYou ? "Você" : r.name} · ${runTitle(date)}`,
+		title: `${r.isYou ? DATA_COPY.you : r.name} · ${runTitle(date)}`,
 		date: runDate(date),
 		km: distanceParts(r.km).value,
 		unit: distanceParts(r.km).unit,
@@ -27,6 +28,8 @@ const toTeamRun = (r: ITeamRunRow): IRun => {
 		status: r.status,
 		image: PHOTOS.teamTrack,
 		route: r.route,
+		place: r.place === "treadmill" ? "treadmill" : "street",
+		proof: r.proof === true,
 	};
 };
 

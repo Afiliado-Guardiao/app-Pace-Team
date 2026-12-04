@@ -15,9 +15,13 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+import { localeOf, teamRunStartText } from "../_shared/pushText.ts";
+
 interface Recipient {
   userId: string;
   token: string;
+  // Língua do colega (profiles.locale)
+  locale?: string;
 }
 
 interface PushTargets {
@@ -94,8 +98,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
   const messages = targets.recipients.map((r) => ({
     to: r.token,
-    title: "Sua equipe está correndo, só falta você! 🏃",
-    body: `${targets.name ?? "Seu colega"} começou a correr agora. Bora junto?`,
+    ...teamRunStartText(localeOf(r.locale), targets.name ?? "Seu colega"),
     sound: "default",
     data: { type: "team_running" },
   }));

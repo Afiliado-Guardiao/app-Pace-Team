@@ -5,6 +5,7 @@ import { Button, Sheet } from "@/components/pace";
 import { useTheme } from "@/theme";
 import { ITeamGame } from "@/lib/supabase";
 
+import { RESULT_COPY as COPY } from "./constants";
 import { resultRows } from "./rows";
 import { createTeamGameResultStyles } from "./styles";
 
@@ -12,17 +13,6 @@ interface IResultSheetProps {
 	game: ITeamGame;
 	onClose: () => void;
 }
-
-const COPY = {
-	title: "Resultado da roleta",
-	win: (pts: number) => `Todos cumpriram! +${String(pts)} pontos para cada um.`,
-	lose: (pts: number) => `Nem todos cumpriram. Quem não cumpriu perdeu ${String(pts)} pontos.`,
-	done: "✓ Concluiu",
-	failed: "✕ Não concluiu",
-	goal: "Desafio",
-	ran: "Correu",
-	ok: "Entendi",
-} as const;
 
 // Quem concluiu, quem não concluiu, o desafio de cada um e o que cada um fez
 export const ResultSheet: React.FC<IResultSheetProps> = ({ game, onClose }) => {

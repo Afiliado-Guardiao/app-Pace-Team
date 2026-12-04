@@ -13,6 +13,10 @@ export const runPayload = (result: IRunResult): ISaveRunPayload => ({
 	km: result.km,
 	finishedAt: result.finishedAt,
 	route: result.points.map((p) => [p.lat, p.lng] as const),
+	// Esteira: o servidor confere a distância com a estimativa pelos passos
+	...(result.place === "treadmill"
+		? { place: "treadmill" as const, estimatedKm: result.estimatedKm ?? 0 }
+		: {}),
 });
 
 const previewSave = (payload: ISaveRunPayload): Promise<ISavedRun> =>

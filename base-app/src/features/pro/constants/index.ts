@@ -1,5 +1,16 @@
-export const PRO_COPY = {
+import { localize } from "@/i18n";
+
+import {
+	PRO_PILLARS_TRANSLATIONS,
+	PRO_STATUS_TRANSLATIONS,
+	PRO_TOASTS_TRANSLATIONS,
+	PRO_TRANSLATIONS,
+} from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const PRO_PT = {
 	back: "Voltar",
+	backToApp: "Voltar ao app",
 	badge: "PACE TEAM PRO",
 	titleStart: "Você lidera.",
 	titleHighlight: "Sua equipe evolui junto.",
@@ -33,8 +44,10 @@ export const PRO_COPY = {
 	doneCta: "Bora!",
 } as const;
 
+export const PRO_COPY = localize(PRO_PT, PRO_TRANSLATIONS);
+
 // Cartão de status: o que muda para cada situação do atleta
-export const PRO_STATUS_COPY = {
+export const PRO_STATUS_PT = {
 	noTeamTitle: "O Team Pro é da equipe",
 	noTeamBody:
 		"Assine aqui e depois monte a sua equipe: uma assinatura vale para você e mais 9 pessoas.",
@@ -64,7 +77,9 @@ export const PRO_STATUS_COPY = {
 	linkCta: "Usar nesta equipe",
 } as const;
 
-export const PRO_TOASTS = {
+export const PRO_STATUS_COPY = localize(PRO_STATUS_PT, PRO_STATUS_TRANSLATIONS);
+
+export const PRO_TOASTS_PT = {
 	restored: { tone: "success", icon: "check-circle-2", title: "Compras restauradas" },
 	nothingToRestore: {
 		tone: "info",
@@ -82,8 +97,10 @@ export const PRO_TOASTS = {
 	error: { tone: "danger", icon: "alert-circle", title: "Não deu certo agora. Tente de novo." },
 } as const;
 
+export const PRO_TOASTS = localize(PRO_TOASTS_PT, PRO_TOASTS_TRANSLATIONS);
+
 // Os quatro pilares do Team Pro
-export const PRO_PILLARS = [
+export const PRO_PILLARS_PT = [
 	{
 		id: "ai",
 		icon: "sparkles",
@@ -109,3 +126,5 @@ export const PRO_PILLARS = [
 		text: "Sua hidratação acompanha seu ritmo. Orientações personalizadas para sua rotina e suas corridas.",
 	},
 ] as const;
+
+export const PRO_PILLARS = localize(PRO_PILLARS_PT, PRO_PILLARS_TRANSLATIONS);

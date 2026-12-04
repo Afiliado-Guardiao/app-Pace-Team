@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { BarChart, GlassCard } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 
-import { TEAM_DETAILS_COPY, WEEK_AREA, WEEK_DAYS } from "../../constants";
+import { TEAM_DETAILS_COPY, WEEK_AREA } from "../../constants";
 
 interface IWeeklyCardProps {
 	// Km de segunda a domingo
@@ -37,7 +37,7 @@ const createWeeklyCardStyles = (theme: ITheme) => {
 export const WeeklyCard: React.FC<IWeeklyCardProps> = ({ days }) => {
 	const { theme } = useTheme();
 	const styles = createWeeklyCardStyles(theme);
-	const data = days.map((value, i) => ({ value, label: WEEK_DAYS.charAt(i) }));
+	const data = days.map((value, i) => ({ value, label: TEAM_DETAILS_COPY.weekDays.charAt(i) }));
 
 	return (
 		<GlassCard>

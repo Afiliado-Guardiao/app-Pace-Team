@@ -28,7 +28,7 @@ export const TeamGameScreen: React.FC = () => {
 						<View style={styles.block}>
 							<Text style={styles.section}>{C.onlineTitle}</Text>
 							<View style={styles.chips}>
-								<Text style={styles.chip}>Você</Text>
+								<Text style={styles.chip}>{C.you}</Text>
 								{s.mates.map((m) => (
 									<Text key={m.id} style={styles.chip}>
 										{m.name}

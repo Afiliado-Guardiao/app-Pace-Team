@@ -1,8 +1,13 @@
+import { localize } from "@/i18n";
+
 import welcomeVideo from "../../../../assets/video/welcome-v2.mp4";
+
+import { WELCOME_TOASTS_TRANSLATIONS, WELCOME_TRANSLATIONS } from "./translations";
 
 export const WELCOME_VIDEO = welcomeVideo;
 
-export const WELCOME_COPY = {
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const WELCOME_PT = {
 	slogan: "Corra junto. Suba no ranking.",
 	title: "Sua corrida vale pontos para o seu time",
 	termsStart: "Ao continuar, você aceita os ",
@@ -17,7 +22,9 @@ export const WELCOME_COPY = {
 	catalog: "Catálogo PACE (dev)",
 } as const;
 
-export const WELCOME_TOASTS = {
+export const WELCOME_COPY = localize(WELCOME_PT, WELCOME_TRANSLATIONS);
+
+export const WELCOME_TOASTS_PT = {
 	appleUnavailable: {
 		tone: "info",
 		title: "Login com Apple",
@@ -34,5 +41,7 @@ export const WELCOME_TOASTS = {
 		message: "Use e-mail e senha por enquanto.",
 	},
 } as const;
+
+export const WELCOME_TOASTS = localize(WELCOME_TOASTS_PT, WELCOME_TOASTS_TRANSLATIONS);
 
 export const WELCOME_ROUTES = { CATALOG: "/catalog" } as const;

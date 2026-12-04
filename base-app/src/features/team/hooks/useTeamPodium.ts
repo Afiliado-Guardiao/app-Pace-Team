@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { formatKm, ITeamMember } from "@/lib/pace";
 
-import { IPodiumMetric } from "../constants";
+import { IPodiumMetric, PODIUM_METRICS, TEAM_COPY } from "../constants";
 
 interface IUseTeamPodiumReturn {
 	metric: IPodiumMetric;
@@ -17,8 +17,8 @@ const BRONZE = 2;
 
 // Pódio semanal da equipe por pontos ou km (top 3 com medalhas).
 export const useTeamPodium = (members: readonly ITeamMember[]): IUseTeamPodiumReturn => {
-	const [metric, setMetric] = useState<IPodiumMetric>("Pontos");
-	const isKm = metric === "Km";
+	const [metric, setMetric] = useState<IPodiumMetric>(PODIUM_METRICS[0]);
+	const isKm = metric === PODIUM_METRICS[1];
 
 	const ranked = useMemo(() => {
 		const score = (m: ITeamMember): number => (isKm ? m.km : m.pts);
@@ -26,7 +26,7 @@ export const useTeamPodium = (members: readonly ITeamMember[]): IUseTeamPodiumRe
 	}, [isKm, members]);
 
 	const format = (value: number): string =>
-		isKm ? `${formatKm(value, 1)} km` : `${String(value)} pts`;
+		isKm ? `${formatKm(value, 1)} km` : `${String(value)} ${TEAM_COPY.pts}`;
 	const score = (m: ITeamMember): number => (isKm ? m.km : m.pts);
 	const myIndex = ranked.findIndex((m) => m.you);
 	const me = ranked.at(myIndex);

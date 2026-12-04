@@ -1,0 +1,12 @@
+{
+	"emailRequired": "E-Mail ist erforderlich",
+	"emailInvalid": "Ungültige E-Mail",
+	"passwordRequired": "Passwort ist erforderlich",
+	"passwordMinLength": "Das Passwort muss mindestens 8 Zeichen haben",
+	"nameRequired": "Name ist erforderlich",
+	"confirmPasswordRequired": "Passwortbestätigung ist erforderlich",
+	"passwordsMismatch": "Die Passwörter stimmen nicht überein",
+	"currentPasswordRequired": "Aktuelles Passwort ist erforderlich",
+	"newPasswordRequired": "Neues Passwort ist erforderlich",
+	"newPasswordMinLength": "Das neue Passwort muss mindestens 8 Zeichen haben"
+}

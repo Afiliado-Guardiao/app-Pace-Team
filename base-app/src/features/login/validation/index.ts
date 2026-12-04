@@ -1,15 +1,19 @@
 import { z } from "zod";
 
-export const loginSchema = z.object({
-	email: z.string().trim().email("Digite um e-mail válido."),
-	password: z.string().min(1, "Digite sua senha."),
-});
+import { LOGIN_COPY } from "../constants";
 
-export type ILoginForm = z.infer<typeof loginSchema>;
+// O esquema é montado na hora de validar: as mensagens saem na língua escolhida
+export const loginSchema = () =>
+	z.object({
+		email: z.string().trim().email(LOGIN_COPY.emailInvalid),
+		password: z.string().min(1, LOGIN_COPY.passwordEmpty),
+	});
+
+export type ILoginForm = z.infer<ReturnType<typeof loginSchema>>;
 export type ILoginErrors = Partial<Record<keyof ILoginForm, string>>;
 
 export const validateLogin = (form: ILoginForm): ILoginErrors => {
-	const result = loginSchema.safeParse(form);
+	const result = loginSchema().safeParse(form);
 	if (result.success) return {};
 	const errors: ILoginErrors = {};
 	for (const issue of result.error.issues) {

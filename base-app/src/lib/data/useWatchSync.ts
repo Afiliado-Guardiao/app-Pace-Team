@@ -25,8 +25,8 @@ const refreshAfterImport = (client: QueryClient): void => {
 };
 
 interface IUseWatchSyncReturn {
-	// Busca agora; devolve quantas corridas entraram (0 se falhar)
-	syncNow: () => Promise<number>;
+	// Busca agora; devolve quantas corridas entraram (null se falhar)
+	syncNow: () => Promise<number | null>;
 }
 
 // Relógio conectado: busca as corridas novas do app Saúde quando o app abre
@@ -35,14 +35,15 @@ export const useWatchSync = (isAuto = false): IUseWatchSyncReturn => {
 	const client = useQueryClient();
 	const isConnected = useWatchStore((s) => s.connectedAt !== null);
 
-	const syncNow = useCallback(async (): Promise<number> => {
+	const syncNow = useCallback(async (): Promise<number | null> => {
 		if (IS_PREVIEW || !useWatchStore.getState().connectedAt) return 0;
 		try {
 			const imported = await syncWatchRuns();
 			if (imported > 0) refreshAfterImport(client);
 			return imported;
 		} catch {
-			return 0;
+			// Sem internet (ou o servidor fora): tenta de novo na próxima abertura
+			return null;
 		}
 	}, [client]);
 

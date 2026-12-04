@@ -1,0 +1,20 @@
+{
+	"EMAIL_ALREADY_EXISTS": "Cet e-mail est déjà utilisé",
+	"INVALID_CREDENTIALS": "E-mail ou mot de passe invalide",
+	"USER_NOT_FOUND": "Utilisateur introuvable",
+	"INVALID_TOKEN": "Session expirée. Reconnectez-vous",
+	"UNAUTHORIZED": "Accès non autorisé",
+	"UNAUTHORIZED_ACCESS": "Vous n'êtes pas autorisé à accéder à cette ressource",
+	"VALIDATION_ERROR": "Erreur de validation",
+	"INTERNAL_SERVER_ERROR": "Une erreur inattendue s'est produite",
+	"SUBSCRIPTION_REQUIRED": "Un abonnement actif est nécessaire",
+	"INVALID_PASSWORD": "Le mot de passe actuel est incorrect",
+	"INVALID_USER_ID": "ID utilisateur invalide",
+	"REFERRAL_CODE_ALREADY_EXISTS": "Ce code de parrainage existe déjà",
+	"ONBOARDING_NOT_FOUND": "Données d'accueil introuvables",
+	"INVALID_ONBOARDING": "Données d'accueil invalides",
+	"INVALID_WEBHOOK": "Erreur de traitement",
+	"DUPLICATE_EVENT": "Cette action a déjà été traitée",
+	"NETWORK_ERROR": "Erreur de connexion. Vérifiez votre internet",
+	"TIMEOUT_ERROR": "Délai dépassé. Veuillez réessayer"
+}

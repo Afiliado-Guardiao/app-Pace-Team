@@ -2,6 +2,7 @@ import React from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { Avatar, GlassSurface, Icon } from "@/components/pace";
+import { RunTags } from "@/components/shared/RunTags";
 import { useTheme } from "@/theme";
 import { IFeedPost } from "@/lib/pace";
 
@@ -48,6 +49,7 @@ export const FeedPostHeader: React.FC<IFeedPostHeaderProps> = ({ post, onOpen, o
 					<Text style={styles.meta} numberOfLines={1}>
 						{meta}
 					</Text>
+					<RunTags place={post.runPlace} proof={post.runProof} />
 				</View>
 			</Pressable>
 			{post.rank ? (

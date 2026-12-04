@@ -8,6 +8,8 @@ import { useStore } from "@/store";
 import { IS_PREVIEW } from "@/constants/preview";
 import { ROUTES } from "@/constants/routes";
 
+import { HOME_COPY } from "../constants";
+
 import { IStackCardId } from "./useHomeStack";
 
 interface IUseHomeScreenReturn {
@@ -23,7 +25,7 @@ interface IUseHomeScreenReturn {
 }
 
 // Sem nome no cadastro: "Atleta" (o nome do design só aparece na prévia)
-const FALLBACK_NAME = IS_PREVIEW ? ME.name : "Atleta";
+const fallbackName = (): string => (IS_PREVIEW ? ME.name : HOME_COPY.athlete);
 
 // Navegação do Início (perfil, notificações, equipe, Modo Virada, corrida da equipe).
 export const useHomeScreen = (): IUseHomeScreenReturn => {
@@ -69,7 +71,7 @@ export const useHomeScreen = (): IUseHomeScreenReturn => {
 	);
 
 	return {
-		userName: user?.name || FALLBACK_NAME,
+		userName: user?.name || fallbackName(),
 		avatarUrl: user?.avatarUrl ?? undefined,
 		hasNotifications: unreadCount > 0,
 		openProfile,

@@ -1,4 +1,16 @@
-export const CHALLENGES_COPY = {
+import { localize } from "@/i18n";
+
+import {
+	CHALLENGE_TABS_TRANSLATIONS,
+	CHALLENGE_TRANSLATIONS,
+	CHALLENGES_INDIVIDUAL_TRANSLATIONS,
+	CHALLENGES_TEAM_TRANSLATIONS,
+	CHALLENGES_TRANSLATIONS,
+	MONTHS_TRANSLATIONS,
+} from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const CHALLENGES_PT = {
 	title: "Desafios e conquistas",
 	individual: "Individuais",
 	team: "Equipe",
@@ -8,8 +20,10 @@ export const CHALLENGES_COPY = {
 	noMedals: "Conclua desafios para desbloquear suas primeiras medalhas.",
 } as const;
 
+export const CHALLENGES_COPY = localize(CHALLENGES_PT, CHALLENGES_TRANSLATIONS);
+
 // Desafios reais (o progresso vem das corridas salvas)
-export const CHALLENGE_COPY = {
+export const CHALLENGE_PT = {
 	km40: "Correr 40 km na semana",
 	km40Reward: "Medalha Constância",
 	runs5: "Completar 5 treinos",
@@ -30,7 +44,9 @@ export const CHALLENGE_COPY = {
 	noTeam: "Entre numa equipe para ver os desafios do time.",
 } as const;
 
-export const MONTHS = [
+export const CHALLENGE_COPY = localize(CHALLENGE_PT, CHALLENGE_TRANSLATIONS);
+
+export const MONTHS_PT = [
 	"Janeiro",
 	"Fevereiro",
 	"Março",
@@ -45,10 +61,14 @@ export const MONTHS = [
 	"Dezembro",
 ] as const;
 
-export const CHALLENGE_TABS = [
-	{ value: "ind", label: CHALLENGES_COPY.individual },
-	{ value: "team", label: CHALLENGES_COPY.team },
+export const MONTHS = localize(MONTHS_PT, MONTHS_TRANSLATIONS);
+
+export const CHALLENGE_TABS_PT = [
+	{ value: "ind", label: "Individuais" },
+	{ value: "team", label: "Equipe" },
 ] as const;
+
+export const CHALLENGE_TABS = localize(CHALLENGE_TABS_PT, CHALLENGE_TABS_TRANSLATIONS);
 
 export interface IChallenge {
 	icon: string;
@@ -60,7 +80,7 @@ export interface IChallenge {
 	reward: string;
 }
 
-export const CHALLENGES_INDIVIDUAL: readonly IChallenge[] = [
+export const CHALLENGES_INDIVIDUAL_PT: readonly IChallenge[] = [
 	{
 		icon: "route",
 		title: "Correr 40 km na semana",
@@ -90,7 +110,12 @@ export const CHALLENGES_INDIVIDUAL: readonly IChallenge[] = [
 	},
 ];
 
-export const CHALLENGES_TEAM: readonly IChallenge[] = [
+export const CHALLENGES_INDIVIDUAL = localize(
+	CHALLENGES_INDIVIDUAL_PT,
+	CHALLENGES_INDIVIDUAL_TRANSLATIONS,
+);
+
+export const CHALLENGES_TEAM_PT: readonly IChallenge[] = [
 	{
 		icon: "users",
 		title: "Time: 250 km coletivos",
@@ -110,6 +135,8 @@ export const CHALLENGES_TEAM: readonly IChallenge[] = [
 		reward: "Selo Temporada 3",
 	},
 ];
+
+export const CHALLENGES_TEAM = localize(CHALLENGES_TEAM_PT, CHALLENGES_TEAM_TRANSLATIONS);
 
 export const UNLOCKED = [
 	{ icon: "sunrise", label: "Madrugador", color: "orange300" },

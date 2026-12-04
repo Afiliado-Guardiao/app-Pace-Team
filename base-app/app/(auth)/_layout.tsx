@@ -12,6 +12,7 @@ import { useWatchSync } from "@/lib/data";
 import { useAuthGuard } from "@/lib/hooks/useAuthGuard";
 import { usePushRouting } from "@/lib/hooks/usePushRouting";
 import { useGpsWarmup } from "@/lib/run";
+import { useSyncLocale } from "@/i18n";
 
 // Área logada: abas com trilho lateral + telas internas empilhadas por cima.
 // O Pace Buddy vive fora do app (atalho e widget do iPhone); aqui o app
@@ -24,6 +25,8 @@ export default function AuthLayout() {
 	useBuddyPresence();
 	useGpsWarmup();
 	usePushRouting();
+	// A língua do app vai para o perfil (avisos e PACE AI nela)
+	useSyncLocale();
 	// Relógio conectado: corridas do app Saúde entram sozinhas
 	useWatchSync(true);
 
@@ -40,6 +43,7 @@ export default function AuthLayout() {
 			>
 				<Stack.Screen name="(tabs)" options={{ animation: "fade" }} />
 				<Stack.Screen name="run-live" options={{ gestureEnabled: false, animation: "fade" }} />
+				<Stack.Screen name="run-treadmill" options={{ gestureEnabled: false, animation: "fade" }} />
 			</Stack>
 			<BuddyLivePanel />
 			<BuddyFlight />

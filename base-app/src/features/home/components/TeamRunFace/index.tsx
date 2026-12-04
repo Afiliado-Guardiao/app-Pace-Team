@@ -83,7 +83,7 @@ export const TeamRunFace: React.FC<{ data: ITeamRunFaceData }> = ({ data }) => {
 					</View>
 				</View>
 				<View pointerEvents="none">
-					<IconButton icon="arrow-up-right" label="Abrir corrida" variant="light" size={44} />
+					<IconButton icon="arrow-up-right" label={HOME_COPY.openRun} variant="light" size={44} />
 				</View>
 			</View>
 			<Text style={styles.km}>

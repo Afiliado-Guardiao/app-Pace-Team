@@ -6,7 +6,7 @@ import { useMyGamePoints, useMyRuns, useMyStats, useRemoveRun, useTeamRunList } 
 import { IRun } from "@/lib/pace";
 import { ROUTES } from "@/constants/routes";
 
-import { HISTORY_COPY, HISTORY_FILTERS, TEAM_FILTER } from "../constants";
+import { HISTORY_COPY, HISTORY_FILTERS } from "../constants";
 
 import { IGameEntry, useHistoryGames } from "./useHistoryGames";
 import { IUseHistoryMonthReturn, useHistoryMonth } from "./useHistoryMonth";
@@ -42,18 +42,19 @@ export const useHistory = (): IUseHistoryReturn => {
 	const { remove } = useRemoveRun();
 	const { games } = useMyGamePoints();
 	const calendar = useHistoryMonth(saved, stats, games);
-	const isTeam = filter === TEAM_FILTER;
+	const [, validated, pending, teamLabel] = HISTORY_FILTERS;
+	const isTeam = filter === teamLabel;
 
 	const runs = useMemo(() => {
 		if (isTeam) return team.runs;
 		const inMonth = allRuns.filter((r) => calendar.isInMonth(r.id));
-		if (filter === "Validadas") return inMonth.filter((r) => r.status === "valid");
-		if (filter === "Pendentes") return inMonth.filter((r) => r.status !== "valid");
+		if (filter === validated) return inMonth.filter((r) => r.status === "valid");
+		if (filter === pending) return inMonth.filter((r) => r.status !== "valid");
 		return inMonth;
-	}, [filter, allRuns, isTeam, team.runs, calendar]);
+	}, [filter, allRuns, isTeam, team.runs, calendar, validated, pending]);
 	const runIds = useMemo(() => runs.map((r) => String(r.id)), [runs]);
 	const gameRows = useHistoryGames(calendar.games, runIds);
-	const hasGames = !isTeam && filter !== "Pendentes";
+	const hasGames = !isTeam && filter !== pending;
 	const isListLoading = isTeam ? team.isLoading : isLoading;
 
 	return {
@@ -66,8 +67,7 @@ export const useHistory = (): IUseHistoryReturn => {
 		isTeam,
 		month: calendar.summary,
 		calendar,
-		showInvalidNote:
-			!isTeam && allRuns.some((r) => r.status === "invalid") && filter !== "Validadas",
+		showInvalidNote: !isTeam && allRuns.some((r) => r.status === "invalid") && filter !== validated,
 		gameOf: (runId) => (hasGames ? (gameRows.byRun.get(String(runId)) ?? null) : null),
 		looseGames: hasGames ? gameRows.loose : [],
 		// Corrida da equipe abre pelo id da equipe (pode ser de um colega)

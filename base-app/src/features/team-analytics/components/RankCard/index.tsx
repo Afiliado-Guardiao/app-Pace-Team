@@ -70,7 +70,7 @@ export const RankCard: React.FC<IRankCardProps> = ({ view }) => {
 						<View key={rank.label} style={styles.col}>
 							<View style={[styles.dot, i === last ? styles.now : styles.idle]}>
 								<Text style={styles.pos}>
-									{rank.position ? `${String(rank.position)}º` : C.rankNone}
+									{rank.position ? C.rankPos(rank.position) : C.rankNone}
 								</Text>
 							</View>
 							<Text style={styles.label}>{rank.label}</Text>

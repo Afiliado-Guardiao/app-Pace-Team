@@ -17,9 +17,15 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+import { fmtPace, gameResultText, gameStartText, localeOf } from "../_shared/pushText.ts";
+
 interface Recipient {
   userId: string;
   token: string;
+  // Língua do colega e o que a roleta sorteou para ele
+  locale?: string;
+  km?: number;
+  paceS?: number;
   body: string;
 }
 
@@ -27,6 +33,10 @@ interface PushTargets {
   gameId?: string;
   title?: string;
   recipients: Recipient[];
+  starter?: string;
+  isSuccess?: boolean;
+  winners?: string | null;
+  losers?: string | null;
 }
 
 interface ExpoTicket {
@@ -106,10 +116,25 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return json({ notified: 0 }, 200);
   }
 
+  // Cada colega recebe na língua dele (sem os dados crus: o texto em português)
+  const textFor = (r: Recipient): { title?: string; body: string } => {
+    const locale = localeOf(r.locale);
+    if (isResult && targets.isSuccess !== undefined) {
+      return gameResultText(locale, {
+        isSuccess: targets.isSuccess,
+        winners: targets.winners ?? null,
+        losers: targets.losers ?? null,
+      });
+    }
+    if (!isResult && targets.starter && r.km !== undefined && r.paceS !== undefined) {
+      const km = locale === "en-US" ? r.km.toFixed(1) : r.km.toFixed(1).replace(".", ",");
+      return gameStartText(locale, { starter: targets.starter, km, pace: fmtPace(r.paceS) });
+    }
+    return { title: targets.title, body: r.body };
+  };
   const messages = targets.recipients.map((r) => ({
     to: r.token,
-    title: targets.title,
-    body: r.body,
+    ...textFor(r),
     sound: "default",
     data: { type, gameId: targets.gameId },
   }));

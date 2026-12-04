@@ -4,6 +4,7 @@ import { Text, View } from "react-native";
 import { Avatar } from "@/components/pace";
 import { useTheme } from "@/theme";
 
+import { HOME_COPY } from "../../constants";
 import { IPresencePerson, ITeamPresence } from "../../hooks/useTeamPresence";
 
 import { createTeamPresenceStyles } from "./styles";
@@ -13,12 +14,6 @@ interface ITeamPresenceProps {
 	// Largura disponível (cabe todo mundo numa fileira só)
 	width: number;
 }
-
-const COPY = {
-	online: (n: number) => `${String(n)} online`,
-	offline: (n: number) => `${String(n)} fora`,
-	you: "Você",
-} as const;
 
 const Person: React.FC<{ person: IPresencePerson; size: number; itemW: number }> = ({
 	person,
@@ -30,14 +25,14 @@ const Person: React.FC<{ person: IPresencePerson; size: number; itemW: number }>
 	return (
 		<View
 			style={styles.person}
-			accessibilityLabel={`${person.name}, ${person.isOnline ? "online" : "fora"}`}
+			accessibilityLabel={`${person.name}, ${person.isOnline ? HOME_COPY.onlineSuffix : HOME_COPY.presenceAway}`}
 		>
 			<View style={styles.photo}>
 				<Avatar src={person.avatarUrl} name={person.name} size={size} />
 				{person.isOnline ? <View style={styles.dot} /> : null}
 			</View>
 			<Text style={styles.name} numberOfLines={2}>
-				{person.isMe ? COPY.you : person.name}
+				{person.isMe ? HOME_COPY.presenceYou : person.name}
 			</Text>
 		</View>
 	);
@@ -58,9 +53,11 @@ export const TeamPresence: React.FC<ITeamPresenceProps> = ({ presence, width }) 
 		<View style={styles.root} testID="home-team-presence">
 			<View style={styles.header}>
 				<View style={styles.headerDot} />
-				<Text style={styles.headerText}>{COPY.online(online.length)}</Text>
+				<Text style={styles.headerText}>{HOME_COPY.presenceOnline(online.length)}</Text>
 				{offline.length > 0 ? (
-					<Text style={styles.headerMuted}>{` · ${COPY.offline(offline.length)}`}</Text>
+					<Text
+						style={styles.headerMuted}
+					>{` · ${HOME_COPY.presenceOffline(offline.length)}`}</Text>
 				) : null}
 			</View>
 			<View style={styles.row}>

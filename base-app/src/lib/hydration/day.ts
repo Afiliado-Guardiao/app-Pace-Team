@@ -1,3 +1,5 @@
+import { decimalMark } from "@/i18n";
+
 import { IHydroLog } from "./store";
 
 // Contas do dia (início do dia no fuso do aparelho)
@@ -28,7 +30,7 @@ export const lastWeek = (logs: readonly IHydroLog[], now: number): IHydroDay[] =
 
 // "1,2 L" / "350 ml"
 export const formatMl = (ml: number): string =>
-	ml >= 1000 ? `${(ml / 1000).toFixed(1).replace(".", ",")} L` : `${String(Math.round(ml))} ml`;
+	ml >= 1000 ? `${(ml / 1000).toFixed(1).replace(".", decimalMark())} L` : `${String(Math.round(ml))} ml`;
 
 // Bud com sede: pouca água para o horário (nunca de manhã cedo)
 export const isThirstyNow = (o: { drankMl: number; targetMl: number; now: number }): boolean => {

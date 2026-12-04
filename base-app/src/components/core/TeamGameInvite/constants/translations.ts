@@ -1,0 +1,61 @@
+import type { ICopyTranslations } from "@/i18n";
+
+import type { INVITE_PT } from "./index";
+
+export const INVITE_TRANSLATIONS: ICopyTranslations<typeof INVITE_PT> = {
+	"en-US": {
+		title: "You're on the team spin wheel!",
+		called: (name) => `${name} called the wheel and spun a challenge for you.`,
+		yours: "Your challenge",
+		all: "Everyone's challenge",
+		accept: "Accept and run",
+		watch: "See the wheel",
+		later: "Not now",
+		you: "You",
+		challenge: (km, pace) => `${String(km)} km · pace ${pace}/km`,
+	},
+	"es-ES": {
+		title: "¡Estás en la ruleta del equipo!",
+		called: (name) => `${name} llamó a la ruleta y sacó un reto para ti.`,
+		yours: "Tu reto",
+		all: "El reto de cada uno",
+		accept: "Aceptar y correr",
+		watch: "Ver la ruleta",
+		later: "Ahora no",
+		you: "Tú",
+		challenge: (km, pace) => `${String(km)} km · ritmo ${pace}/km`,
+	},
+	"fr-FR": {
+		title: "Vous êtes sur la roue de l'équipe !",
+		called: (name) => `${name} a lancé la roue et tiré un défi pour vous.`,
+		yours: "Votre défi",
+		all: "Le défi de chacun",
+		accept: "Accepter et courir",
+		watch: "Voir la roue",
+		later: "Pas maintenant",
+		you: "Vous",
+		challenge: (km, pace) => `${String(km)} km · allure ${pace}/km`,
+	},
+	"de-DE": {
+		title: "Du bist im Team-Glücksrad!",
+		called: (name) => `${name} hat das Glücksrad gestartet und eine Challenge für dich gezogen.`,
+		yours: "Deine Challenge",
+		all: "Die Challenge von jedem",
+		accept: "Annehmen und laufen",
+		watch: "Glücksrad ansehen",
+		later: "Jetzt nicht",
+		you: "Du",
+		challenge: (km, pace) => `${String(km)} km · Pace ${pace}/km`,
+	},
+	"it-IT": {
+		title: "Sei nella ruota della squadra!",
+		called: (name) => `${name} ha chiamato la ruota e ha estratto una sfida per te.`,
+		yours: "La tua sfida",
+		all: "La sfida di ognuno",
+		accept: "Accetta e corri",
+		watch: "Vedi la ruota",
+		later: "Non ora",
+		you: "Tu",
+		challenge: (km, pace) => `${String(km)} km · passo ${pace}/km`,
+	},
+};

@@ -1,0 +1,30 @@
+{
+	"ok": "OK",
+	"tabs": {
+		"home": "Home",
+		"profile": "Profilo"
+	},
+	"buttons": {
+		"continue": "Continua",
+		"cancel": "Annulla",
+		"confirm": "Conferma",
+		"save": "Salva",
+		"back": "Indietro",
+		"next": "Avanti",
+		"finish": "Fine",
+		"retry": "Riprova"
+	},
+	"errors": {
+		"generic": "Qualcosa è andato storto. Riprova.",
+		"network": "Errore di connessione. Controlla internet.",
+		"notFound": "Non trovato",
+		"unauthorized": "Non autorizzato",
+		"serverError": "Errore del server"
+	},
+	"messages": {
+		"loading": "Caricamento…",
+		"success": "Fatto!",
+		"error": "Errore!",
+		"noData": "Nessun dato disponibile"
+	}
+}

@@ -6,6 +6,8 @@ import { accentOf, initialsOf } from "@/components/shared/RankingTrail";
 import { useTheme } from "@/theme";
 import { formatKm, formatPoints, IRankedTeam } from "@/lib/pace";
 
+import { RANKING_COPY } from "../../constants";
+
 interface IMapCardProps {
 	team: IRankedTeam;
 	rank: number;
@@ -15,14 +17,6 @@ interface IMapCardProps {
 }
 
 const PHOTO = 52;
-const COPY = {
-	mine: "· sua equipe",
-	top: "No cume da montanha.",
-	open: "Ver equipe",
-	missing: "Faltam",
-	pts: "pts",
-	toPass: "para passar",
-} as const;
 
 // Card da equipe selecionada no mapa
 export const MapCard: React.FC<IMapCardProps> = ({ team, rank, ahead, onOpen }) => {
@@ -71,7 +65,9 @@ export const MapCard: React.FC<IMapCardProps> = ({ team, rank, ahead, onOpen }) 
 					>
 						{team.name}
 						{team.you ? (
-							<Text style={{ fontSize: 12, color: colors.accent }}>{` ${COPY.mine}`}</Text>
+							<Text
+								style={{ fontSize: 12, color: colors.accent }}
+							>{` ${RANKING_COPY.card.mine}`}</Text>
 						) : null}
 					</Text>
 					<View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 2 }}>
@@ -102,7 +98,9 @@ export const MapCard: React.FC<IMapCardProps> = ({ team, rank, ahead, onOpen }) 
 					}}
 				>
 					{formatPoints(team.points)}
-					<Text style={{ fontSize: 12, color: colors.textSecondary }}>{` ${COPY.pts}`}</Text>
+					<Text
+						style={{ fontSize: 12, color: colors.textSecondary }}
+					>{` ${RANKING_COPY.card.pts}`}</Text>
 				</Text>
 			</View>
 			<View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
@@ -116,18 +114,18 @@ export const MapCard: React.FC<IMapCardProps> = ({ team, rank, ahead, onOpen }) 
 				>
 					{ahead ? (
 						<>
-							{`${COPY.missing} `}
+							{`${RANKING_COPY.card.missing} `}
 							<Text
 								style={{ fontFamily: typography.fonts.bold, color: colors.textPrimary }}
-							>{`${formatPoints(gap)} ${COPY.pts}`}</Text>
-							{` ${COPY.toPass} ${ahead.name}`}
+							>{`${formatPoints(gap)} ${RANKING_COPY.card.pts}`}</Text>
+							{` ${RANKING_COPY.card.toPass} ${ahead.name}`}
 						</>
 					) : (
-						COPY.top
+						RANKING_COPY.card.top
 					)}
 				</Text>
 				<Button size="sm" onPress={onOpen} testID="ranking-map-open-team">
-					{COPY.open}
+					{RANKING_COPY.card.open}
 				</Button>
 			</View>
 		</GlassSurface>

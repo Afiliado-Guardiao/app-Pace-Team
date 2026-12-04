@@ -3,6 +3,7 @@ import { ImageSourcePropType } from "react-native";
 import type { IShareLook } from "@/lib/buddy/shareLook";
 import { formatDistance, formatPace } from "@/lib/pace";
 
+import { DATA_COPY } from "./copy";
 import { ICrewLine } from "./crewArt";
 import { ICrewRunner } from "./useRunCrew";
 
@@ -48,7 +49,7 @@ const firstName = (name: string): string => name.trim().split(" ")[0] ?? name;
 // Nome, distância e o ritmo (ou "correndo", se ainda não terminou)
 const labelOf = (runner: ICrewRunner): string => {
 	const base = `${firstName(runner.name)} · ${formatDistance(runner.km)}`;
-	if (runner.isLive) return `${base} · correndo`;
+	if (runner.isLive) return `${base} · ${DATA_COPY.running}`;
 	return runner.km > 0 && runner.seconds > 0
 		? `${base} · ${formatPace(runner.seconds / runner.km)}`
 		: base;

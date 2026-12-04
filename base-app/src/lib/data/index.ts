@@ -5,7 +5,7 @@ export { fitCrewLines, layoutCrewPins, linePath, pinAnchors } from "./crewArt";
 export { DATA_KEYS } from "./keys";
 export type { ILastRunInput } from "./lastRun";
 export { setLastRun } from "./lastRun";
-export { runDate, runTitle, toRun, watchLine } from "./mappers";
+export { placeLine, runDate, runTitle, toRun, watchLine } from "./mappers";
 export type { IStoredCrewPin } from "./postArt";
 export { fromStoredCrew, routeShape, toStoredCrew } from "./postArt";
 export type { IRunCrew, IRunCrewPin, IRunOwner } from "./runCrew";

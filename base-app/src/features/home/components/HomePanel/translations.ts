@@ -1,0 +1,501 @@
+import type { ICopyTranslations } from "@/i18n";
+
+import type { PANEL_SECTIONS_PT } from "./constants";
+import type { PANEL_COPY_PT, PRO_COPY_PT, PRO_PREVIEW_PT } from "./copy";
+
+// Rótulos das bolinhas, na mesma ordem de PANEL_SECTIONS_PT
+export const PANEL_SECTIONS_TRANSLATIONS: ICopyTranslations<typeof PANEL_SECTIONS_PT> = {
+	"en-US": [
+		{ label: "Points" },
+		{ label: "Buddy" },
+		{ label: "Run" },
+		{ label: "Wheel" },
+		{ label: "Ranking" },
+		{ label: "Team" },
+		{ label: "PACE AI" },
+		{ label: "Water" },
+		{ label: "Studio" },
+		{ label: "Analytics" },
+	],
+	"es-ES": [
+		{ label: "Puntos" },
+		{ label: "Buddy" },
+		{ label: "Carrera" },
+		{ label: "Ruleta" },
+		{ label: "Clasificación" },
+		{ label: "Equipo" },
+		{ label: "PACE AI" },
+		{ label: "Agua" },
+		{ label: "Studio" },
+		{ label: "Analytics" },
+	],
+	"fr-FR": [
+		{ label: "Points" },
+		{ label: "Buddy" },
+		{ label: "Course" },
+		{ label: "Roue" },
+		{ label: "Classement" },
+		{ label: "Équipe" },
+		{ label: "PACE AI" },
+		{ label: "Eau" },
+		{ label: "Studio" },
+		{ label: "Analytics" },
+	],
+	"de-DE": [
+		{ label: "Punkte" },
+		{ label: "Buddy" },
+		{ label: "Lauf" },
+		{ label: "Glücksrad" },
+		{ label: "Rangliste" },
+		{ label: "Team" },
+		{ label: "PACE AI" },
+		{ label: "Wasser" },
+		{ label: "Studio" },
+		{ label: "Analytics" },
+	],
+	"it-IT": [
+		{ label: "Punti" },
+		{ label: "Buddy" },
+		{ label: "Corsa" },
+		{ label: "Ruota" },
+		{ label: "Classifica" },
+		{ label: "Squadra" },
+		{ label: "PACE AI" },
+		{ label: "Acqua" },
+		{ label: "Studio" },
+		{ label: "Analytics" },
+	],
+};
+
+export const PANEL_COPY_TRANSLATIONS: ICopyTranslations<typeof PANEL_COPY_PT> = {
+	"en-US": {
+		points: { title: "Your points", unit: "pts", lineA: "Points this week" },
+		pointsSub: (runs) => (runs === 1 ? "Week · 1 run" : `Week · ${String(runs)} runs`),
+		pointsLeft: (km, goal) => `${km} km to go for your ${String(goal)} km goal`,
+		pointsDone: "Weekly goal smashed!",
+		buddy: { title: "Your week", subtitle: "Every km helps the team." },
+		run: {
+			title: "Run",
+			subtitle: "Ready to head out?",
+			start: "Start run",
+			ready: "GPS ready",
+			last: "Last",
+			time: "Time",
+			pace: "Pace",
+			none: "Your first run shows up here",
+			play: "Start run",
+		},
+		wheel: {
+			title: "Team spin wheel",
+			subtitle: "Names + challenges with your team",
+			text: "Spins through everyone online: each one draws a km and pace challenge.",
+			action: "Start",
+		},
+		ranking: {
+			title: "Ranking",
+			noTeam: "Join a team to compete",
+			inCity: (city) => `in ${city}`,
+			gap: (pts, name) => `${pts} pts to pass ${name}`,
+			top: "Your team leads the city",
+			action: "See ranking",
+		},
+		team: {
+			title: "Team",
+			online: (n, total) => `${String(n)} of ${String(total)} online now`,
+			noTeam: "You don't have a team yet",
+			km: "Team km",
+			points: "Points",
+			invite: "Invite",
+			action: "See team",
+			create: "Create or join a team",
+		},
+		pro: "PRO",
+		open: "Open",
+		unlock: "See what it's like",
+	},
+	"es-ES": {
+		points: { title: "Tus puntos", unit: "pts", lineA: "Puntos de la semana" },
+		pointsSub: (runs) => (runs === 1 ? "Semana · 1 carrera" : `Semana · ${String(runs)} carreras`),
+		pointsLeft: (km, goal) => `Faltan ${km} km para la meta de ${String(goal)} km`,
+		pointsDone: "¡Meta semanal cumplida!",
+		buddy: { title: "Tu semana", subtitle: "Cada km ayuda al equipo." },
+		run: {
+			title: "Carrera",
+			subtitle: "¿Listo para salir?",
+			start: "Empezar carrera",
+			ready: "GPS listo",
+			last: "Última",
+			time: "Tiempo",
+			pace: "Ritmo",
+			none: "Tu primera carrera aparece aquí",
+			play: "Empezar carrera",
+		},
+		wheel: {
+			title: "Ruleta del equipo",
+			subtitle: "Nombres + retos con el equipo",
+			text: "Gira entre quienes están en línea: cada uno saca un reto de km y ritmo.",
+			action: "Empezar",
+		},
+		ranking: {
+			title: "Clasificación",
+			noTeam: "Únete a un equipo para competir",
+			inCity: (city) => `en ${city}`,
+			gap: (pts, name) => `Faltan ${pts} pts para pasar a ${name}`,
+			top: "Tu equipo lidera la ciudad",
+			action: "Ver clasificación",
+		},
+		team: {
+			title: "Equipo",
+			online: (n, total) => `${String(n)} de ${String(total)} en línea ahora`,
+			noTeam: "Aún no tienes equipo",
+			km: "Km del equipo",
+			points: "Puntos",
+			invite: "Invitar",
+			action: "Ver equipo",
+			create: "Crear o unirse a un equipo",
+		},
+		pro: "PRO",
+		open: "Abrir",
+		unlock: "Ver cómo es",
+	},
+	"fr-FR": {
+		points: { title: "Vos points", unit: "pts", lineA: "Points de la semaine" },
+		pointsSub: (runs) => (runs === 1 ? "Semaine · 1 course" : `Semaine · ${String(runs)} courses`),
+		pointsLeft: (km, goal) => `Encore ${km} km pour l'objectif de ${String(goal)} km`,
+		pointsDone: "Objectif de la semaine atteint !",
+		buddy: { title: "Votre semaine", subtitle: "Chaque km aide l'équipe." },
+		run: {
+			title: "Course",
+			subtitle: "Prêt à sortir ?",
+			start: "Lancer une course",
+			ready: "GPS prêt",
+			last: "Dernière",
+			time: "Temps",
+			pace: "Allure",
+			none: "Votre première course apparaît ici",
+			play: "Lancer une course",
+		},
+		wheel: {
+			title: "Roue de l'équipe",
+			subtitle: "Noms + défis avec l'équipe",
+			text: "Elle tourne entre les membres en ligne : chacun tire un défi de km et d'allure.",
+			action: "Commencer",
+		},
+		ranking: {
+			title: "Classement",
+			noTeam: "Rejoignez une équipe pour participer",
+			inCity: (city) => `à ${city}`,
+			gap: (pts, name) => `Encore ${pts} pts pour dépasser ${name}`,
+			top: "Votre équipe mène la ville",
+			action: "Voir le classement",
+		},
+		team: {
+			title: "Équipe",
+			online: (n, total) => `${String(n)} sur ${String(total)} en ligne`,
+			noTeam: "Vous n'avez pas encore d'équipe",
+			km: "Km de l'équipe",
+			points: "Points",
+			invite: "Inviter",
+			action: "Voir l'équipe",
+			create: "Créer ou rejoindre une équipe",
+		},
+		pro: "PRO",
+		open: "Ouvrir",
+		unlock: "Découvrir",
+	},
+	"de-DE": {
+		points: { title: "Deine Punkte", unit: "Pkt.", lineA: "Punkte der Woche" },
+		pointsSub: (runs) => (runs === 1 ? "Woche · 1 Lauf" : `Woche · ${String(runs)} Läufe`),
+		pointsLeft: (km, goal) => `Noch ${km} km bis zum Ziel von ${String(goal)} km`,
+		pointsDone: "Wochenziel geschafft!",
+		buddy: { title: "Deine Woche", subtitle: "Jeder km hilft dem Team." },
+		run: {
+			title: "Lauf",
+			subtitle: "Bereit loszulaufen?",
+			start: "Lauf starten",
+			ready: "GPS bereit",
+			last: "Letzter",
+			time: "Zeit",
+			pace: "Pace",
+			none: "Dein erster Lauf erscheint hier",
+			play: "Lauf starten",
+		},
+		wheel: {
+			title: "Team-Glücksrad",
+			subtitle: "Namen + Challenges mit dem Team",
+			text: "Dreht sich über alle, die online sind: Jeder zieht eine km- und Pace-Challenge.",
+			action: "Starten",
+		},
+		ranking: {
+			title: "Rangliste",
+			noTeam: "Tritt einem Team bei, um mitzumachen",
+			inCity: (city) => `in ${city}`,
+			gap: (pts, name) => `Noch ${pts} Pkt., um ${name} zu überholen`,
+			top: "Dein Team führt die Stadt an",
+			action: "Rangliste ansehen",
+		},
+		team: {
+			title: "Team",
+			online: (n, total) => `${String(n)} von ${String(total)} jetzt online`,
+			noTeam: "Du hast noch kein Team",
+			km: "Team-km",
+			points: "Punkte",
+			invite: "Einladen",
+			action: "Team ansehen",
+			create: "Team erstellen oder beitreten",
+		},
+		pro: "PRO",
+		open: "Öffnen",
+		unlock: "Ansehen",
+	},
+	"it-IT": {
+		points: { title: "I tuoi punti", unit: "pt", lineA: "Punti della settimana" },
+		pointsSub: (runs) => (runs === 1 ? "Settimana · 1 corsa" : `Settimana · ${String(runs)} corse`),
+		pointsLeft: (km, goal) => `Mancano ${km} km all'obiettivo di ${String(goal)} km`,
+		pointsDone: "Obiettivo settimanale raggiunto!",
+		buddy: { title: "La tua settimana", subtitle: "Ogni km aiuta la squadra." },
+		run: {
+			title: "Corsa",
+			subtitle: "Pronto a uscire?",
+			start: "Inizia corsa",
+			ready: "GPS pronto",
+			last: "Ultima",
+			time: "Tempo",
+			pace: "Passo",
+			none: "La tua prima corsa appare qui",
+			play: "Inizia corsa",
+		},
+		wheel: {
+			title: "Ruota della squadra",
+			subtitle: "Nomi + sfide con la squadra",
+			text: "Gira tra chi è online: ognuno pesca una sfida di km e passo.",
+			action: "Inizia",
+		},
+		ranking: {
+			title: "Classifica",
+			noTeam: "Entra in una squadra per sfidare",
+			inCity: (city) => `a ${city}`,
+			gap: (pts, name) => `Mancano ${pts} pt per superare ${name}`,
+			top: "La tua squadra guida la città",
+			action: "Vedi classifica",
+		},
+		team: {
+			title: "Squadra",
+			online: (n, total) => `${String(n)} su ${String(total)} online ora`,
+			noTeam: "Non hai ancora una squadra",
+			km: "Km di squadra",
+			points: "Punti",
+			invite: "Invita",
+			action: "Vedi squadra",
+			create: "Crea o entra in una squadra",
+		},
+		pro: "PRO",
+		open: "Apri",
+		unlock: "Scopri com'è",
+	},
+};
+
+export const PRO_PREVIEW_TRANSLATIONS: ICopyTranslations<typeof PRO_PREVIEW_PT> = {
+	"en-US": {
+		greeting: (name) =>
+			name ? `Hi, ${name}! Ask anything about your runs.` : "Hi! Ask anything about your runs.",
+		questions: ["How was my running week?", "Am I improving?", "How can I improve my pace?"],
+		waterTitle: "Your water today",
+		waterHint: "Tap a glass to log it",
+		thisWeek: "THIS WEEK",
+		weeks: "Last 8 weeks",
+		studioAccessories: [
+			{ name: "Headphones" },
+			{ name: "Visor" },
+			{ name: "Neon headband" },
+			{ name: "Mirrored glasses" },
+			{ name: "Wizard" },
+			{ name: "Samurai" },
+		],
+	},
+	"es-ES": {
+		greeting: (name) =>
+			name
+				? `¡Hola, ${name}! Pregunta lo que quieras sobre tus carreras.`
+				: "¡Hola! Pregunta lo que quieras sobre tus carreras.",
+		questions: [
+			"¿Cómo fue mi semana de carreras?",
+			"¿Estoy mejorando?",
+			"¿Cómo puedo mejorar mi ritmo?",
+		],
+		waterTitle: "Tu agua de hoy",
+		waterHint: "Toca un vaso para registrarlo",
+		thisWeek: "ESTA SEMANA",
+		weeks: "Últimas 8 semanas",
+		studioAccessories: [
+			{ name: "Auriculares" },
+			{ name: "Visera" },
+			{ name: "Cinta neón" },
+			{ name: "Gafas de espejo" },
+			{ name: "Mago" },
+			{ name: "Samurái" },
+		],
+	},
+	"fr-FR": {
+		greeting: (name) =>
+			name
+				? `Salut, ${name} ! Posez vos questions sur vos courses.`
+				: "Salut ! Posez vos questions sur vos courses.",
+		questions: [
+			"Comment s'est passée ma semaine de course ?",
+			"Est-ce que je progresse ?",
+			"Comment améliorer mon allure ?",
+		],
+		waterTitle: "Votre eau du jour",
+		waterHint: "Touchez un verre pour l'enregistrer",
+		thisWeek: "CETTE SEMAINE",
+		weeks: "8 dernières semaines",
+		studioAccessories: [
+			{ name: "Casque" },
+			{ name: "Visière" },
+			{ name: "Bandeau néon" },
+			{ name: "Lunettes miroir" },
+			{ name: "Magicien" },
+			{ name: "Samouraï" },
+		],
+	},
+	"de-DE": {
+		greeting: (name) =>
+			name
+				? `Hi, ${name}! Frag alles, was du über deine Läufe wissen willst.`
+				: "Hi! Frag alles, was du über deine Läufe wissen willst.",
+		questions: [
+			"Wie war meine Laufwoche?",
+			"Werde ich besser?",
+			"Wie kann ich meine Pace verbessern?",
+		],
+		waterTitle: "Dein Wasser heute",
+		waterHint: "Tippe auf ein Glas, um es einzutragen",
+		thisWeek: "DIESE WOCHE",
+		weeks: "Letzte 8 Wochen",
+		studioAccessories: [
+			{ name: "Kopfhörer" },
+			{ name: "Visor" },
+			{ name: "Neon-Stirnband" },
+			{ name: "Verspiegelte Brille" },
+			{ name: "Zauberer" },
+			{ name: "Samurai" },
+		],
+	},
+	"it-IT": {
+		greeting: (name) =>
+			name
+				? `Ciao, ${name}! Chiedi quello che vuoi sulle tue corse.`
+				: "Ciao! Chiedi quello che vuoi sulle tue corse.",
+		questions: [
+			"Com'è andata la mia settimana di corsa?",
+			"Sto migliorando?",
+			"Come posso migliorare il mio passo?",
+		],
+		waterTitle: "La tua acqua di oggi",
+		waterHint: "Tocca un bicchiere per registrarlo",
+		thisWeek: "QUESTA SETTIMANA",
+		weeks: "Ultime 8 settimane",
+		studioAccessories: [
+			{ name: "Cuffie" },
+			{ name: "Visiera" },
+			{ name: "Fascia neon" },
+			{ name: "Occhiali a specchio" },
+			{ name: "Mago" },
+			{ name: "Samurai" },
+		],
+	},
+};
+
+export const PRO_COPY_TRANSLATIONS: ICopyTranslations<typeof PRO_COPY_PT> = {
+	"en-US": {
+		ai: {
+			subtitle: "Your coach by text or voice",
+			text: "Buddy analyzes your runs, answers by text or voice and helps everyone improve.",
+		},
+		hydration: {
+			subtitle: "Water in step with your runs",
+			text: "Your hydration follows your pace, with tips for your routine. You can ask Siri too.",
+		},
+		studio: {
+			subtitle: "Exclusive looks for Buddy",
+			text: "Skins, effects and exclusive looks for Buddy. What you earn by running stays yours.",
+		},
+		analytics: {
+			subtitle: "Your team's performance",
+			text: "Reports on team performance: progress, participation and how far you are from your rival.",
+		},
+	},
+	"es-ES": {
+		ai: {
+			subtitle: "Tu entrenador por texto o voz",
+			text: "Buddy analiza tus carreras, responde por texto o voz y ayuda a cada uno a mejorar.",
+		},
+		hydration: {
+			subtitle: "Agua al ritmo de tus carreras",
+			text: "Tu hidratación sigue tu ritmo, con consejos para tu rutina. También puedes preguntarle a Siri.",
+		},
+		studio: {
+			subtitle: "Looks exclusivos para Buddy",
+			text: "Skins, efectos y looks exclusivos para Buddy. Lo que ganas corriendo sigue siendo tuyo.",
+		},
+		analytics: {
+			subtitle: "El rendimiento del equipo",
+			text: "Informes del rendimiento colectivo: evolución, participación y cuánto falta para el rival.",
+		},
+	},
+	"fr-FR": {
+		ai: {
+			subtitle: "Votre coach par texte ou par la voix",
+			text: "Buddy analyse vos courses, répond par texte ou par la voix et aide chacun à progresser.",
+		},
+		hydration: {
+			subtitle: "L'eau au rythme de vos courses",
+			text: "Votre hydratation suit votre rythme, avec des conseils adaptés à votre routine. Demandez aussi à Siri.",
+		},
+		studio: {
+			subtitle: "Des looks exclusifs pour Buddy",
+			text: "Skins, effets et looks exclusifs pour Buddy. Ce que vous gagnez en courant reste à vous.",
+		},
+		analytics: {
+			subtitle: "La performance de l'équipe",
+			text: "Rapports sur la performance collective : progression, participation et écart avec le rival.",
+		},
+	},
+	"de-DE": {
+		ai: {
+			subtitle: "Dein Coach per Text oder Sprache",
+			text: "Buddy analysiert deine Läufe, antwortet per Text oder Sprache und hilft allen, besser zu werden.",
+		},
+		hydration: {
+			subtitle: "Wasser im Takt deiner Läufe",
+			text: "Deine Hydration folgt deinem Rhythmus, mit Tipps für deinen Alltag. Frag auch Siri.",
+		},
+		studio: {
+			subtitle: "Exklusive Looks für Buddy",
+			text: "Skins, Effekte und exklusive Looks für Buddy. Was du beim Laufen verdienst, bleibt deins.",
+		},
+		analytics: {
+			subtitle: "Die Leistung des Teams",
+			text: "Berichte zur Teamleistung: Entwicklung, Beteiligung und Abstand zum Rivalen.",
+		},
+	},
+	"it-IT": {
+		ai: {
+			subtitle: "Il tuo coach via testo o voce",
+			text: "Buddy analizza le tue corse, risponde via testo o voce e aiuta ognuno a migliorare.",
+		},
+		hydration: {
+			subtitle: "Acqua al ritmo delle tue corse",
+			text: "La tua idratazione segue il tuo ritmo, con consigli per la tua routine. Chiedi anche a Siri.",
+		},
+		studio: {
+			subtitle: "Look esclusivi per Buddy",
+			text: "Skin, effetti e look esclusivi per Buddy. Quello che guadagni correndo resta tuo.",
+		},
+		analytics: {
+			subtitle: "Le prestazioni della squadra",
+			text: "Report sulle prestazioni collettive: evoluzione, partecipazione e distacco dal rivale.",
+		},
+	},
+};

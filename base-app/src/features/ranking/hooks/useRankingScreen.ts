@@ -11,12 +11,10 @@ import { ROUTES } from "@/constants/routes";
 
 import { RANKING_CATEGORIES, RANKING_COPY, RANKING_SCOPES, WORLD_SCOPE } from "../constants";
 
-const SCOPE_KEYS: Record<string, IRankingScope> = {
-	Cidade: "city",
-	Região: "region",
-	Estado: "state",
-	País: "country",
-};
+// Mesma ordem de RANKING_SCOPES (o rótulo muda com a língua, a chave não)
+const SCOPE_KEYS: readonly IRankingScope[] = ["city", "region", "state", "country"];
+const scopeKeyOf = (scope: string): IRankingScope =>
+	SCOPE_KEYS[(RANKING_SCOPES as readonly string[]).indexOf(scope)] ?? "city";
 const PODIUM_SIZE = 3;
 
 // Mapa ou lista: a escolha vale até fechar o app
@@ -46,7 +44,7 @@ export const useRankingScreen = () => {
 	const [isRulesOpen, setIsRulesOpen] = useState(false);
 	const [view, setView] = useState(sessionView);
 	const isWorld = scope === WORLD_SCOPE;
-	const { teams, isLoading } = useRanking(Number(category), SCOPE_KEYS[scope] ?? "city");
+	const { teams, isLoading } = useRanking(Number(category), scopeKeyOf(scope));
 	const hasPodium = teams.length >= PODIUM_SIZE;
 	const noteRank = useBuddyRankStore((s) => s.noteRank);
 	const myPosition = teams.findIndex((t) => t.you) + 1;

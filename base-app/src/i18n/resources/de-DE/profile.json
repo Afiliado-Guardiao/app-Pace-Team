@@ -1,0 +1,87 @@
+{
+	"title": "Profil",
+	"header": {
+		"title": "Profil"
+	},
+	"sections": {
+		"personal": {
+			"title": "Persönliche Daten",
+			"name": "Name",
+			"email": "E-Mail",
+			"birthday": "Geburtsdatum",
+			"password": "Passwort"
+		},
+		"customization": "Anpassung",
+		"indication": "Empfehlung",
+		"legal": "Rechtliches",
+		"support": "Support"
+	},
+	"referral": {
+		"title": "Empfehlung",
+		"copy": "Kopieren",
+		"copied": "Code kopiert!",
+		"applyPlaceholder": "Gib einen Code ein",
+		"applyCta": "Einlösen",
+		"count_one": "{{count}} Freund empfohlen",
+		"count_other": "{{count}} Freunde empfohlen",
+		"usedCode": "Du hast den Code {{code}} verwendet",
+		"applySuccess": "Code eingelöst!",
+		"applyError": "Code konnte nicht eingelöst werden",
+		"applyErrorInvalid": "Ungültiger oder bereits verwendeter Code"
+	},
+	"menu": {
+		"personalDetails": "Persönliche Daten",
+		"adjustGoals": "Ziele anpassen",
+		"password": "Passwort",
+		"affiliate": "Partnerprogramm",
+		"privacy": "Datenschutzerklärung",
+		"terms": "Nutzungsbedingungen",
+		"help": "Hilfe & Support"
+	},
+	"danger": {
+		"title": "Gefahrenzone",
+		"description": "Unwiderrufliche Aktionen. Sei vorsichtig.",
+		"logout": "Abmelden",
+		"deleteAccount": "Konto löschen"
+	},
+	"alerts": {
+		"edit": {
+			"title": {
+				"name": "Name bearbeiten",
+				"email": "E-Mail bearbeiten",
+				"birthday": "Geburtsdatum bearbeiten"
+			},
+			"placeholder": {
+				"name": "Dein Name",
+				"email": "du@email.com",
+				"birthday": "JJJJ-MM-TT"
+			},
+			"error": "Speichern nicht möglich. Versuch es noch mal."
+		},
+		"password": {
+			"currentTitle": "Aktuelles Passwort",
+			"newTitle": "Neues Passwort",
+			"success": "Passwort aktualisiert!",
+			"error": "Passwort konnte nicht aktualisiert werden."
+		},
+		"comingSoon": {
+			"title": "Bald verfügbar",
+			"message": "Diese Funktion ist bald verfügbar."
+		},
+		"logout": {
+			"title": "Abmelden",
+			"message": "Willst du dich wirklich abmelden?",
+			"cancel": "Abbrechen",
+			"confirm": "Bestätigen"
+		},
+		"deleteAccount": {
+			"title": "Konto löschen",
+			"message": "Diese Aktion ist UNWIDERRUFLICH. Alle deine Daten werden dauerhaft gelöscht. Bist du sicher?",
+			"confirmTitle": "Löschen bestätigen",
+			"confirmMessage": "Kontolöschung bestätigen?",
+			"cancel": "Abbrechen",
+			"continue": "Weiter",
+			"delete": "Löschen"
+		}
+	}
+}

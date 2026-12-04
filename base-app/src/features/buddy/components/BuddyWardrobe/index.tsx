@@ -5,6 +5,7 @@ import { MiniBuddy } from "@/components/buddy";
 import { Icon, Label } from "@/components/pace";
 import { useTheme } from "@/theme";
 
+import { BUDDY_SCREEN_COPY as C } from "../../constants";
 import { useBuddyWardrobe } from "../../hooks/useBuddyWardrobe";
 
 import { createBuddyWardrobeStyles } from "./styles";
@@ -24,7 +25,7 @@ export const BuddyWardrobe: React.FC = () => {
 	return (
 		<>
 			<View style={styles.section}>
-				<Label>Cor do Buddy</Label>
+				<Label>{C.colorTitle}</Label>
 				<View style={styles.grid(6)}>
 					{sheet.colors.map((c) => (
 						<Pressable
@@ -43,7 +44,7 @@ export const BuddyWardrobe: React.FC = () => {
 				</View>
 			</View>
 			<View style={styles.section}>
-				<Label>Cores do ranking</Label>
+				<Label>{C.tierTitle}</Label>
 				<View style={styles.grid(6)}>
 					{sheet.tierColors.map((c) => (
 						<Pressable
@@ -62,13 +63,10 @@ export const BuddyWardrobe: React.FC = () => {
 						</Pressable>
 					))}
 				</View>
-				<Text style={styles.note}>
-					Só libera a cor do seu nível atual no ranking semanal. Caiu de nível, o Buddy volta pra
-					sua cor normal.
-				</Text>
+				<Text style={styles.note}>{C.tierNote}</Text>
 			</View>
 			<View style={styles.section}>
-				<Label>Acessórios</Label>
+				<Label>{C.accTitle}</Label>
 				<View style={styles.grid(8)}>
 					{sheet.accItems.map((a) => (
 						<Pressable

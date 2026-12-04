@@ -35,6 +35,7 @@ export const createRunSetupStyles = (theme: ITheme, insets: { top: number; botto
 			justifyContent: "space-between",
 			alignItems: "center",
 		} as ViewStyle,
+		topActions: { flexDirection: "row", gap: spacing[2] } as ViewStyle,
 		bottom: {
 			position: "absolute",
 			left: SIDE,

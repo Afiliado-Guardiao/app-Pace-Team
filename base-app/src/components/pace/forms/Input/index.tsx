@@ -3,6 +3,7 @@ import { Pressable, Text, TextInput, View } from "react-native";
 
 import { useTheme } from "@/theme";
 
+import { PACE_UI_COPY } from "../../constants";
 import { Icon } from "../../core/Icon";
 import { GlassSurface } from "../../primitives";
 
@@ -69,7 +70,7 @@ export const Input: React.FC<IInputProps> = ({
 					<Pressable
 						testID={`${testID}-reveal`}
 						accessibilityRole="button"
-						accessibilityLabel="Mostrar senha"
+						accessibilityLabel={PACE_UI_COPY.showPassword}
 						onPress={field.toggleSecure}
 						hitSlop={8}
 					>

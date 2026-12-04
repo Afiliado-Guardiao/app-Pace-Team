@@ -4,6 +4,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useBuddyStore } from "@/lib/buddy/store";
 
+import { BUDDY_SCREEN_COPY } from "../constants";
+
 interface IUseBuddyScreenReturn {
 	top: number;
 	goalsLabel: string;
@@ -18,7 +20,7 @@ export const useBuddyScreen = (): IUseBuddyScreenReturn => {
 
 	return {
 		top: Math.max(insets.top, 47) + 11,
-		goalsLabel: `${String(goals)}${goals === 1 ? " meta cumprida" : " metas cumpridas"}`,
+		goalsLabel: BUDDY_SCREEN_COPY.goals(goals),
 		goBack: () => {
 			router.back();
 		},

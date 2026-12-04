@@ -1,6 +1,7 @@
 import { ImageSourcePropType } from "react-native";
 
-import { IMedal, MEDALS } from "@/lib/pace";
+import { IMedal, MEDALS_PT } from "@/lib/pace";
+import { localize } from "@/i18n";
 
 import badgeTeam from "../../../assets/prizes/badge_team.png";
 import cemKm from "../../../assets/prizes/cem_km.png";
@@ -26,6 +27,8 @@ import teamTop5Locked from "../../../assets/prizes/team_top5-locked.png";
 import top5 from "../../../assets/prizes/top5.png";
 import top5Locked from "../../../assets/prizes/top5-locked.png";
 
+import { PRIZES_TRANSLATIONS } from "./translations";
+
 // Prêmios 3D do PACE TEAM (imagens geradas no Gemini pelo Wesley): as 6
 // medalhas individuais e as 4 conquistas da equipe. Bloqueado = a mesma
 // imagem apagada, em cinza, com o cadeado de prata no canto.
@@ -50,7 +53,8 @@ const MEDAL_ART: Record<IMedal["id"], [ImageSourcePropType, ImageSourcePropType,
 	explosao: [explosao, explosaoLocked, "Explosão"],
 };
 
-const medalPrizes = MEDALS.map((m): IPrize => {
+// Montados em português; PRIZES troca título e regra pela língua na hora de ler
+const medalPrizes = MEDALS_PT.map((m): IPrize => {
 	const [image, locked, title] = MEDAL_ART[m.id];
 	return { id: m.id, kind: "medal", title, rule: m.rule, image, locked };
 });
@@ -90,8 +94,10 @@ const teamPrizes: IPrize[] = [
 	},
 ];
 
-export const PRIZES: Record<IPrizeId, IPrize> = Object.fromEntries(
+export const PRIZES_PT: Record<IPrizeId, IPrize> = Object.fromEntries(
 	[...medalPrizes, ...teamPrizes].map((p) => [p.id, p]),
 ) as Record<IPrizeId, IPrize>;
+
+export const PRIZES = localize(PRIZES_PT, PRIZES_TRANSLATIONS);
 
 export const PRIZE_ART = { lock, coinPoints, badgeTeam };

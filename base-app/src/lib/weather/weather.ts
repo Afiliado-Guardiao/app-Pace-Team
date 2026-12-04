@@ -1,3 +1,4 @@
+import { WEATHER_COPY } from "./copy";
 import { IWeather, IWeatherPreset, IWeatherReading } from "./types";
 
 const HOT_C = 32;
@@ -90,16 +91,6 @@ export const toWeather = (reading: IWeatherReading | null, now: Date): IWeather 
 	};
 };
 
-const LABELS: Record<IWeatherPreset, string> = {
-	cloudy: "Nublado",
-	day: "Ensolarado",
-	hot: "Calor",
-	cold: "Frio",
-	night: "Noite",
-	rain: "Chuva",
-	storm: "Chuva forte",
-};
-
 const ICONS: Record<IWeatherPreset, string> = {
 	cloudy: "cloud",
 	day: "sun",
@@ -110,7 +101,7 @@ const ICONS: Record<IWeatherPreset, string> = {
 	storm: "cloud-lightning",
 };
 
-export const weatherLabel = (preset: IWeatherPreset): string => LABELS[preset];
+export const weatherLabel = (preset: IWeatherPreset): string => WEATHER_COPY.labels[preset];
 export const weatherIcon = (preset: IWeatherPreset): string => ICONS[preset];
 
 const STORM_RAIN_MIN = 0.85;

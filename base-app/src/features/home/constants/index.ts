@@ -1,4 +1,14 @@
-export const HOME_COPY = {
+import { localize } from "@/i18n";
+
+import {
+	HANDOFF_TRANSLATIONS,
+	HOME_TRANSLATIONS,
+	POST_MENU_TRANSLATIONS,
+	REPORT_REASONS_TRANSLATIONS,
+} from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const HOME_PT = {
 	greeting: "Bem-vindo de volta!",
 	notifications: "Notificações",
 	notificationsOffTitle: "Notificações desligadas",
@@ -28,10 +38,21 @@ export const HOME_COPY = {
 	feedWith: " com ",
 	teamPostBy: "por ",
 	like: "Curtir",
+	runOf: (team: string) => `Corrida de ${team}`,
+	openRun: "Abrir corrida",
+	profile: "Perfil",
+	athlete: "Atleta",
+	presenceOnline: (n: number) => `${String(n)} online`,
+	presenceOffline: (n: number) => `${String(n)} fora`,
+	presenceYou: "Você",
+	presenceAway: "fora",
+	ptsUnit: " pts",
 } as const;
 
+export const HOME_COPY = localize(HOME_PT, HOME_TRANSLATIONS);
+
 // Menu "···" do post (denunciar e bloquear: exigência da App Store para feed)
-export const POST_MENU_COPY = {
+export const POST_MENU_PT = {
 	title: "Opções do post",
 	report: "Denunciar post",
 	reportTitle: "Por que denunciar?",
@@ -61,13 +82,17 @@ export const POST_MENU_COPY = {
 	error: { tone: "danger", icon: "alert-circle", title: "Não deu certo agora. Tente de novo." },
 } as const;
 
-export const REPORT_REASONS = [
+export const POST_MENU_COPY = localize(POST_MENU_PT, POST_MENU_TRANSLATIONS);
+
+export const REPORT_REASONS_PT = [
 	{ value: "ofensivo", label: "Ofensivo ou discurso de ódio" },
 	{ value: "nudez", label: "Nudez ou conteúdo sexual" },
 	{ value: "spam", label: "Spam ou propaganda" },
 	{ value: "fraude", label: "Corrida falsa (fraude no ranking)" },
 	{ value: "outro", label: "Outro motivo" },
 ] as const;
+
+export const REPORT_REASONS = localize(REPORT_REASONS_PT, REPORT_REASONS_TRANSLATIONS);
 
 // Semana do atleta (protótipo): 32,4 de 40 km
 export const WEEK_PROGRESS = { km: 32.4, goal: 40, display: "32,4", points: "512", rank: "4º" };
@@ -96,7 +121,7 @@ export const STACK_POSES = {
 export const DOUBLE_TAP_MS = 320;
 
 // Equipe do onboarding quando o login da Apple cai na conta que o atleta já tinha
-export const HANDOFF_COPY = {
+export const HANDOFF_PT = {
 	title: (current: string) => `Você já está na equipe ${current}`,
 	body: (created: string, current: string) =>
 		`No cadastro você criou a equipe ${created}. Quer sair da ${current} e ir para a ${created}? Se você era o capitão, o integrante mais antigo assume. Se ninguém sobrar, a equipe é apagada.`,
@@ -107,3 +132,5 @@ export const HANDOFF_COPY = {
 	stayed: (name: string) => `Você continua na equipe ${name}.`,
 	failed: "Não deu certo agora. Verifique a conexão e tente de novo.",
 } as const;
+
+export const HANDOFF_COPY = localize(HANDOFF_PT, HANDOFF_TRANSLATIONS);

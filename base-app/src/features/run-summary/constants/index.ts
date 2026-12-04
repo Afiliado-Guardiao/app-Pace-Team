@@ -1,9 +1,14 @@
+import { localize } from "@/i18n";
+
+import { RUN_SUMMARY_TRANSLATIONS } from "./translations";
+
 // Resultado de exemplo quando não há corrida recente (prévia e histórico)
 export const FALLBACK_RESULT = { seconds: 3252, km: 10.58 } as const;
 // Pontos provisórios por km (protótipo; a regra final vem do backend)
 export const POINTS_PER_KM = 8.1;
 
-export const RUN_SUMMARY_COPY = {
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const RUN_SUMMARY_PT = {
 	titleDone: "Corrida concluída",
 	titleDetail: "Detalhes da corrida",
 	share: "Compartilhar",
@@ -42,4 +47,7 @@ export const RUN_SUMMARY_COPY = {
 	running: "correndo",
 	inTime: "em",
 	groupNote: "Pontos de cada integrante passam por verificação antes de entrar no ranking.",
+	pts: "pts",
 } as const;
+
+export const RUN_SUMMARY_COPY = localize(RUN_SUMMARY_PT, RUN_SUMMARY_TRANSLATIONS);

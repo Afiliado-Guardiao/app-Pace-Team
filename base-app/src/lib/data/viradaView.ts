@@ -1,6 +1,8 @@
 import { IRankedTeam, IViradaScenario, IViradaState } from "@/lib/pace";
 import { IVirada } from "@/lib/supabase";
 
+import { DATA_COPY } from "./copy";
+
 // Modo Virada no formato das telas (card do Início e tela da disputa).
 export interface IViradaRankRow extends IRankedTeam {
 	position: number;
@@ -36,9 +38,7 @@ const TIGHT_GAP = 200;
 // Texto do que falta: "Uma corrida de 8 km resolve." ou "24 km da equipe resolvem."
 const kmToFlip = (gap: number): string => {
 	const km = Math.ceil((gap + 1) / PTS_PER_KM);
-	return km <= MAX_KM_PER_RUN
-		? `Uma corrida de ${String(km)} km resolve.`
-		: `${String(km)} km da equipe resolvem.`;
+	return km <= MAX_KM_PER_RUN ? DATA_COPY.oneRun(km) : DATA_COPY.teamKm(km);
 };
 
 type IScenarioPick = Pick<IViradaView, "state" | "scenario" | "title">;
@@ -49,17 +49,22 @@ const leading = (base: IScenarioBase, rivalName: string): IScenarioPick => {
 	const lead = base.us - base.rival;
 	return {
 		state: "done",
-		title: { start: "Vocês estão", highlight: "na frente!" },
+		title: { start: DATA_COPY.aheadTitle.start, highlight: DATA_COPY.aheadTitle.highlight },
 		scenario: {
 			...base,
-			label: "Na liderança",
+			label: DATA_COPY.leading,
 			tone: "success",
 			icon: "trophy",
-			msg: `${String(lead)} pts à frente dos ${rivalName}`,
-			sub: `+${String(lead)} pts à frente · ${String(base.pos)}º na cidade`,
+			msg: DATA_COPY.leadMsg(lead, rivalName),
+			sub: DATA_COPY.leadSub(lead, base.pos),
 			progress: 1,
 		},
 	};
+};
+
+const closeLabel = (isClose: boolean, isTight: boolean): string => {
+	if (isClose) return DATA_COPY.almost;
+	return isTight ? DATA_COPY.balanced : DATA_COPY.chasing;
 };
 
 // Rival à frente: perto (ultrapassando) ou ainda longe (disputa).
@@ -71,16 +76,17 @@ const chasing = (base: IScenarioBase): IScenarioPick => {
 	return {
 		state: isClose ? "overtaking" : "equal",
 		title: isClose
-			? { start: "Estamos", highlight: "chegando" }
-			: { start: "Placar", highlight: isTight ? "apertado" : "em aberto" },
+			? { start: DATA_COPY.closingTitle.start, highlight: DATA_COPY.closingTitle.highlight }
+			: {
+					start: DATA_COPY.scoreStart,
+					highlight: isTight ? DATA_COPY.scoreTight : DATA_COPY.scoreOpen,
+				},
 		scenario: {
 			...base,
-			label: isClose ? "Quase lá" : isTight ? "Disputa equilibrada" : "Em busca da virada",
+			label: closeLabel(isClose, isTight),
 			tone: isClose ? "accent" : "warning",
 			icon: isClose ? "trending-up" : "scale",
-			msg: isClose
-				? `Faltam só ${String(gap + 1)} pts!`
-				: `Faltam ${String(gap + 1)} pts para ultrapassar`,
+			msg: isClose ? DATA_COPY.gapClose(gap + 1) : DATA_COPY.gapFar(gap + 1),
 			sub: kmToFlip(gap),
 			progress,
 		},
@@ -103,9 +109,7 @@ export const toViradaView = (data: IVirada): IViradaView => {
 		team: { name: data.team.name, city: data.team.city },
 		rival: { name: data.rival?.name ?? "", city: data.rival?.city ?? "" },
 		move:
-			scenario.state === "done"
-				? `Agora em ${String(pos)}º`
-				: `${String(pos)}º → ${String(rivalPos)}º`,
+			scenario.state === "done" ? DATA_COPY.nowAt(pos) : `${String(pos)}º → ${String(rivalPos)}º`,
 		rows: data.rows.map((r) => ({
 			id: r.id,
 			name: r.name,
@@ -118,13 +122,13 @@ export const toViradaView = (data: IVirada): IViradaView => {
 		})),
 		week: { us: data.weekDays.us, them: data.weekDays.them ?? [] },
 		headToHead: data.headToHead.map((h) => ({
-			week: `Semana ${String(h.week)}`,
+			week: DATA_COPY.week(h.week),
 			us: h.us,
 			them: h.them,
 		})),
 		members: data.members
 			.map((m) => ({
-				name: m.name || "Atleta",
+				name: m.name || DATA_COPY.athlete,
 				role: m.role === "captain" ? "Capitão" : "Atleta",
 				points: m.points,
 				you: m.isYou,

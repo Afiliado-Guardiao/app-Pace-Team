@@ -1,0 +1,33 @@
+{
+	"title": "Start",
+	"welcome": "Willkommen in der App",
+	"greeting": {
+		"morning": "Guten Morgen, {{name}}!",
+		"afternoon": "Guten Tag, {{name}}!",
+		"evening": "Guten Abend, {{name}}!",
+		"morningNoName": "Guten Morgen!",
+		"afternoonNoName": "Guten Tag!",
+		"eveningNoName": "Guten Abend!"
+	},
+	"yourData": {
+		"title": "Deine Daten",
+		"email": "E-Mail",
+		"birthday": "Geburtstag",
+		"memberSince": "Mitglied seit",
+		"notProvided": "Nicht angegeben"
+	},
+	"starter": {
+		"title": "Dein Ausgangspunkt",
+		"subtitle": "Das ist das Grundgerüst deiner App. Bau von hier aus weiter."
+	},
+	"referralPrompt": {
+		"title": "Wurdest du empfohlen?",
+		"message": "Wenn dich jemand empfohlen hat, gib den Code ein. (Optional)",
+		"confirmLabel": "Ja, ich habe einen Code",
+		"skipLabel": "Überspringen",
+		"inputTitle": "Empfehlungscode",
+		"inputPlaceholder": "z. B.: ABC123",
+		"applied": "Code erfolgreich eingelöst",
+		"errorInvalid": "Ungültiger Code"
+	}
+}

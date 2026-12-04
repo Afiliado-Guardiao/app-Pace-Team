@@ -8,6 +8,8 @@ import { useBuddyLook } from "@/lib/buddy/useBuddyLook";
 import { formatDurationText, formatPace } from "@/lib/pace";
 import { IRouteComparison } from "@/lib/run";
 
+import { ROUTE_COMPARE_COPY as COPY } from "./constants";
+
 interface IRouteCompareCardProps {
 	comparison: IRouteComparison;
 	// "Ter, 27 out" — quando foi a vez anterior
@@ -15,18 +17,6 @@ interface IRouteCompareCardProps {
 }
 
 const BUDDY_SCALE = 0.46;
-const COPY = {
-	title: "Mesmo percurso de ",
-	faster: " mais rápido",
-	slower: " mais lento",
-	tie: "Mesmo tempo da última vez",
-	now: " agora · ",
-	before: " antes",
-	cheerFast: "Recorde no percurso! Você está voando 🎉",
-	cheerSlow: "Quase! Na próxima você bate o seu tempo.",
-	cheerTie: "Empatou com você mesmo. Bora superar!",
-} as const;
-
 const createRouteCompareStyles = (theme: ITheme, isFaster: boolean, isTie: boolean) => {
 	const { colors, typography } = theme.pace;
 	const tone = isTie ? colors.textSecondary : isFaster ? colors.statusSuccess : colors.statusDanger;
@@ -108,7 +98,7 @@ export const RouteCompareCard: React.FC<IRouteCompareCardProps> = ({
 						)}
 						<Text style={styles.deltaText}>{deltaText}</Text>
 					</View>
-					<Text style={styles.sub}>{`Pace: ${paces}`}</Text>
+					<Text style={styles.sub}>{`${COPY.pace}${paces}`}</Text>
 					<Text style={styles.cheer}>{cheer}</Text>
 				</View>
 			</View>

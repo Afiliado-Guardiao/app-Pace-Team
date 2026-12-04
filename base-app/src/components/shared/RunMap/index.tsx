@@ -5,6 +5,7 @@ import MapView, { Circle, LatLng, Marker } from "react-native-maps";
 
 import { useTheme } from "@/theme";
 
+import { RUN_MAP_COPY } from "./constants";
 import { MapLine } from "./MapLine";
 import { MapPin } from "./MapPin";
 import { EndPin, FriendPin, MePin, RegionLabel, StartPin } from "./markers";
@@ -59,7 +60,7 @@ export const RunMap: React.FC<IRunMapProps> = ({
 	// O atleta: o Bud dele (ou a foto) com "Você"; sem nenhum, o ponto branco
 	const hasBadge = Boolean(meLook ?? meImage);
 	const mePin = hasBadge ? (
-		<FriendPin image={meImage} look={meLook} name="Você" label="Você" />
+		<FriendPin image={meImage} look={meLook} name={RUN_MAP_COPY.you} label={RUN_MAP_COPY.you} />
 	) : (
 		<MePin />
 	);

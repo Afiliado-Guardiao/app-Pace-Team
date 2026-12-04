@@ -12,6 +12,8 @@ export interface IWatchRun {
 	avgHr: number | null;
 	// Quem gravou ("Apple Watch", "Garmin Connect"…)
 	deviceName: string | null;
+	// Treino indoor (esteira): o relógio mediu a distância sem GPS
+	place: "street" | "treadmill";
 }
 
 // Treino do app Saúde já em números simples (antes de virar corrida)
@@ -24,4 +26,6 @@ export interface IHealthWorkout {
 	avgHr: number | null;
 	sourceName: string | null;
 	route: readonly { latitude: number; longitude: number }[];
+	// O relógio marcou como treino indoor (esteira)
+	isIndoor?: boolean;
 }

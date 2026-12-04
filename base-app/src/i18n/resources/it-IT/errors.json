@@ -1,0 +1,20 @@
+{
+	"EMAIL_ALREADY_EXISTS": "Questa e-mail è già in uso",
+	"INVALID_CREDENTIALS": "E-mail o password non validi",
+	"USER_NOT_FOUND": "Utente non trovato",
+	"INVALID_TOKEN": "Sessione scaduta. Accedi di nuovo",
+	"UNAUTHORIZED": "Accesso non autorizzato",
+	"UNAUTHORIZED_ACCESS": "Non sei autorizzato ad accedere a questa risorsa",
+	"VALIDATION_ERROR": "Errore di convalida",
+	"INTERNAL_SERVER_ERROR": "Si è verificato un errore imprevisto",
+	"SUBSCRIPTION_REQUIRED": "Serve un abbonamento attivo",
+	"INVALID_PASSWORD": "La password attuale non è corretta",
+	"INVALID_USER_ID": "ID utente non valido",
+	"REFERRAL_CODE_ALREADY_EXISTS": "Questo codice invito esiste già",
+	"ONBOARDING_NOT_FOUND": "Dati di onboarding non trovati",
+	"INVALID_ONBOARDING": "Dati di onboarding non validi",
+	"INVALID_WEBHOOK": "Errore di elaborazione",
+	"DUPLICATE_EVENT": "Questa azione è già stata elaborata",
+	"NETWORK_ERROR": "Errore di connessione. Controlla internet",
+	"TIMEOUT_ERROR": "Tempo scaduto. Riprova"
+}

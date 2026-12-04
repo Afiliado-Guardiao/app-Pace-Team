@@ -4,17 +4,8 @@ import { Text, View } from "react-native";
 import { Button, Sheet } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 
+import { INVITE_COPY as COPY } from "./constants";
 import { useTeamGameInvite } from "./useTeamGameInvite";
-
-const COPY = {
-	title: "Você está na roleta da equipe!",
-	called: (name: string) => `${name} chamou a roleta e girou um desafio para você.`,
-	yours: "Seu desafio",
-	all: "O desafio de cada um",
-	accept: "Aceitar e correr",
-	watch: "Ver a roleta",
-	later: "Agora não",
-} as const;
 
 const createInviteStyles = (theme: ITheme) => {
 	const { colors, spacing, typography } = theme.pace;

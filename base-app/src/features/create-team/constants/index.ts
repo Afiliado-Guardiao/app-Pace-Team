@@ -1,4 +1,9 @@
-export const CREATE_TEAM_COPY = {
+import { localize } from "@/i18n";
+
+import { CREATE_TEAM_TRANSLATIONS } from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const CREATE_TEAM_PT = {
 	title: "Criar equipe",
 	editTitle: "Editar equipe",
 	editSubmit: "Salvar alterações",
@@ -37,17 +42,18 @@ export const CREATE_TEAM_COPY = {
 	namePlaceholder: "Ex.: Pace Sharks",
 } as const;
 
+export const CREATE_TEAM_COPY = localize(CREATE_TEAM_PT, CREATE_TEAM_TRANSLATIONS);
+
 // 2 = dupla (casal, amigos); a cidade e a região vêm de @/lib/pace (places)
 export const SIZE_OPTIONS = ["2", "3", "5", "10"] as const;
-// "Outra": a pessoa escolhe qualquer número de 2 a 50
+// "Outra": a pessoa escolhe qualquer número de 2 a 50. É função para o
+// rótulo sair na língua escolhida na hora de desenhar
 export const MIN_TEAM_SIZE = 2;
 export const MAX_TEAM_SIZE = 50;
-export const OTHER_SIZE_OPTIONS = Array.from(
-	{ length: MAX_TEAM_SIZE - MIN_TEAM_SIZE + 1 },
-	(_, i) => ({
+export const OTHER_SIZE_OPTIONS = (): { value: string; label: string }[] =>
+	Array.from({ length: MAX_TEAM_SIZE - MIN_TEAM_SIZE + 1 }, (_, i) => ({
 		value: String(i + MIN_TEAM_SIZE),
 		label: `${String(i + MIN_TEAM_SIZE)}${CREATE_TEAM_COPY.members}`,
-	}),
-);
+	}));
 // Só o capitão entrou até agora
 export const JOINED = 1;

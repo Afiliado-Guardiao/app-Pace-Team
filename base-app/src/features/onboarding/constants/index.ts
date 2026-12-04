@@ -1,8 +1,11 @@
 import { ImageSourcePropType } from "react-native";
 
 import { PHOTOS } from "@/lib/pace";
+import { localize } from "@/i18n";
 
 import appIconTile from "../../../../assets/brand/app-icon-tile.png";
+
+import { ONBOARDING_TRANSLATIONS, SLIDES_TRANSLATIONS } from "./translations";
 
 export const APP_ICON_TILE = appIconTile;
 
@@ -13,7 +16,8 @@ export interface IOnboardingSlide {
 	text: string;
 }
 
-export const SLIDES: readonly IOnboardingSlide[] = [
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const SLIDES_PT: readonly IOnboardingSlide[] = [
 	{
 		image: PHOTOS.onbCrewGoggles,
 		lineA: "Monte sua",
@@ -28,16 +32,22 @@ export const SLIDES: readonly IOnboardingSlide[] = [
 	},
 ];
 
+export const SLIDES = localize(SLIDES_PT, SLIDES_TRANSLATIONS);
+
 // O último passo é a animação "órbita" (fora da lista de fotos)
 export const STEP_COUNT = SLIDES.length + 1;
 
-export const ONBOARDING_COPY = {
+export const ONBOARDING_PT = {
 	skip: "Pular",
 	next: "Próximo",
+	// Rótulo de acessibilidade de cada bolinha
+	step: (n: string): string => `Passo ${n}`,
 	orbitText: "Conecte-se com seus amigos, corra junto e",
 	orbitHighlight: "suba no ranking",
 	brand: "PACE TEAM",
 } as const;
+
+export const ONBOARDING_COPY = localize(ONBOARDING_PT, ONBOARDING_TRANSLATIONS);
 
 export const SLIDE_FADE = 600;
 

@@ -3,6 +3,8 @@ import { DimensionValue } from "react-native";
 import { formatKm } from "@/lib/pace";
 import { IAnalyticsMember, ITeamAnalytics } from "@/lib/supabase";
 
+import { ANALYTICS_INSIGHTS as T } from "../constants";
+
 export interface IInsight {
 	icon: string;
 	text: string;
@@ -51,26 +53,24 @@ const firstName = (name: string): string => name.split(" ")[0] ?? name;
 const sum = (list: readonly number[]): number => list.reduce((a, b) => a + b, 0);
 
 const insightsOf = (a: ITeamAnalytics, v: Omit<IAnalyticsView, "insights">): IInsight[] => {
-	const out: IInsight[] = [
-		{ icon: "route", text: `A equipe correu ${v.weekKm} km nesta semana.`, tone: "accent" },
-	];
+	const out: IInsight[] = [{ icon: "route", text: T.weekKm(v.weekKm), tone: "accent" }];
 	if (v.deltaPct !== null) {
 		const up = v.deltaPct >= 0;
 		out.push({
 			icon: up ? "trending-up" : "trending-down",
-			text: `${up ? "+" : ""}${String(v.deltaPct)}% em relação à semana passada.`,
+			text: T.delta(`${up ? "+" : ""}${String(v.deltaPct)}`),
 			tone: up ? "good" : "bad",
 		});
 	}
 	out.push({
 		icon: "users",
-		text: `${String(v.runners)} de ${String(v.members)} integrantes correram.`,
+		text: T.runners(v.runners, v.members),
 		tone: "accent",
 	});
 	if (a.rival && a.rival.gapKm > 0) {
 		out.push({
 			icon: "flag",
-			text: `Faltam ${formatKm(a.rival.gapKm, 1)} km para alcançar a ${a.rival.name}.`,
+			text: T.rival(formatKm(a.rival.gapKm, 1), a.rival.name),
 			tone: "accent",
 		});
 	}
@@ -78,7 +78,7 @@ const insightsOf = (a: ITeamAnalytics, v: Omit<IAnalyticsView, "insights">): IIn
 	if (best) {
 		out.push({
 			icon: "flame",
-			text: `Mais constante: ${firstName(best.name)}, ${String(best.weekDays)} dias de corrida na semana.`,
+			text: T.consistent(firstName(best.name), best.weekDays),
 			tone: "good",
 		});
 	}
@@ -87,7 +87,7 @@ const insightsOf = (a: ITeamAnalytics, v: Omit<IAnalyticsView, "insights">): IIn
 		const n = Math.abs(v.climbed);
 		out.push({
 			icon: up ? "arrow-up" : "arrow-down",
-			text: `A equipe ${up ? "subiu" : "caiu"} ${String(n)} ${n === 1 ? "posição" : "posições"} no ranking.`,
+			text: up ? T.climbedUp(n) : T.climbedDown(n),
 			tone: up ? "good" : "bad",
 		});
 	}
@@ -95,7 +95,7 @@ const insightsOf = (a: ITeamAnalytics, v: Omit<IAnalyticsView, "insights">): IIn
 	if (help.length)
 		out.push({
 			icon: "heart-handshake",
-			text: `Ainda não correram: ${help.join(", ")}. Bora chamar?`,
+			text: T.notRan(help.join(", ")),
 			tone: "bad",
 		});
 	return out;

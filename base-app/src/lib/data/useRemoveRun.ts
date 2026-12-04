@@ -2,28 +2,22 @@ import { Alert } from "react-native";
 
 import { IRun } from "@/lib/pace";
 
+import { DATA_COPY } from "./copy";
 import { useDeleteRun } from "./useDeleteRun";
-
-const COPY = {
-	title: "Excluir corrida validada?",
-	body: "Os pontos dela saem da sua equipe no ranking.",
-	cancel: "Cancelar",
-	confirm: "Excluir",
-} as const;
 
 // Corrida validada vale pontos: pergunta antes de apagar
 const confirmValid = (): Promise<boolean> =>
 	new Promise((resolve) => {
-		Alert.alert(COPY.title, COPY.body, [
+		Alert.alert(DATA_COPY.removeTitle, DATA_COPY.removeBody, [
 			{
-				text: COPY.cancel,
+				text: DATA_COPY.removeCancel,
 				style: "cancel",
 				onPress: () => {
 					resolve(false);
 				},
 			},
 			{
-				text: COPY.confirm,
+				text: DATA_COPY.removeConfirm,
 				style: "destructive",
 				onPress: () => {
 					resolve(true);

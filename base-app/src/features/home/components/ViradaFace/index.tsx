@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { CountUp, GlassSurface, Icon } from "@/components/pace";
 import { useTheme } from "@/theme";
 
-import { STACK } from "../../constants";
+import { HOME_COPY, STACK } from "../../constants";
 import { IViradaFaceData } from "../../hooks/useHomeFaces";
 import { FlameBadge } from "../FlameBadge";
 import { ProgressLine } from "../ProgressLine";
@@ -46,7 +46,7 @@ export const ViradaFace: React.FC<{ data: IViradaFaceData; isFresh: boolean }> =
 					<Text style={styles.diff}>
 						{data.sign}
 						<CountUp key={data.diff} value={data.diff} />
-						<Text style={styles.diffUnit}> pts</Text>
+						<Text style={styles.diffUnit}>{HOME_COPY.ptsUnit}</Text>
 					</Text>
 					<Text style={styles.position}>{data.move}</Text>
 				</View>

@@ -1,4 +1,9 @@
-export const INVITE_COPY = {
+import { localize } from "@/i18n";
+
+import { INVITE_TRANSLATIONS } from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const INVITE_PT = {
 	title: "Convidar amigos",
 	team: "Pace Sharks · 5 x 5",
 	leftOne: " vaga restante",
@@ -28,5 +33,7 @@ export const INVITE_COPY = {
 	noTeamBody: "Crie uma equipe para convidar amigos.",
 	nobody: "Nenhum atleta encontrado.",
 } as const;
+
+export const INVITE_COPY = localize(INVITE_PT, INVITE_TRANSLATIONS);
 
 export const INVITE_LINK_BASE = "paceteam://invite/";

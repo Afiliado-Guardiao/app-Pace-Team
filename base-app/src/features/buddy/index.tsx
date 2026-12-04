@@ -23,7 +23,7 @@ export const BuddyScreen: React.FC = () => {
 			<View style={styles.header}>
 				<Pressable
 					testID="buddy-back"
-					accessibilityLabel="Voltar"
+					accessibilityLabel={BUDDY_SCREEN_COPY.back}
 					onPress={screen.goBack}
 					style={styles.back}
 				>

@@ -66,7 +66,7 @@ export const AnalyticsHero: React.FC<IAnalyticsHeroProps> = ({ view, teamName })
 	const deltaText =
 		view.deltaPct === null ? null : `${isUp ? "+" : ""}${String(view.deltaPct)}%${C.vsLast}`;
 	const climbText = view.climbed > 0 ? ` ↑${String(view.climbed)}` : "";
-	const positionText = view.position ? `${String(view.position)}${C.position}${climbText}` : null;
+	const positionText = view.position ? `${C.position(view.position)}${climbText}` : null;
 
 	return (
 		<GlassCard>

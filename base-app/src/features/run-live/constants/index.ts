@@ -1,4 +1,9 @@
-export const RUN_LIVE_COPY = {
+import { localize } from "@/i18n";
+
+import { RUN_LIVE_TRANSLATIONS } from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const RUN_LIVE_PT = {
 	backToMe: "Voltar para mim",
 	solo: "Corrida livre",
 	team: "Corrida em equipe",
@@ -22,4 +27,7 @@ export const RUN_LIVE_COPY = {
 	confirmKeep: "Continuar correndo",
 	confirmBody: " em ",
 	confirmNote: ". Os pontos contam após a verificação.",
+	map: "Mapa",
 } as const;
+
+export const RUN_LIVE_COPY = localize(RUN_LIVE_PT, RUN_LIVE_TRANSLATIONS);

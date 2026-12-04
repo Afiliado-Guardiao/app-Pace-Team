@@ -9,10 +9,13 @@ import {
 	IBuddyAccessoryId,
 	IBuddyColorId,
 } from "@/lib/buddy/constants";
+import { buddyAccessoryName, buddyColorName } from "@/lib/buddy/copy";
 import { isUnlocked, requirementText } from "@/lib/buddy/rules";
 import { useBuddyStore } from "@/lib/buddy/store";
 import { useBuddyContext } from "@/lib/buddy/useBuddyContext";
 import { useBuddyLook } from "@/lib/buddy/useBuddyLook";
+
+import { BUDDY_SCREEN_COPY as C } from "../constants";
 
 export interface IColorItem {
 	id: IBuddyColorId;
@@ -46,10 +49,11 @@ export const useBuddyWardrobe = () => {
 	const colorItem = (id: IBuddyColorId): IColorItem => {
 		const pal = BUDDY_COLORS[id];
 		const isFree = !pal.tier || ctx.rank === id;
+		const name = buddyColorName(id);
 		return {
 			id,
-			name: pal.name,
-			sub: pal.tier ? (isFree ? "Seu nível" : `Só ${pal.name}`) : "",
+			name,
+			sub: pal.tier ? (isFree ? C.yourTier : C.onlyTier(name)) : "",
 			isLocked: !isFree,
 			isSelected: color === id,
 		};
@@ -58,19 +62,19 @@ export const useBuddyWardrobe = () => {
 	// A coroa não conta como acessório escolhido (vai sozinha para o 1º)
 	const chosen = accessories.filter((id) => id !== BUDDY_CROWN);
 	const hasCrown = accessories.includes(BUDDY_CROWN);
-	const crownReq = hasCrown ? "Usando · tocar esconde" : "Escondida";
+	const crownReq = hasCrown ? C.crownWearing : C.crownHidden;
 	const accItems: IAccessoryItem[] = [
 		{
 			id: "base",
-			name: "Sem nada",
-			req: chosen.length === 0 ? "Usando" : "Tirar tudo",
+			name: C.nothing,
+			req: chosen.length === 0 ? C.wearing : C.removeAll,
 			isLocked: false,
 			isWorn: chosen.length === 0,
 		},
 		{
 			id: BUDDY_CROWN,
-			name: "Coroa",
-			req: ctx.isLeader ? crownReq : "Só o 1º da equipe",
+			name: C.crown,
+			req: ctx.isLeader ? crownReq : C.crownLeaderOnly,
 			isLocked: !ctx.isLeader,
 			isWorn: hasCrown,
 		},
@@ -79,8 +83,8 @@ export const useBuddyWardrobe = () => {
 			const isWorn = accessories.includes(a.id);
 			return {
 				id: a.id,
-				name: a.name,
-				req: isFree ? (isWorn ? "Usando" : "Liberado") : requirementText(a, goals),
+				name: buddyAccessoryName(a),
+				req: isFree ? (isWorn ? C.wearing : C.unlocked) : requirementText(a, goals),
 				isLocked: !isFree,
 				isWorn,
 			};

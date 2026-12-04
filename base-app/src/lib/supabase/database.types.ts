@@ -16,7 +16,7 @@ import {
 } from "./pace.types";
 import { IMyPro } from "./pro.types";
 import { IMyChallenges, INotificationRow, ITeamAchievements } from "./progress.types";
-import { ITeamGame, IGamePoints, ITeamGameLevel, ITeamGameSpin } from "./teamGame.types";
+import { IGamePoints, ITeamGame, ITeamGameLevel, ITeamGameSpin } from "./teamGame.types";
 import { ITeamHandoffChoice, ITeamHandoffResult } from "./teamHandoff.types";
 import { ITeamLastRuns, ITeamOnlineMate, IVirada } from "./teamLive.types";
 
@@ -55,6 +55,8 @@ export interface Database {
 					state?: string | null;
 					avatar_path?: string | null;
 					privacy?: IPrivacySettings;
+					// Língua escolhida no app (avisos e PACE AI nela)
+					locale?: string;
 				};
 				Relationships: [];
 			};
@@ -106,6 +108,10 @@ export interface Database {
 					external_id: string | null;
 					avg_hr: number | null;
 					device_name: string | null;
+					// "treadmill" = esteira; estimativa pelos passos e foto do painel
+					place: "street" | "treadmill";
+					estimated_m: number | null;
+					proof_path: string | null;
 				};
 				Insert: {
 					mode?: string;
@@ -118,6 +124,9 @@ export interface Database {
 					external_id?: string | null;
 					avg_hr?: number | null;
 					device_name?: string | null;
+					place?: "street" | "treadmill";
+					estimated_m?: number | null;
+					proof_path?: string | null;
 				};
 				Update: Record<string, never>;
 				Relationships: [];

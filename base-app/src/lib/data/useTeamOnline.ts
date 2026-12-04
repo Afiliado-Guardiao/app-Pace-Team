@@ -7,6 +7,7 @@ import { ONLINE } from "@/lib/pace";
 import { avatarUrlOf, getTeamOnline } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { DATA_COPY } from "./copy";
 import { DATA_KEYS } from "./keys";
 
 export interface ITeamOnlineView {
@@ -49,7 +50,7 @@ export const useTeamOnline = (): IUseTeamOnlineReturn => {
 	return {
 		mates: (query.data ?? []).map((m) => ({
 			id: m.id,
-			name: m.name || "Atleta",
+			name: m.name || DATA_COPY.athlete,
 			image: m.avatarPath ? { uri: avatarUrlOf(m.avatarPath) } : undefined,
 		})),
 		isLoading: query.isLoading,

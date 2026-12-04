@@ -7,6 +7,7 @@ import { Icon } from "@/components/pace";
 import { useTheme } from "@/theme";
 
 import { MAP_ART } from "./assets";
+import { TRAIL_COPY } from "./copy";
 import { useCompetitorAnim } from "./hooks/useCompetitorAnim";
 import { accentOf, createCompetitorStyles, initialsOf } from "./styles";
 import { IPlacedTeam } from "./types";
@@ -18,8 +19,6 @@ interface IMapCompetitorProps {
 	replay: string;
 	onPress: () => void;
 }
-
-const MAP_YOU = "VOCÊ";
 
 // Equipe na trilha: corredor com a bandeira (emblema da equipe), coroa no 1º,
 // "VOCÊ" na sua, e a pílula com a posição embaixo dos pés
@@ -53,7 +52,7 @@ export const MapCompetitor: React.FC<IMapCompetitorProps> = ({
 			style={styles.hit}
 			onPress={onPress}
 			accessibilityRole="button"
-			accessibilityLabel={`${String(rank)}º lugar, ${team.name}, ${String(team.points)} pontos${team.you ? ", sua equipe" : ""}`}
+			accessibilityLabel={`${TRAIL_COPY.a11y(rank, team.name, team.points)}${team.you ? TRAIL_COPY.mine : ""}`}
 			testID={`ranking-map-team-${String(rank)}`}
 		>
 			<Animated.View style={[styles.box, anim.popStyle]}>
@@ -80,7 +79,7 @@ export const MapCompetitor: React.FC<IMapCompetitorProps> = ({
 					) : null}
 					{team.you ? (
 						<View style={styles.you}>
-							<Text style={styles.youText}>{MAP_YOU}</Text>
+							<Text style={styles.youText}>{TRAIL_COPY.you}</Text>
 						</View>
 					) : null}
 					<Animated.View style={[styles.runner, anim.runStyle]}>

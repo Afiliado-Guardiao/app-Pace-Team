@@ -16,6 +16,11 @@ export const useLanguage = (): {
 		await i18n.changeLanguage(language);
 		await saveLanguage(language);
 		setStoreLanguage(language);
+		// Avisos do celular e PACE AI na língua nova
+		// (carrega o Supabase só aqui: as telas que só traduzem não precisam dele)
+		import("@/lib/supabase/locale")
+			.then(({ saveMyLocale }) => saveMyLocale(language))
+			.catch(() => undefined);
 	};
 
 	return {

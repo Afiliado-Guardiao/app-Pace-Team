@@ -4,6 +4,8 @@ import { Image, Text, View } from "react-native";
 import { GradientLayers } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 
+import { POST_ART_COPY as COPY } from "./constants";
+
 interface IPostTeamBadgeProps {
 	team: string;
 	rank: number;
@@ -12,8 +14,6 @@ interface IPostTeamBadgeProps {
 	logoUrl?: string | null;
 	cqw: number;
 }
-
-const COPY = { yourTeam: "Sua equipe", ranking: "No ranking" } as const;
 
 const createPostTeamBadgeStyles = (theme: ITheme, cqw: number, isUp: boolean) => {
 	const { colors, typography } = theme.pace;

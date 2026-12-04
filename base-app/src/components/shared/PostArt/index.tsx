@@ -10,6 +10,7 @@ import type { ICrewLine, IRunCrewPin } from "@/lib/data";
 import { formatDistance, formatDurationText, formatPace, MY_TEAM } from "@/lib/pace";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { POST_ART_COPY as COPY } from "./constants";
 import { IPostCrewPath, postCrewArt } from "./crew";
 import { artPins } from "./pins";
 import { PostLogo } from "./PostLogo";
@@ -61,7 +62,6 @@ const ALL_LAYERS: IPostArtLayers = { route: true, stats: true, badge: true };
 const DEFAULT_TEAM: IPostArtTeam | null = IS_PREVIEW
 	? { name: MY_TEAM.name, rank: MY_TEAM.rank, isUp: true }
 	: null;
-const COPY = { distance: "Distância", pace: "Pace", time: "Tempo" } as const;
 
 // Foto da corrida com a marca PACE TEAM: métricas, percurso, equipe e logo.
 export const PostArt: React.FC<IPostArtProps> = ({
@@ -96,7 +96,7 @@ export const PostArt: React.FC<IPostArtProps> = ({
 					source={image}
 					style={styles.image}
 					resizeMode="cover"
-					accessibilityLabel="Foto da corrida"
+					accessibilityLabel={COPY.photo}
 				/>
 			) : null}
 			{size ? (

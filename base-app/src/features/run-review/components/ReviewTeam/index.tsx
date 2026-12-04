@@ -57,7 +57,9 @@ export const ReviewTeam: React.FC<IReviewTeamProps> = ({ members }) => {
 						<Text style={styles.name} numberOfLines={1}>
 							{m.isYou ? RUN_REVIEW_COPY.you : m.name}
 						</Text>
-						<Text style={styles.sub}>{`${m.pace} min/km · ${String(m.points)} pts`}</Text>
+						<Text
+							style={styles.sub}
+						>{`${m.pace} min/km · ${String(m.points)} ${RUN_REVIEW_COPY.pts}`}</Text>
 					</View>
 					{i === 0 ? (
 						<Badge tone="accent" dot>

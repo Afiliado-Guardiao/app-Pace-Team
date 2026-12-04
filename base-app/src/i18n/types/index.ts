@@ -1,4 +1,4 @@
-export type ILocale = "pt-BR" | "en-US" | "es-ES";
+export type ILocale = "pt-BR" | "en-US" | "es-ES" | "fr-FR" | "de-DE" | "it-IT";
 
 export type INamespace = "common" | "welcome";
 

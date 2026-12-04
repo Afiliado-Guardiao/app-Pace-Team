@@ -81,7 +81,7 @@ export const TeamSheets: React.FC<ITeamSheetsProps> = ({ screen }) => {
 						icon="key-round"
 						value={screen.joinCode}
 						onChangeText={screen.setJoinCode}
-						placeholder="EX.: 8F3K2Q1A"
+						placeholder={TEAM_COPY.codePlaceholder}
 						testID="team-join-code"
 					/>
 				</View>

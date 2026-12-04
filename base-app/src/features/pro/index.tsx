@@ -118,7 +118,7 @@ export const ProScreen: React.FC = () => {
 					onPress={screen.goBack}
 					testID="pro-back-app"
 				>
-					Voltar ao app
+					{PRO_COPY.backToApp}
 				</Button>
 			</ScreenScroll>
 			<Sheet

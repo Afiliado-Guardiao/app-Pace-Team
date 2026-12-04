@@ -17,10 +17,14 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+import { localeOf, onlineText } from "../_shared/pushText.ts";
+
 interface Recipient {
   userId: string;
   name: string;
   token: string;
+  // Língua do colega (profiles.locale)
+  locale?: string;
 }
 
 interface PingResult {
@@ -116,8 +120,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   const name = ping.name.trim() !== "" ? ping.name.trim() : "Seu colega";
   const messages = ping.recipients.map((r) => ({
     to: r.token,
-    title: `${name} está online`,
-    body: "Bora correr junto? Dois toques atrás do celular e o Buddy aparece.",
+    ...onlineText(localeOf(r.locale), name),
     sound: "default",
     data: { type: "team_online", userId: ping.userId },
   }));

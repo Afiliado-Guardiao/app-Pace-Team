@@ -15,9 +15,13 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+import { fmtClock, fmtDistance, localeOf, runDoneText } from "../_shared/pushText.ts";
+
 interface Recipient {
   userId: string;
   token: string;
+  // Língua do colega (profiles.locale)
+  locale?: string;
 }
 
 interface PushTargets {
@@ -25,6 +29,12 @@ interface PushTargets {
   title?: string;
   body?: string;
   recipients: Recipient[];
+  // Dados crus para montar o texto na língua de cada um
+  author?: string;
+  distanceM?: number;
+  durationS?: number;
+  points?: number;
+  place?: string;
 }
 
 interface ExpoTicket {
@@ -100,10 +110,23 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return json({ notified: 0 }, 200);
   }
 
+  // Cada colega recebe na língua dele (sem os dados crus: o texto em português)
+  const textFor = (r: Recipient): { title?: string; body?: string } => {
+    if (targets.author === undefined || targets.distanceM === undefined) {
+      return { title: targets.title, body: targets.body };
+    }
+    const locale = localeOf(r.locale);
+    return runDoneText(locale, {
+      author: targets.author,
+      distance: fmtDistance(locale, targets.distanceM),
+      clock: fmtClock(targets.durationS ?? 0),
+      points: targets.points ?? 0,
+      treadmill: targets.place === "treadmill",
+    });
+  };
   const messages = targets.recipients.map((r) => ({
     to: r.token,
-    title: targets.title,
-    body: targets.body,
+    ...textFor(r),
     sound: "default",
     data: { type: "team_run", runId: targets.runId },
   }));

@@ -4,10 +4,12 @@ import { useRouter } from "expo-router";
 
 import { IFloatingToastData, useFloatingToast } from "@/components/pace";
 import {
-	BUDDY_COLORS,
 	BUDDY_PRO_ACCESSORIES,
 	BUDDY_PRO_COLORS,
 	BUDDY_PRO_EFFECTS,
+	buddyAccessoryName,
+	buddyColorName,
+	buddyEffectName,
 	effectiveColor,
 	EMPTY_STUDIO,
 	IBuddyAccessoryId,
@@ -108,9 +110,9 @@ export const useBuddyStudio = (): IUseBuddyStudioReturn => {
 	};
 
 	const byTab: Record<IStudioTab, () => IStudioItem[]> = {
-		cores: () => BUDDY_PRO_COLORS.map((c) => item("color", c, BUDDY_COLORS[c].name)),
-		acessorios: () => BUDDY_PRO_ACCESSORIES.map((a) => item(a.slot, a.id, a.name)),
-		efeitos: () => BUDDY_PRO_EFFECTS.map((e) => item("effect", e.id, e.name)),
+		cores: () => BUDDY_PRO_COLORS.map((c) => item("color", c, buddyColorName(c))),
+		acessorios: () => BUDDY_PRO_ACCESSORIES.map((a) => item(a.slot, a.id, buddyAccessoryName(a))),
+		efeitos: () => BUDDY_PRO_EFFECTS.map((e) => item("effect", e.id, buddyEffectName(e.id))),
 	};
 
 	return {

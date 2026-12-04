@@ -5,6 +5,7 @@ export * from "./analytics.types";
 export * from "./auth";
 export * from "./buddy";
 export { supabase } from "./client";
+export * from "./locale";
 export * from "./onboarding";
 export * from "./pace.types";
 export * from "./posts";

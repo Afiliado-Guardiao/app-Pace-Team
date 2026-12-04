@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { ageOf, useHydrationStore } from "@/lib/hydration";
 import { useStore } from "@/store";
+import { decimalMark } from "@/i18n";
 
 import { ISetupStep, SETUP_STEPS } from "../constants/setup";
 
@@ -88,7 +89,7 @@ export const useHydroSetup = (onLeave: () => void, canAutoOpen: boolean): IHydro
 		? {
 				scale: info.scale,
 				value,
-				text: value.toFixed(info.decimals ?? 0).replace(".", ","),
+				text: value.toFixed(info.decimals ?? 0).replace(".", decimalMark()),
 				unit: info.unit ?? "",
 				onChange: setters[info.key],
 			}

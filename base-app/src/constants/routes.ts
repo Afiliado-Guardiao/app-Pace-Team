@@ -19,6 +19,7 @@ export const ROUTES = {
 	NOTIFICATIONS: "/(auth)/notifications",
 	VIRADA: "/(auth)/virada",
 	RUN_LIVE: "/(auth)/run-live",
+	RUN_TREADMILL: "/(auth)/run-treadmill",
 	RUN_SUMMARY: "/(auth)/run-summary",
 	RUN_DETAIL: "/(auth)/run-detail",
 	RUN_POST: "/(auth)/run-post",

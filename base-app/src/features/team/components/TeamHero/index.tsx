@@ -2,6 +2,7 @@ import React from "react";
 import { Text, View } from "react-native";
 
 import { Avatar, Badge, GlassCard, IconButton } from "@/components/pace";
+import { LanguageFlag } from "@/components/shared/LanguageFlag";
 import { ITheme, useTheme } from "@/theme";
 import { PHOTOS } from "@/lib/pace";
 
@@ -20,6 +21,7 @@ const createTeamHeroStyles = (theme: ITheme) => {
 	return {
 		card: { minHeight: 220 },
 		top: { flexDirection: "row" as const, justifyContent: "space-between" as const },
+		topActions: { flexDirection: "row" as const, gap: 8 },
 		identity: {
 			flexDirection: "row" as const,
 			alignItems: "center" as const,
@@ -57,13 +59,16 @@ export const TeamHero: React.FC<ITeamHeroProps> = ({
 		<GlassCard image={PHOTOS.teamRunningSunset} padding={18} style={styles.card}>
 			<View style={styles.top}>
 				<Badge tone="solid">{category}</Badge>
-				<IconButton
-					icon="settings-2"
-					size={38}
-					label={TEAM_COPY.settings}
-					onPress={onOpenDetails}
-					testID="team-settings"
-				/>
+				<View style={styles.topActions}>
+					<LanguageFlag size={38} />
+					<IconButton
+						icon="settings-2"
+						size={38}
+						label={TEAM_COPY.settings}
+						onPress={onOpenDetails}
+						testID="team-settings"
+					/>
+				</View>
 			</View>
 			<View style={styles.identity}>
 				<Avatar name={name} src={logoUrl ?? undefined} square size={58} style={styles.logo} />

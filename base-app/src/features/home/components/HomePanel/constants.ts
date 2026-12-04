@@ -1,5 +1,9 @@
 import { Easing } from "react-native-reanimated";
 
+import { localize } from "@/i18n";
+
+import { PANEL_SECTIONS_TRANSLATIONS } from "./translations";
+
 // Painel de seções do Início (card de acrílico): medidas do protótipo do
 // Claude Design (360 de largura), lente das bolinhas e tons do acrílico.
 
@@ -26,7 +30,7 @@ export interface IPanelSection {
 }
 
 // Ordem das bolinhas (o app abre em Pontos)
-export const PANEL_SECTIONS: readonly IPanelSection[] = [
+export const PANEL_SECTIONS_PT: readonly IPanelSection[] = [
 	{ id: "points", icon: "zap", label: "Pontos" },
 	{ id: "buddy", icon: null, label: "Buddy" },
 	{ id: "run", icon: "footprints", label: "Corrida" },
@@ -38,6 +42,8 @@ export const PANEL_SECTIONS: readonly IPanelSection[] = [
 	{ id: "studio", icon: "palette", label: "Studio", isPro: true },
 	{ id: "analytics", icon: "chart-column", label: "Analytics", isPro: true },
 ];
+
+export const PANEL_SECTIONS = localize(PANEL_SECTIONS_PT, PANEL_SECTIONS_TRANSLATIONS);
 
 export const BUDDY_INDEX = PANEL_SECTIONS.findIndex((s) => s.id === "buddy");
 

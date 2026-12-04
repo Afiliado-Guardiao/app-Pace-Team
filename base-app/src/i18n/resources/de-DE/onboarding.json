@@ -1,0 +1,58 @@
+{
+	"navigation": {
+		"back": "Zurück",
+		"continue": "Weiter",
+		"skip": "Überspringen",
+		"finish": "Fertig"
+	},
+	"errors": {
+		"finalizationFailed": "Abschluss nicht möglich",
+		"checkConnectionAndRetry": "Prüfe deine Verbindung und versuch es noch mal"
+	},
+	"sync": {
+		"errorTitle": "Fehler beim Speichern",
+		"errorMessage": "Deine Angaben konnten nicht gespeichert werden. Prüfe deine Verbindung und versuch es noch mal.",
+		"retry": "Erneut versuchen"
+	},
+	"validation": {
+		"required": "Pflichtfeld",
+		"invalidEmail": "Ungültige E-Mail"
+	},
+	"transition": {
+		"title": "Lass uns dich kennenlernen",
+		"subtitle": "Dauert weniger als eine Minute"
+	},
+	"steps": {
+		"name": {
+			"title": "Wie sollen wir dich nennen?",
+			"placeholder": "Dein Name"
+		},
+		"email": {
+			"title": "Wie lautet deine E-Mail?",
+			"placeholder": "du@email.com"
+		},
+		"birthday": {
+			"title": "Wann bist du geboren?",
+			"subtitle": "Wähle dein Geburtsdatum",
+			"pickers": {
+				"day": "Tag",
+				"month": "Monat",
+				"year": "Jahr"
+			},
+			"months": {
+				"january": "Januar",
+				"february": "Februar",
+				"march": "März",
+				"april": "April",
+				"may": "Mai",
+				"june": "Juni",
+				"july": "Juli",
+				"august": "August",
+				"september": "September",
+				"october": "Oktober",
+				"november": "November",
+				"december": "Dezember"
+			}
+		}
+	}
+}

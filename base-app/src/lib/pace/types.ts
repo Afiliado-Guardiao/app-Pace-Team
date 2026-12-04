@@ -61,6 +61,9 @@ export interface IRun {
 	// Veio do relógio (app Saúde); hr = média de batimentos, quando mediu
 	isWatch?: boolean;
 	hr?: number | null;
+	// Esteira (sem GPS) e, com a foto do painel, comprovada
+	place?: "street" | "treadmill";
+	proof?: boolean;
 }
 
 export interface IOnlineFriend {
@@ -115,6 +118,9 @@ export interface IFeedPost {
 	imagePath?: string | null;
 	image: ImageSourcePropType;
 	art?: IFeedPostArt;
+	// Corrida na esteira (selo para a equipe e os adversários) e comprovada
+	runPlace?: "street" | "treadmill";
+	runProof?: boolean;
 	name: string;
 	with?: string;
 	team: string;

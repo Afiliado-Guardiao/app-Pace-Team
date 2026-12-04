@@ -60,7 +60,9 @@ export const RunReviewPopup: React.FC = () => {
 								<Badge tone={badge.tone} dot>
 									{badge.label}
 								</Badge>
-								<Text style={styles.points}>{`+${String(review.points)} pts`}</Text>
+								<Text
+									style={styles.points}
+								>{`+${String(review.points)} ${RUN_REVIEW_COPY.pts}`}</Text>
 							</View>
 							<ReviewStats stats={review.stats} />
 							{review.comparison ? (

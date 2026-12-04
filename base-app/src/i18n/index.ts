@@ -1,6 +1,10 @@
 export { i18n, initializeI18n } from "./config";
 export * from "./constants";
 export { useLanguage } from "./hooks/useLanguage";
+export { useLocaleKey } from "./hooks/useLocaleKey";
+export { useSyncLocale } from "./hooks/useSyncLocale";
+export type { ICopyTranslations, ITranslation } from "./localize";
+export { decimalMark, localize, pickText } from "./localize";
 export * from "./types";
 export * from "./utils/detectLanguage";
 export * from "./utils/persistLanguage";

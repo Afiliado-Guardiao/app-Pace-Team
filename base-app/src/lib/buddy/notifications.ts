@@ -5,6 +5,7 @@ import * as Notifications from "expo-notifications";
 
 import { registerBuddyDevice } from "@/lib/supabase";
 
+import { BUDDY_TEXT } from "./copy";
 import { buddyNative } from "./native";
 import { IBuddyAlarm } from "./store";
 
@@ -31,8 +32,8 @@ export async function scheduleSickReminder(sickAt: number | null): Promise<void>
 	await Notifications.scheduleNotificationAsync({
 		identifier: SICK_ID,
 		content: {
-			title: "Tô com febre…",
-			body: "Faz 7 dias sem correr. Um trote leve já me cura. Dois toques atrás do celular e bora!",
+			title: BUDDY_TEXT.sickTitle,
+			body: BUDDY_TEXT.sickBody,
 			sound: true,
 		},
 		trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(sickAt) },
@@ -57,8 +58,8 @@ export async function scheduleBuddyAlarm(alarm: IBuddyAlarm): Promise<void> {
 			Notifications.scheduleNotificationAsync({
 				identifier: alarmId(day),
 				content: {
-					title: "Hora de correr!",
-					body: "O Buddy tá te esperando. Dois toques atrás do celular e bora.",
+					title: BUDDY_TEXT.alarmTitle,
+					body: BUDDY_TEXT.alarmBody,
 					sound: true,
 					interruptionLevel: "timeSensitive",
 				},

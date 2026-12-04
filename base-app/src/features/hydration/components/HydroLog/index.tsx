@@ -14,12 +14,8 @@ interface IHydroLogProps {
 	onRemove: (id: string) => void;
 }
 
-const KIND: Record<IHydroLog["kind"], string> = {
-	day: "",
-	pre: " · antes da corrida",
-	during: " · durante a corrida",
-	post: " · reposição",
-};
+// Complemento do registro, lido na hora (segue a língua escolhida)
+const kindText = (kind: IHydroLog["kind"]): string => (kind === "day" ? "" : C.kinds[kind]);
 
 const createHydroLogStyles = (theme: ITheme) => {
 	const { colors, spacing, typography } = theme.pace;
@@ -96,7 +92,7 @@ export const HydroLog: React.FC<IHydroLogProps> = ({ logs, totalMl, onRemove }) 
 				{logs.map((l) => (
 					<View key={l.id} style={styles.row}>
 						<Text style={styles.ml}>{formatMl(l.ml)}</Text>
-						<Text style={styles.meta}>{`${time(l.at)}${KIND[l.kind]}`}</Text>
+						<Text style={styles.meta}>{`${time(l.at)}${kindText(l.kind)}`}</Text>
 						<Pressable
 							onPress={() => {
 								onRemove(l.id);

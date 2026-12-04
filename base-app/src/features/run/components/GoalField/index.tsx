@@ -4,6 +4,7 @@ import { Pressable, Text, TextInput, View } from "react-native";
 import { GlassSurface, Icon } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 
+import { RUN_COPY } from "../../constants";
 import { useGoalField } from "../../hooks/useGoalField";
 
 interface IGoalFieldProps {
@@ -105,7 +106,7 @@ export const GoalField: React.FC<IGoalFieldProps> = ({
 					onBlur={field.commit}
 					onSubmitEditing={field.commit}
 					style={styles.input}
-					accessibilityLabel={`Editar ${label}`}
+					accessibilityLabel={RUN_COPY.edit(label)}
 				/>
 			) : (
 				<Pressable
@@ -113,7 +114,7 @@ export const GoalField: React.FC<IGoalFieldProps> = ({
 						field.beginEdit(value);
 					}}
 					accessibilityRole="button"
-					accessibilityLabel={`Editar ${label}`}
+					accessibilityLabel={RUN_COPY.edit(label)}
 				>
 					<Text style={styles.value}>
 						{display}
@@ -129,7 +130,7 @@ export const GoalField: React.FC<IGoalFieldProps> = ({
 					}}
 					onPressOut={field.stopHold}
 					accessibilityRole="button"
-					accessibilityLabel={`Diminuir ${label}`}
+					accessibilityLabel={RUN_COPY.decrease(label)}
 				>
 					<Icon name="minus" size={14} />
 				</Pressable>
@@ -140,7 +141,7 @@ export const GoalField: React.FC<IGoalFieldProps> = ({
 					}}
 					onPressOut={field.stopHold}
 					accessibilityRole="button"
-					accessibilityLabel={`Aumentar ${label}`}
+					accessibilityLabel={RUN_COPY.increase(label)}
 				>
 					<Icon name="plus" size={14} />
 				</Pressable>

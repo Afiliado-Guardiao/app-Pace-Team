@@ -2,9 +2,17 @@ import { useCallback, useMemo } from "react";
 
 import { useLocalSearchParams, useRouter } from "expo-router";
 
-import { runDate, runPayload, runTitle, useMyRuns, useSaveRun, watchLine } from "@/lib/data";
+import {
+	placeLine,
+	runDate,
+	runPayload,
+	runTitle,
+	useMyRuns,
+	useSaveRun,
+	watchLine,
+} from "@/lib/data";
 import { formatPace } from "@/lib/pace";
-import { distanceMeters, IRunPoint, ROUTE, useRunStore } from "@/lib/run";
+import { distanceMeters, IRunPoint, ROUTE, TREADMILL, useRunStore } from "@/lib/run";
 import { IS_PREVIEW } from "@/constants/preview";
 import { ROUTES } from "@/constants/routes";
 
@@ -103,7 +111,13 @@ export const useRunSummary = (variant: IRunSummaryVariant) => {
 				km: lastResult.km,
 				startedAt: new Date(lastResult.finishedAt - lastResult.seconds * 1000),
 				status: lastResult.saved?.status ?? "pending",
-				points: lastResult.saved?.points ?? provisionalPoints(lastResult.km),
+				// Esteira só com o iPhone vale metade (até o servidor confirmar)
+				points:
+					lastResult.saved?.points ??
+					Math.floor(
+						provisionalPoints(lastResult.km) *
+							(lastResult.place === "treadmill" ? TREADMILL.pointsFactor : 1),
+					),
 				route: lastResult.points.map((p) => [p.lat, p.lng] as const),
 				timedPoints: lastResult.points,
 				savedId: lastResult.saved?.id ?? null,
@@ -123,6 +137,8 @@ export const useRunSummary = (variant: IRunSummaryVariant) => {
 		};
 	}, [mate, own, lastResult]);
 	const runner = mate && !mate.isYou ? `${mate.name} · ` : "";
+	// A corrida que acabou de terminar (ainda sem o histórico): esteira e foto
+	const justPlace = { place: lastResult?.place, proof: Boolean(lastResult?.proofUri) };
 
 	const splits = useMemo(() => splitsOf(source.timedPoints), [source.timedPoints]);
 	const emptyMeta = IS_PREVIEW ? RUN_SUMMARY_COPY.demoMeta : "";
@@ -151,7 +167,9 @@ export const useRunSummary = (variant: IRunSummaryVariant) => {
 		isGroup,
 		isDetail,
 		title: isDetail || isGroup ? RUN_SUMMARY_COPY.titleDetail : RUN_SUMMARY_COPY.titleDone,
-		meta: source.startedAt ? `${runDate(source.startedAt)}${watchLine(own ?? {})}` : emptyMeta,
+		meta: source.startedAt
+			? `${runDate(source.startedAt)}${watchLine(own ?? {})}${placeLine(own ?? justPlace)}`
+			: emptyMeta,
 		runTitle: source.startedAt ? `${runner}${runTitle(source.startedAt)}` : emptyTitle,
 		// Fotos de quem correu (no fim do percurso de cada um)
 		pins: team.pins,

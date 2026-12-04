@@ -1,4 +1,9 @@
-export const TEAM_DETAILS_COPY = {
+import { localize } from "@/i18n";
+
+import { TEAM_DETAILS_TRANSLATIONS } from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const TEAM_DETAILS_PT = {
 	title: "Detalhes da equipe",
 	share: "Compartilhar",
 	edit: "Editar equipe",
@@ -23,6 +28,7 @@ export const TEAM_DETAILS_COPY = {
 	rank: "Ranking atual",
 	rankValue: "4º",
 	rankSub: "Anterior: 6º",
+	weekPts: (pts: string): string => `${pts} pts na semana`,
 	totalKm: "Km totais",
 	totalKmValue: "2.418",
 	season: "Temporada 3",
@@ -33,15 +39,20 @@ export const TEAM_DETAILS_COPY = {
 	manage: "Gerenciar",
 	bestFive: " · melhor 5K ",
 	captain: "Capitão",
+	// Função de quem não é capitão
+	athlete: "Atleta",
 	challenges: "Próximos desafios",
 	challengeLabel: " km coletivos nesta semana",
 	weekKm: " km na semana",
+	// Iniciais dos dias, de segunda a domingo (gráfico da semana)
+	weekDays: "STQQSSD",
 	challengeValue: "182 / 250",
 } as const;
 
+export const TEAM_DETAILS_COPY = localize(TEAM_DETAILS_PT, TEAM_DETAILS_TRANSLATIONS);
+
 // Altura de cada barra (px numa área de 110) de segunda a domingo
 export const WEEK_BARS = [62, 78, 54, 90, 70, 96, 40] as const;
-export const WEEK_DAYS = "STQQSSD";
 export const WEEK_AREA = 110;
 export const WEEK_HIGHLIGHT = 5;
 

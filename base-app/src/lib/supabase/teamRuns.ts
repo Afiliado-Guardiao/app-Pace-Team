@@ -15,6 +15,9 @@ export interface ITeamRunRow {
 	status: "pending" | "valid" | "invalid";
 	mode: string;
 	route: [number, number][];
+	// Esteira (sem GPS) e, com a foto do painel, comprovada
+	place?: "street" | "treadmill";
+	proof?: boolean;
 }
 
 // Quem correu junto no mesmo horário (isLive = ainda está correndo: números

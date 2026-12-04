@@ -1,12 +1,13 @@
 import { IUser } from "@/lib/supabase/types";
+import type { ILocale } from "@/i18n/types";
 
 import { IOnboardingSlice } from "../slices/onboarding";
 
 export type { IUser };
 
 export interface ILanguageSlice {
-	language: "pt-BR" | "en-US" | "es-ES" | null;
-	setLanguage: (language: "pt-BR" | "en-US" | "es-ES") => void;
+	language: ILocale | null;
+	setLanguage: (language: ILocale) => void;
 }
 
 export interface INavigationSlice {

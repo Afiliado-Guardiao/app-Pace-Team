@@ -9,11 +9,12 @@ import { useBuddyAlarm } from "../../hooks/useBuddyAlarm";
 
 import { createAlarmCardStyles } from "./styles";
 
-const Stepper: React.FC<{ value: string; label: string; onShift: (delta: number) => void }> = ({
-	value,
-	label,
-	onShift,
-}) => {
+// label: id do testID ("horas"/"minutos"); o texto lido vem de BUDDY_SCREEN_COPY.units
+const Stepper: React.FC<{
+	value: string;
+	label: "horas" | "minutos";
+	onShift: (delta: number) => void;
+}> = ({ value, label, onShift }) => {
 	const { theme } = useTheme();
 	const styles = createAlarmCardStyles(theme);
 	const orange = theme.pace.colors.orange[400];
@@ -22,7 +23,7 @@ const Stepper: React.FC<{ value: string; label: string; onShift: (delta: number)
 		<View style={styles.unit}>
 			<Pressable
 				testID={`buddy-alarm-${label}-down`}
-				accessibilityLabel={`Menos ${label}`}
+				accessibilityLabel={BUDDY_SCREEN_COPY.less(BUDDY_SCREEN_COPY.units[label])}
 				onPress={() => {
 					onShift(-1);
 				}}
@@ -33,7 +34,7 @@ const Stepper: React.FC<{ value: string; label: string; onShift: (delta: number)
 			<Text style={styles.digits}>{value}</Text>
 			<Pressable
 				testID={`buddy-alarm-${label}-up`}
-				accessibilityLabel={`Mais ${label}`}
+				accessibilityLabel={BUDDY_SCREEN_COPY.more(BUDDY_SCREEN_COPY.units[label])}
 				onPress={() => {
 					onShift(1);
 				}}

@@ -85,7 +85,7 @@ export const RunLiveScreen: React.FC = () => {
 						</View>
 					}
 					onBack={live.goBack}
-					right={{ icon: "map", label: "Mapa", onPress: live.openMap }}
+					right={{ icon: "map", label: RUN_LIVE_COPY.map, onPress: live.openMap }}
 				/>
 				<Text style={styles.title} pointerEvents="none">
 					{live.isTeam ? (

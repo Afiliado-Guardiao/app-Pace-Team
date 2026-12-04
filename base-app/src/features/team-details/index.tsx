@@ -126,7 +126,7 @@ export const TeamDetailsScreen: React.FC = () => {
 								icon="trophy"
 								label={TEAM_DETAILS_COPY.rank}
 								value={`${String(team.position)}º`}
-								sub={`${formatPoints(team.points)} pts na semana`}
+								sub={TEAM_DETAILS_COPY.weekPts(formatPoints(team.points))}
 								accent
 							/>
 						</GlassCard>

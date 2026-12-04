@@ -2,6 +2,13 @@ import { ImageSourcePropType } from "react-native";
 
 import { IPaceGradientName } from "@/theme";
 import { PHOTOS } from "@/lib/pace";
+import { localize } from "@/i18n";
+
+import {
+	SHARE_BGS_TRANSLATIONS,
+	SHARE_TEMPLATES_TRANSLATIONS,
+	SHARE_TRANSLATIONS,
+} from "./translations";
 
 // Arte dos stories em pixels (exportada em 1080 × 1920)
 export const STORY = { width: 1080, height: 1920 } as const;
@@ -16,7 +23,7 @@ export type IShareTemplateId =
 	| "integrantes"
 	| "minimal";
 
-export const SHARE_TEMPLATES: readonly { id: IShareTemplateId; name: string }[] = [
+export const SHARE_TEMPLATES_PT: readonly { id: IShareTemplateId; name: string }[] = [
 	{ id: "equipe", name: "Equipe" },
 	{ id: "centro", name: "Centro" },
 	{ id: "classico", name: "Clássico" },
@@ -25,6 +32,8 @@ export const SHARE_TEMPLATES: readonly { id: IShareTemplateId; name: string }[] 
 	{ id: "minimal", name: "Minimal" },
 ];
 
+export const SHARE_TEMPLATES = localize(SHARE_TEMPLATES_PT, SHARE_TEMPLATES_TRANSLATIONS);
+
 export interface IShareBackground {
 	id: string;
 	label: string;
@@ -32,7 +41,7 @@ export interface IShareBackground {
 	gradient?: IPaceGradientName;
 }
 
-export const SHARE_BGS: readonly IShareBackground[] = [
+export const SHARE_BGS_PT: readonly IShareBackground[] = [
 	{ id: "none", label: "Sem fundo" },
 	{ id: "photo1", label: "Pista", photo: PHOTOS.teamTrack },
 	{ id: "photo2", label: "Pôr do sol", photo: PHOTOS.teamRunningSunset },
@@ -41,7 +50,10 @@ export const SHARE_BGS: readonly IShareBackground[] = [
 	{ id: "night", label: "Noite", gradient: "storyBgNight" },
 ];
 
-export const SHARE_COPY = {
+export const SHARE_BGS = localize(SHARE_BGS_PT, SHARE_BGS_TRANSLATIONS);
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const SHARE_PT = {
 	title: "Compartilhar",
 	templates: "Templates",
 	background: "Fundo",
@@ -66,3 +78,5 @@ export const SHARE_COPY = {
 	you: "Você",
 	noTeam: "SEM EQUIPE",
 } as const;
+
+export const SHARE_COPY = localize(SHARE_PT, SHARE_TRANSLATIONS);

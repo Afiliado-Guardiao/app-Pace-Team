@@ -8,17 +8,9 @@ import { useTheme } from "@/theme";
 
 import { BuddyFigure } from "../BuddyFigure";
 
+import { BUDDY_LIVE_COPY as COPY } from "./constants";
 import { useBuddyLivePanel } from "./hooks/useBuddyLivePanel";
 import { createBuddyLivePanelStyles } from "./styles";
-
-const COPY = {
-	solo: "Correr sozinho",
-	team: "Com a equipe",
-	less: "Diminuir a meta",
-	more: "Aumentar a meta",
-	later: "Agora não",
-	buddy: "Tocar no Buddy",
-} as const;
 
 // Buddy vivo por cima da tela: aparece quando o atleta chama o Pace Buddy
 // (Toque Traseiro) com o app aberto. Mesmos botões do cartão do iPhone.

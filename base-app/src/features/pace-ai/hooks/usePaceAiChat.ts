@@ -5,9 +5,10 @@ import { useQueryClient } from "@tanstack/react-query";
 import { IFloatingToastData } from "@/components/pace";
 import { DATA_KEYS } from "@/lib/data";
 import { AiError, askPaceAi, IAiAnswer, IAiContext, IAiMessage } from "@/lib/supabase";
+import { decimalMark } from "@/i18n";
 import { IS_PREVIEW } from "@/constants/preview";
 
-import { AI_ERRORS, DAILY_LIMIT, MAX_QUESTION } from "../constants";
+import { AI_ERRORS, DAILY_LIMIT, MAX_QUESTION, PACE_AI_COPY } from "../constants";
 import { aiWeekView } from "../utils/aiWeek";
 
 export interface IChatMessage {
@@ -36,12 +37,11 @@ const nextId = (): string => {
 const previewAnswer = (context: IAiContext | null): IAiAnswer => {
 	const week = context ? aiWeekView(context) : null;
 	const numbers = week
-		? `Nesta semana você já correu ${String(week.km).replace(".", ",")} km em ${String(week.runs)} corridas.`
+		? PACE_AI_COPY.previewNumbers(String(week.km).replace(".", decimalMark()), String(week.runs))
 		: "";
 	return {
 		conversationId: "preview",
-		reply:
-			`Isto é uma prévia. No app, eu respondo com as suas corridas de verdade. ${numbers}`.trim(),
+		reply: PACE_AI_COPY.previewReply(numbers).trim(),
 		left: DAILY_LIMIT - 3,
 		limit: DAILY_LIMIT,
 	};

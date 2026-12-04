@@ -1,0 +1,12 @@
+{
+	"emailRequired": "L'e-mail è obbligatoria",
+	"emailInvalid": "E-mail non valida",
+	"passwordRequired": "La password è obbligatoria",
+	"passwordMinLength": "La password deve avere almeno 8 caratteri",
+	"nameRequired": "Il nome è obbligatorio",
+	"confirmPasswordRequired": "La conferma della password è obbligatoria",
+	"passwordsMismatch": "Le password non coincidono",
+	"currentPasswordRequired": "La password attuale è obbligatoria",
+	"newPasswordRequired": "La nuova password è obbligatoria",
+	"newPasswordMinLength": "La nuova password deve avere almeno 8 caratteri"
+}

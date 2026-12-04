@@ -14,6 +14,7 @@ import {
 	useLayoutSize,
 } from "@/components/pace";
 import { GpsDot } from "@/components/shared/GpsDot";
+import { LanguageFlag } from "@/components/shared/LanguageFlag";
 import { RunMap } from "@/components/shared/RunMap";
 import { useTheme } from "@/theme";
 import { ROUTE_CENTER } from "@/lib/run";
@@ -28,7 +29,19 @@ import { useRunSetup } from "./hooks/useRunSetup";
 import { useTeamGameEntry } from "./hooks/useTeamGameEntry";
 import { createRunSetupStyles } from "./styles";
 
+const gpsLabel = (setup: { isTreadmill: boolean; gps: string; accuracy: number }): string => {
+	if (setup.isTreadmill) return RUN_COPY.treadmillPill;
+	if (setup.gps === "ready") return `${RUN_COPY.gpsReady}${String(setup.accuracy)} m`;
+	return setup.gps === "denied" ? RUN_COPY.gpsDenied : RUN_COPY.gpsSearching;
+};
+
+const subtitleOf = (isTreadmill: boolean, isTeam: boolean, solo: string): string => {
+	if (isTreadmill) return RUN_COPY.subtitleTreadmill;
+	return isTeam ? RUN_COPY.subtitleTeam : solo;
+};
+
 // 06a Preparar corrida: mapa com a sua posição, modo, meta e INICIAR.
+// Esteira: sem GPS (passos do iPhone + distância do painel).
 export const RunSetupScreen: React.FC = () => {
 	const { theme } = useTheme();
 	const insets = useSafeAreaInsets();
@@ -41,12 +54,8 @@ export const RunSetupScreen: React.FC = () => {
 	// Antes do GPS responder: sem ponto no mapa (a prévia usa a rota de exemplo)
 	const me = setup.position ?? (IS_PREVIEW ? ROUTE_CENTER : null);
 	const friends = isTeam && me ? crew.friendsAround(me) : [];
-	const gpsText =
-		setup.gps === "ready"
-			? `${RUN_COPY.gpsReady}${String(setup.accuracy)} m`
-			: setup.gps === "denied"
-				? RUN_COPY.gpsDenied
-				: RUN_COPY.gpsSearching;
+	const gpsText = gpsLabel(setup);
+	const subtitle = subtitleOf(setup.isTreadmill, isTeam, crew.subtitleSolo);
 
 	return (
 		<View style={styles.root} onLayout={onLayout}>
@@ -80,17 +89,20 @@ export const RunSetupScreen: React.FC = () => {
 			) : null}
 			<View style={styles.topBar}>
 				<GlassPill>
-					<GpsDot ok={setup.gps === "ready"} />
+					<GpsDot ok={setup.isTreadmill || setup.gps === "ready"} />
 					{gpsText}
 				</GlassPill>
-				<IconButton icon="map" label={RUN_COPY.map} onPress={setup.openMap} />
+				<View style={styles.topActions}>
+					<LanguageFlag />
+					<IconButton icon="map" label={RUN_COPY.map} onPress={setup.openMap} />
+				</View>
 			</View>
 			<View style={styles.bottom}>
 				<View>
 					<Text style={styles.title}>
 						{RUN_COPY.titleStart} <Highlight>{RUN_COPY.titleHighlight}</Highlight>
 					</Text>
-					<Text style={styles.subtitle}>{isTeam ? RUN_COPY.subtitleTeam : crew.subtitleSolo}</Text>
+					<Text style={styles.subtitle}>{subtitle}</Text>
 				</View>
 				<View style={styles.modes}>
 					{RUN_MODES.map((item) => (
@@ -98,7 +110,7 @@ export const RunSetupScreen: React.FC = () => {
 							key={item.mode}
 							size="sm"
 							icon={item.icon}
-							selected={setup.mode === item.mode}
+							selected={!setup.isTreadmill && setup.mode === item.mode}
 							onPress={() => {
 								setup.setMode(item.mode);
 							}}
@@ -107,6 +119,17 @@ export const RunSetupScreen: React.FC = () => {
 							{item.label}
 						</Chip>
 					))}
+					<Chip
+						size="sm"
+						icon="footprints"
+						selected={setup.isTreadmill}
+						onPress={() => {
+							setup.setPlace("treadmill");
+						}}
+						style={styles.mode}
+					>
+						{RUN_COPY.treadmill}
+					</Chip>
 				</View>
 				{isTeam ? (
 					<OnlineCard
@@ -130,7 +153,10 @@ export const RunSetupScreen: React.FC = () => {
 				) : null}
 				<GoalEditor goal={setup.goal} onChange={setup.setGoal} />
 				<View style={styles.startRow}>
-					<StartButton enabled={setup.gps !== "searching"} onPress={setup.handleStart} />
+					<StartButton
+						enabled={setup.isTreadmill || setup.gps !== "searching"}
+						onPress={setup.handleStart}
+					/>
 				</View>
 			</View>
 			<FloatingToast toast={setup.toast} />

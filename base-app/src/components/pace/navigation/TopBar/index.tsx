@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 
 import { useTheme } from "@/theme";
 
+import { PACE_UI_COPY } from "../../constants";
 import { IconButton } from "../../core/IconButton";
 import { GlassSurface } from "../../primitives";
 
@@ -23,7 +24,12 @@ export const TopBar: React.FC<ITopBarProps> = ({
 	return (
 		<View style={[styles.root, style]}>
 			{onBack ? (
-				<IconButton icon={leftIcon} label="Voltar" onPress={onBack} testID="pace-topbar-back" />
+				<IconButton
+					icon={leftIcon}
+					label={PACE_UI_COPY.back}
+					onPress={onBack}
+					testID="pace-topbar-back"
+				/>
 			) : (
 				<View style={styles.spacer} />
 			)}

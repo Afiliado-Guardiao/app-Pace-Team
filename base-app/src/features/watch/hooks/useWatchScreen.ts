@@ -7,22 +7,21 @@ import { useWatchSync } from "@/lib/data";
 import { askHealthAccess, isHealthAvailable, useWatchStore } from "@/lib/health";
 import { IS_PREVIEW } from "@/constants/preview";
 
-import { importedToast, WATCH_TOASTS } from "../constants";
+import { importedToast, WATCH_COPY, WATCH_TOASTS } from "../constants";
 
-const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 const MINUTE = 60_000;
 
-// "17 de nov"
+// "17 de nov" (na língua escolhida)
 const dayLabel = (ms: number): string => {
 	const d = new Date(ms);
-	return `${String(d.getDate())} de ${MONTHS[d.getMonth()] ?? ""}`;
+	return WATCH_COPY.dayLabel(String(d.getDate()), WATCH_COPY.months[d.getMonth()] ?? "");
 };
 
 // "agora há pouco" / "há 12 min" / "17 de nov, 08:40"
 const agoLabel = (ms: number, now: number): string => {
 	const minutes = Math.round((now - ms) / MINUTE);
-	if (minutes < 2) return "agora há pouco";
-	if (minutes < 60) return `há ${String(minutes)} min`;
+	if (minutes < 2) return WATCH_COPY.justNow;
+	if (minutes < 60) return WATCH_COPY.minutesAgo(String(minutes));
 	const d = new Date(ms);
 	const clock = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 	return `${dayLabel(ms)}, ${clock}`;
@@ -56,7 +55,8 @@ export const useWatchScreen = (): IUseWatchScreenReturn => {
 		setIsBusy(true);
 		const count = await syncNow();
 		setIsBusy(false);
-		if (count > 0) showToast(importedToast(count));
+		if (count === null) showToast(WATCH_TOASTS.error);
+		else if (count > 0) showToast(importedToast(count));
 		else if (!isQuietWhenEmpty) showToast(WATCH_TOASTS.none);
 	};
 

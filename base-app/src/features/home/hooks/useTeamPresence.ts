@@ -5,6 +5,8 @@ import { ME } from "@/lib/pace";
 import { useStore } from "@/store";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { HOME_COPY } from "../constants";
+
 export interface IPresencePerson {
 	id: string;
 	name: string;
@@ -19,7 +21,7 @@ export interface ITeamPresence {
 	onlineCount: number;
 }
 
-const MY_FALLBACK = IS_PREVIEW ? ME.name : "Atleta";
+const myFallback = (): string => (IS_PREVIEW ? ME.name : HOME_COPY.athlete);
 const norm = (s: string): string => s.trim().toLowerCase();
 
 // Quem da equipe está online agora (o mesmo que põe um corredor na pista:
@@ -32,7 +34,7 @@ export const useTeamPresence = (): ITeamPresence => {
 
 	return useMemo(() => {
 		const onlineNames = new Set(mates.map((m) => norm(m.name)));
-		const myName = user?.name || MY_FALLBACK;
+		const myName = user?.name || myFallback();
 		const members = team?.members ?? [];
 		const people: IPresencePerson[] = members.map((m, i) => ({
 			id: m.id ?? `${m.name}-${String(i)}`,

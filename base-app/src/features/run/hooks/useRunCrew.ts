@@ -47,7 +47,7 @@ export const useRunCrew = (): IUseRunCrewReturn => {
 							? [
 									{
 										image: m.image,
-										label: "online",
+										label: RUN_COPY.online,
 										position: [
 											me[0] + (FRIEND_OFFSETS[i]?.[0] ?? 0),
 											me[1] + (FRIEND_OFFSETS[i]?.[1] ?? 0),

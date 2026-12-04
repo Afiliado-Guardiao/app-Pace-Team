@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getTeamAchievements, ITeamAchievements } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { DATA_COPY } from "./copy";
 import { DATA_KEYS } from "./keys";
 
 export interface ITeamAchievementView {
@@ -27,10 +28,15 @@ const DEMO: ITeamAchievements = { top5: true, maxStreak: 8, totalKm: 2418, recor
 
 // Os quatro selos do design: Top 5, 8 semanas seguidas, 1.000 km e recorde semanal.
 const toView = (a: ITeamAchievements): ITeamAchievementView[] => [
-	{ id: "team_top5", icon: "medal", label: "Top 5", isUnlocked: a.top5 },
-	{ id: "team_streak", icon: "flame", label: "8 sem.", isUnlocked: a.maxStreak >= STREAK_GOAL },
-	{ id: "team_km", icon: "mountain", label: "1.000 km", isUnlocked: a.totalKm >= KM_GOAL },
-	{ id: "team_record", icon: "zap", label: "Recorde", isUnlocked: a.record },
+	{ id: "team_top5", icon: "medal", label: DATA_COPY.badgeTop5, isUnlocked: a.top5 },
+	{
+		id: "team_streak",
+		icon: "flame",
+		label: DATA_COPY.badgeStreak,
+		isUnlocked: a.maxStreak >= STREAK_GOAL,
+	},
+	{ id: "team_km", icon: "mountain", label: DATA_COPY.badgeKm, isUnlocked: a.totalKm >= KM_GOAL },
+	{ id: "team_record", icon: "zap", label: DATA_COPY.badgeRecord, isUnlocked: a.record },
 ];
 
 // Conquistas de uma equipe (Detalhes da equipe).

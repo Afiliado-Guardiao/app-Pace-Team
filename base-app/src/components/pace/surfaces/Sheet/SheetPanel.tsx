@@ -5,6 +5,7 @@ import { BlurView } from "expo-blur";
 
 import { useTheme } from "@/theme";
 
+import { PACE_UI_COPY } from "../../constants";
 import { GlassSurface } from "../../primitives";
 
 import { createSheetStyles } from "./styles";
@@ -34,7 +35,7 @@ export const SheetPanel: React.FC<ISheetPanelProps> = ({
 			<Pressable
 				testID={`${testID}-scrim`}
 				accessibilityRole="button"
-				accessibilityLabel="Fechar"
+				accessibilityLabel={PACE_UI_COPY.close}
 				onPress={onClose}
 				style={styles.scrim}
 			>

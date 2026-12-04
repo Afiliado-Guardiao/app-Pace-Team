@@ -78,7 +78,7 @@ export const NotificationsScreen: React.FC = () => {
 				{screen.isEmpty ? <Text style={styles.count}>{NOTIFICATIONS_COPY.empty}</Text> : null}
 				{screen.groups.flatMap((group) => [
 					<Label key={group} style={styles.label}>
-						{group}
+						{NOTIFICATIONS_COPY.groupLabel(group)}
 					</Label>,
 					...screen.items
 						.filter((item) => item.group === group)

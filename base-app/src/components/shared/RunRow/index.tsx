@@ -5,6 +5,10 @@ import { Badge, GlassSurface, MiniRoute } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 import { IRun } from "@/lib/pace";
 
+import { RunTags } from "../RunTags";
+
+import { RUN_ROW_COPY, RUN_ROW_STATUS } from "./constants";
+
 interface IRunRowProps {
 	run: IRun;
 	seed: number;
@@ -12,11 +16,6 @@ interface IRunRowProps {
 }
 
 const THUMB = 64;
-const STATUS = {
-	valid: { tone: "success", label: "Validada" },
-	pending: { tone: "warning", label: "Em análise" },
-	invalid: { tone: "danger", label: "Não validada" },
-} as const;
 
 const createRunRowStyles = (theme: ITheme, hasPoints: boolean) => {
 	const { blur, colors, typography } = theme.pace;
@@ -80,9 +79,9 @@ const createRunRowStyles = (theme: ITheme, hasPoints: boolean) => {
 export const RunRow: React.FC<IRunRowProps> = ({ run, seed, onPress }) => {
 	const { theme } = useTheme();
 	const styles = createRunRowStyles(theme, run.pts > 0);
-	const status = STATUS[run.status];
+	const status = RUN_ROW_STATUS[run.status];
 	const hrText = run.hr ? ` · ${String(run.hr)} bpm` : "";
-	const watchText = run.isWatch ? ` · Relógio${hrText}` : "";
+	const watchText = run.isWatch ? `${RUN_ROW_COPY.watch}${hrText}` : "";
 
 	return (
 		<Pressable
@@ -103,6 +102,7 @@ export const RunRow: React.FC<IRunRowProps> = ({ run, seed, onPress }) => {
 						</Badge>
 					</View>
 					<Text style={styles.date}>{`${run.date}${watchText}`}</Text>
+					<RunTags place={run.place} proof={run.proof} />
 					<View style={styles.stats}>
 						<Text style={styles.number}>
 							{run.km}
@@ -110,7 +110,7 @@ export const RunRow: React.FC<IRunRowProps> = ({ run, seed, onPress }) => {
 						</Text>
 						<Text style={styles.number}>{run.time}</Text>
 						<Text style={styles.number}>{run.pace}</Text>
-						<Text style={styles.points}>{`+${String(run.pts)} pts`}</Text>
+						<Text style={styles.points}>{`+${String(run.pts)} ${RUN_ROW_COPY.pts}`}</Text>
 					</View>
 				</View>
 			</GlassSurface>

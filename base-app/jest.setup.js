@@ -98,6 +98,14 @@ jest.mock("react-native-view-shot", () => ({
 	captureRef: jest.fn(() => Promise.resolve("file:///story.png")),
 }));
 
+jest.mock("expo-sensors", () => ({
+	Pedometer: {
+		isAvailableAsync: jest.fn(() => Promise.resolve(true)),
+		requestPermissionsAsync: jest.fn(() => Promise.resolve({ granted: true })),
+		getStepCountAsync: jest.fn(() => Promise.resolve({ steps: 0 })),
+	},
+}));
+
 jest.mock("expo-store-review", () => ({
 	hasAction: jest.fn(() => Promise.resolve(false)),
 	requestReview: jest.fn(() => Promise.resolve()),

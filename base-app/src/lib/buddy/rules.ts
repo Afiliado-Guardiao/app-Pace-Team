@@ -13,6 +13,7 @@ import {
 	IBuddyRank,
 	IBuddySlot,
 } from "./constants";
+import { BUDDY_TEXT } from "./copy";
 
 // O que vem do app: equipe, liderança e pódio no ranking semanal
 export interface IBuddyContext {
@@ -50,8 +51,8 @@ export const isUnlocked = (acc: IBuddyAccessory, goals: number, ctx: IBuddyConte
 
 export const requirementText = (acc: IBuddyAccessory, goals: number): string =>
 	acc.leader
-		? "Só líder"
-		: `${String(Math.min(goals, acc.need ?? 0))}/${String(acc.need ?? 0)} metas`;
+		? BUDDY_TEXT.leaderOnly
+		: BUDDY_TEXT.goalsProgress(String(Math.min(goals, acc.need ?? 0)), String(acc.need ?? 0));
 
 export const accessoryOf = (id: IBuddyAccessoryId): IBuddyAccessory | undefined =>
 	BUDDY_ACCESSORIES.find((a) => a.id === id);

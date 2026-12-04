@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import * as Speech from "expo-speech";
 
+import { i18n } from "@/i18n";
+
 import { VOICE_SPEEDS } from "../constants";
 import { hasOnlyBasicVoice, pickVoice } from "../utils/pickVoice";
 import { splitSentences, toSpeechText } from "../utils/speechText";
@@ -24,9 +26,10 @@ export interface IUseAiSpeakerReturn {
 	stop: () => void;
 }
 
-const LANG = "pt-BR";
+// Língua escolhida no app (a resposta da PACE AI vem nela)
+const appLang = (): string => i18n.language || "pt-BR";
 
-// Voz do Buddy no próprio iPhone: a melhor voz pt-BR instalada, texto
+// Voz do Buddy no próprio iPhone: a melhor voz da língua instalada, texto
 // preparado para a fala e lido frase por frase (com respiro entre elas).
 export const useAiSpeaker = (): IUseAiSpeakerReturn => {
 	const [isSpeakOn, setIsSpeakOn] = useState(false);
@@ -39,8 +42,8 @@ export const useAiSpeaker = (): IUseAiSpeakerReturn => {
 	useEffect(() => {
 		void Speech.getAvailableVoicesAsync()
 			.then((voices) => {
-				voiceRef.current = pickVoice(voices);
-				setIsBasicVoice(voices.length > 0 && hasOnlyBasicVoice(voices));
+				voiceRef.current = pickVoice(voices, appLang());
+				setIsBasicVoice(voices.length > 0 && hasOnlyBasicVoice(voices, appLang()));
 			})
 			.catch(() => undefined);
 		return () => {
@@ -58,7 +61,8 @@ export const useAiSpeaker = (): IUseAiSpeakerReturn => {
 		runRef.current += 1;
 		const run = runRef.current;
 		void Speech.stop();
-		const chunks = splitSentences(toSpeechText(text));
+		const lang = appLang();
+		const chunks = splitSentences(toSpeechText(text, lang));
 		if (chunks.length === 0) return;
 		setPlaying(text);
 		const finish = () => {
@@ -68,7 +72,7 @@ export const useAiSpeaker = (): IUseAiSpeakerReturn => {
 		chunks.forEach((chunk, i) => {
 			const isLast = i === chunks.length - 1;
 			Speech.speak(chunk, {
-				language: LANG,
+				language: lang,
 				voice: voiceRef.current,
 				rate: VOICE_SPEEDS[index]?.rate ?? 1,
 				pitch: 1,

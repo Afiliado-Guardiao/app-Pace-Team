@@ -1,8 +1,17 @@
+import { localize } from "@/i18n";
+
+import {
+	PRO_OFFER_LEADS_TRANSLATIONS,
+	PRO_OFFER_TRANSLATIONS,
+	PRO_PURCHASE_TOASTS_TRANSLATIONS,
+} from "./translations";
+
 // Textos do Team Pro usados fora da tela PRO (janela de assinatura e compra)
+// Textos em português (base); as outras línguas ficam em translations.ts
 
 export type IProOfferSource = "ai" | "studio" | "analytics" | "hydration" | "general";
 
-export const PRO_PURCHASE_TOASTS = {
+export const PRO_PURCHASE_TOASTS_PT = {
 	restored: { tone: "success", icon: "check-circle-2", title: "Compras restauradas" },
 	nothingToRestore: {
 		tone: "info",
@@ -19,8 +28,13 @@ export const PRO_PURCHASE_TOASTS = {
 	error: { tone: "danger", icon: "alert-circle", title: "Não deu certo agora. Tente de novo." },
 } as const;
 
+export const PRO_PURCHASE_TOASTS = localize(
+	PRO_PURCHASE_TOASTS_PT,
+	PRO_PURCHASE_TOASTS_TRANSLATIONS,
+);
+
 // O que a pessoa tentou usar (a frase de cima da janela)
-export const PRO_OFFER_LEADS: Record<IProOfferSource, string> = {
+export const PRO_OFFER_LEADS_PT: Record<IProOfferSource, string> = {
 	ai: "Para conversar com o Buddy sobre as suas corridas, assine o Team Pro.",
 	studio: "Para usar esse visual no seu Buddy, assine o Team Pro.",
 	analytics: "Para ver os relatórios da sua equipe, assine o Team Pro.",
@@ -28,7 +42,9 @@ export const PRO_OFFER_LEADS: Record<IProOfferSource, string> = {
 	general: "Libere os recursos Pro para você e para a sua equipe.",
 };
 
-export const PRO_OFFER_COPY = {
+export const PRO_OFFER_LEADS = localize(PRO_OFFER_LEADS_PT, PRO_OFFER_LEADS_TRANSLATIONS);
+
+export const PRO_OFFER_PT = {
 	badge: "PACE TEAM PRO",
 	title: "Você + 9 da sua equipe",
 	sub: "Uma assinatura só libera os recursos Pro para até 10 pessoas da equipe, você incluso.",
@@ -65,3 +81,5 @@ export const PRO_OFFER_COPY = {
 	doneCreateTeam: "Montar minha equipe",
 	doneOk: "Bora!",
 } as const;
+
+export const PRO_OFFER_COPY = localize(PRO_OFFER_PT, PRO_OFFER_TRANSLATIONS);

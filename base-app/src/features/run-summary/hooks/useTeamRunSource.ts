@@ -4,6 +4,8 @@ import { IMapFriend } from "@/components/shared/RunMap";
 import { ITeamRunView, useTeamRun } from "@/lib/data";
 import { formatDistance, formatDurationText, formatPace } from "@/lib/pace";
 
+import { RUN_SUMMARY_COPY } from "../constants";
+
 // Uma linha do "Quem correu": foto, nome, distância, tempo e ritmo
 export interface ITeamMateRow {
 	key: string;
@@ -36,7 +38,6 @@ type IPinSource = Pick<
 	isLive?: boolean;
 };
 
-const YOU = "Você";
 const paceOf = (who: IPinSource): string => formatPace(who.km > 0 ? who.seconds / who.km : 0);
 
 // Todo mundo aparece: no fim do percurso dele, ou na largada de quem tem
@@ -44,8 +45,8 @@ const paceOf = (who: IPinSource): string => formatPace(who.km > 0 ? who.seconds 
 const pinOf = (who: IPinSource, start: [number, number] | undefined): IMapFriend | null => {
 	const end = who.route.at(-1) ?? start;
 	if (!end) return null;
-	const name = who.isYou ? YOU : who.name;
-	const status = who.isLive ? "correndo" : paceOf(who);
+	const name = who.isYou ? RUN_SUMMARY_COPY.you : who.name;
+	const status = who.isLive ? RUN_SUMMARY_COPY.running : paceOf(who);
 	return {
 		id: `${who.name}-${who.isYou ? "you" : "mate"}`,
 		position: end,
@@ -57,7 +58,7 @@ const pinOf = (who: IPinSource, start: [number, number] | undefined): IMapFriend
 
 const rowOf = (who: IPinSource, i: number): ITeamMateRow => ({
 	key: `${who.name}-${String(i)}`,
-	name: who.isYou ? YOU : who.name,
+	name: who.isYou ? RUN_SUMMARY_COPY.you : who.name,
 	isYou: who.isYou,
 	photo: who.avatarUrl,
 	distance: formatDistance(who.km),

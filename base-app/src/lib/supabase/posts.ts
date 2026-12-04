@@ -24,7 +24,8 @@ const uniqueName = (): string =>
 	`${String(Date.now())}-${Math.random().toString(36).slice(2, 10)}.jpg`;
 
 // Envia a foto para a pasta do atleta no Storage e devolve o caminho.
-async function uploadPhoto(uri: string): Promise<string> {
+// Também guarda a foto do painel da esteira (selo "Comprovada").
+export async function uploadPhoto(uri: string): Promise<string> {
 	const {
 		data: { user },
 	} = await supabase.auth.getUser();

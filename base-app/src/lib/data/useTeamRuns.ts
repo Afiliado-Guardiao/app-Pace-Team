@@ -4,6 +4,7 @@ import { formatPace, GROUP_RUN, MY_TEAM } from "@/lib/pace";
 import { avatarUrlOf, getTeamLastRuns, ITeamLastRun, ITeamLastRuns } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { DATA_COPY } from "./copy";
 import { DATA_KEYS } from "./keys";
 import { runDate } from "./mappers";
 import { useMyTeam } from "./useMyTeam";
@@ -36,7 +37,7 @@ interface IUseTeamRunsReturn {
 	isLoading: boolean;
 }
 
-const DEMO_LABEL = `${MY_TEAM.name} · Hoje · 06:42`;
+const demoLabel = (): string => `${MY_TEAM.name} · ${DATA_COPY.today} · 06:42`;
 
 const DEMO_MEMBERS: ITeamRunMember[] = GROUP_RUN.map((m) => ({
 	name: m.name,
@@ -65,7 +66,7 @@ const byAthlete = (runs: readonly ITeamLastRun[]): ITeamRunMember[] => {
 	}
 	return [...totals.values()]
 		.map((r) => ({
-			name: r.name || "Atleta",
+			name: r.name || DATA_COPY.athlete,
 			km: r.km,
 			pace: formatPace(r.km > 0 ? r.seconds / r.km : 0),
 			points: r.points,
@@ -96,7 +97,7 @@ const toView = (
 const DEMO_VIEW: ITeamRunsView = {
 	hasTeam: true,
 	hasRuns: true,
-	label: DEMO_LABEL,
+	label: demoLabel(),
 	totalKm: DEMO_MEMBERS.reduce((sum, m) => sum + m.km, 0),
 	totalPoints: DEMO_MEMBERS.reduce((sum, m) => sum + m.points, 0),
 	ran: DEMO_MEMBERS.length,

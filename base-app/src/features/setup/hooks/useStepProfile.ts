@@ -49,7 +49,7 @@ export const useStepProfile = (
 	return {
 		name,
 		handle,
-		bubble: first.length >= 2 ? `Prazer, ${first}!` : SETUP_COPY.profileBubble,
+		bubble: first.length >= 2 ? SETUP_COPY.profileHello(first) : SETUP_COPY.profileBubble,
 		isFree: isHandleOk ? !isTaken : null,
 		isValid: name.trim().length >= 2 && isHandleOk && !isTaken,
 		isBusy,

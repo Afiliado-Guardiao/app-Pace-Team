@@ -108,6 +108,9 @@ export interface IFeedRow {
 	// Corrida em equipe: quem correu junto (get_run_crew), sempre atual
 	runId?: string | null;
 	runCrew?: unknown;
+	// A corrida do post foi na esteira (e tem a foto do painel)
+	runPlace?: "street" | "treadmill";
+	runProof?: boolean;
 	imagePath: string | null;
 	sample: number | null;
 	seconds: number;

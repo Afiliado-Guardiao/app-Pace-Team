@@ -1,6 +1,8 @@
 import { formatDistance, formatDuration, formatPace } from "@/lib/pace";
 import { ITeamGame, ITeamGamePlayer } from "@/lib/supabase";
 
+import { RESULT_COPY } from "./constants";
+
 export interface IResultRow {
 	id: string;
 	name: string;
@@ -13,22 +15,20 @@ export interface IResultRow {
 	points: string;
 }
 
-const NOT_RUN = "Não correu no prazo";
-
 const goalOf = (p: ITeamGamePlayer): string =>
 	p.km != null && p.pace != null
-		? `${String(p.km)} km em até ${formatDuration(p.km * p.pace)} (${formatPace(p.pace)}/km)`
+		? RESULT_COPY.goalText(p.km, formatDuration(p.km * p.pace), formatPace(p.pace))
 		: "—";
 
 const ranOf = (p: ITeamGamePlayer): string => {
 	if (p.runKm === undefined) return "";
-	if (p.runKm == null || p.runSeconds == null) return NOT_RUN;
+	if (p.runKm == null || p.runSeconds == null) return RESULT_COPY.notRun;
 	const pace = p.runKm > 0 ? ` (${formatPace(p.runSeconds / p.runKm)}/km)` : "";
-	return `${formatDistance(p.runKm)} em ${formatDuration(p.runSeconds)}${pace}`;
+	return `${RESULT_COPY.ranText(formatDistance(p.runKm), formatDuration(p.runSeconds))}${pace}`;
 };
 
 export const gamePointsText = (points: number): string =>
-	`${points < 0 ? "−" : "+"}${String(Math.abs(points))} pts`;
+	`${points < 0 ? "−" : "+"}${String(Math.abs(points))} ${RESULT_COPY.pts}`;
 
 // Resultado de cada um: o desafio, o que fez e os pontos (você primeiro)
 export const resultRows = (game: ITeamGame): IResultRow[] =>
@@ -36,7 +36,7 @@ export const resultRows = (game: ITeamGame): IResultRow[] =>
 		.sort((a, b) => Number(b.isYou) - Number(a.isYou) || a.slot - b.slot)
 		.map((p) => ({
 			id: p.userId,
-			name: p.isYou ? "Você" : p.name,
+			name: p.isYou ? RESULT_COPY.you : p.name,
 			isYou: p.isYou,
 			isDone: p.status === "done",
 			goal: goalOf(p),

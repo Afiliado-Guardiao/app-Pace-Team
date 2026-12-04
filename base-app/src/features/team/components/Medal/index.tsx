@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { GradientLayers } from "@/components/pace";
 import { ITheme, useTheme } from "@/theme";
 
-import { MEDALS } from "../../constants";
+import { MEDALS, TEAM_COPY } from "../../constants";
 
 interface IMedalProps {
 	// 0 = ouro, 1 = prata, 2 = bronze
@@ -34,7 +34,7 @@ const createMedalStyles = (theme: ITheme, size: number, place: number) => {
 			color: colors[medal.ink],
 		},
 		gradient: medal.gradient,
-		label: `Medalha de ${medal.name}`,
+		label: TEAM_COPY.medalOf(medal.name),
 	};
 };
 

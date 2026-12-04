@@ -12,13 +12,19 @@ import { useStore } from "@/store";
 import { IS_PREVIEW } from "@/constants/preview";
 import { ROUTES } from "@/constants/routes";
 
-import { NO_TEAM, PERIODS, PROFILE_COPY } from "../constants";
+import { PERIODS, PROFILE_COPY } from "../constants";
 
 const RECENT_RUNS = 2;
 // Cinco círculos: conquistadas primeiro, o resto com cadeado
 const MEDAL_SLOTS = 5;
 
 type IPeriod = (typeof PERIODS)[number];
+
+// Função na equipe na língua atual ("Capitão"/"Atleta" vêm dos dados)
+const roleLabel = (role: string | undefined): string | null => {
+	if (!role) return null;
+	return role === "Capitão" ? PROFILE_COPY.captain : PROFILE_COPY.athlete;
+};
 
 // 13 Perfil: período das estatísticas, folhas de privacidade e configurações.
 export const useProfile = () => {
@@ -55,11 +61,11 @@ export const useProfile = () => {
 		toast,
 		showToast,
 		avatarUrl: user?.avatarUrl ?? null,
-		name: user?.name || (IS_PREVIEW ? ME.name : "Atleta"),
+		name: user?.name || (IS_PREVIEW ? ME.name : PROFILE_COPY.athlete),
 		handle: user?.handle ? `@${user.handle}` : IS_PREVIEW ? ME.handle : "",
 		city: [user?.city, user?.state].filter(Boolean).join(", ") || (IS_PREVIEW ? ME.city : ""),
-		team: team?.name ?? NO_TEAM,
-		role: me?.role ?? null,
+		team: team?.name ?? PROFILE_COPY.noTeam,
+		role: roleLabel(me?.role),
 		totals: [
 			{ label: PROFILE_COPY.runs, value: String(stats.runs) },
 			{ label: PROFILE_COPY.km, value: formatKm(stats.km, 0) },

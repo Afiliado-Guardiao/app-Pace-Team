@@ -1,3 +1,7 @@
+import { localize } from "@/i18n";
+
+import { REGIONS_TRANSLATIONS } from "./translations";
+
 // Mapa "Trilha até o Cume" (prompt do Claude Design): a ilustração vertical
 // (753 × 2089) inteira na largura da tela, e as equipes em cima da trilha
 // principal — quanto melhor, mais alto. Nunca no caminho do portal de pedra
@@ -30,12 +34,15 @@ export const TRAIL_SPOTS: readonly (readonly [number, number])[] = [
 // Onde fica o "+N equipes" quando há mais equipes que lugares na trilha
 export const MORE_SPOT: readonly [number, number] = [0.47, 1980];
 
-export const REGIONS: readonly (readonly [string, number])[] = [
+// Nome da região e altura na trilha (os nomes mudam com a língua)
+export const REGIONS_PT: readonly (readonly [string, number])[] = [
 	["Cume", 360],
 	["Encosta", 760],
 	["Ponte do rio", 1240],
 	["Floresta", 1650],
 ];
+
+export const REGIONS = localize(REGIONS_PT, REGIONS_TRANSLATIONS);
 
 export interface IMapWorld {
 	iw: number;

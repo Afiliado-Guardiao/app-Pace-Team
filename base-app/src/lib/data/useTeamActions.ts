@@ -11,6 +11,7 @@ import {
 } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { DATA_COPY } from "./copy";
 import { DATA_KEYS } from "./keys";
 
 // Na prévia por link as ações só fingem dar certo (não há sessão).
@@ -49,14 +50,13 @@ export const useTeamActions = () => {
 // Mensagem amigável para os erros das funções de equipe.
 export const teamErrorMessage = (error: unknown): string => {
 	const text = error instanceof Error ? error.message : String(error);
-	if (text.includes("already_in_team")) return "Você já está em uma equipe. Saia dela antes.";
-	if (text.includes("team_full")) return "A equipe já está completa.";
-	if (text.includes("team_not_found")) return "Não encontramos essa equipe. Confira o código.";
-	if (text.includes("invite_not_found")) return "Esse convite não está mais disponível.";
-	if (text.includes("no_team")) return "Crie ou entre em uma equipe para convidar.";
-	if (text.includes("not_captain")) return "Só o capitão pode editar a equipe.";
-	if (text.includes("not_member")) return "Essa pessoa não está mais na equipe.";
-	if (text.includes("team_too_small"))
-		return "A equipe já tem mais integrantes que essa categoria. Escolha uma maior.";
-	return "Não deu certo agora. Verifique a conexão e tente de novo.";
+	if (text.includes("already_in_team")) return DATA_COPY.errors.alreadyInTeam;
+	if (text.includes("team_full")) return DATA_COPY.errors.teamFull;
+	if (text.includes("team_not_found")) return DATA_COPY.errors.teamNotFound;
+	if (text.includes("invite_not_found")) return DATA_COPY.errors.inviteNotFound;
+	if (text.includes("no_team")) return DATA_COPY.errors.noTeam;
+	if (text.includes("not_captain")) return DATA_COPY.errors.notCaptain;
+	if (text.includes("not_member")) return DATA_COPY.errors.notMember;
+	if (text.includes("team_too_small")) return DATA_COPY.errors.teamTooSmall;
+	return DATA_COPY.errors.generic;
 };

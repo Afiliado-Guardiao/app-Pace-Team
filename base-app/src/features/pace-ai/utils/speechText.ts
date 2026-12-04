@@ -23,12 +23,21 @@ const longTime = (_: string, h: string, m: string, s: string): string => {
 		: parts.join(" e ");
 };
 
-const RULES: [RegExp, string | ((...args: string[]) => string)][] = [
+type IRule = [RegExp, string | ((...args: string[]) => string)];
+
+// Limpeza que vale em qualquer língua
+const CLEAN: IRule[] = [
 	// Markdown e marcadores de lista
 	[/\*\*|__|`|#+\s?/g, ""],
 	[/^\s*(?:[•*\-–]|\d+[.)])\s+/gm, ""],
 	// Emojis e setas
 	[/\p{Extended_Pictographic}|\u{FE0F}|\u{200D}|[→←↑↓]/gu, ""],
+];
+
+// Números de corrida por extenso: só em português (nas outras línguas a voz
+// do iPhone lê os números como estão)
+const RULES: IRule[] = [
+	...CLEAN,
 	[/(\d{1,2})['’](\d{2})["”]?(\s*\/\s*km)?/g, paceText],
 	[/\b(\d{1,2}):(\d{2}):(\d{2})\b/g, longTime],
 	// "às 19:10" é horário (19 e 10); o resto, como "em 54:12", é duração
@@ -47,9 +56,10 @@ const RULES: [RegExp, string | ((...args: string[]) => string)][] = [
 	[/\bml\b/gi, "mililitros"],
 ];
 
-export const toSpeechText = (raw: string): string => {
+export const toSpeechText = (raw: string, lang = "pt-BR"): string => {
 	let text = raw;
-	for (const [re, to] of RULES) {
+	const rules = lang.toLowerCase().startsWith("pt") ? RULES : CLEAN;
+	for (const [re, to] of rules) {
 		text = typeof to === "string" ? text.replace(re, to) : text.replace(re, to as never);
 	}
 	// Quebra de linha sem pontuação vira uma pausa de frase

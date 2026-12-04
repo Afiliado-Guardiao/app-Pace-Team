@@ -69,7 +69,7 @@ export const OnboardingScreen: React.FC = () => {
 								onPress={() => {
 									goToStep(index);
 								}}
-								accessibilityLabel={`Passo ${String(index + 1)}`}
+								accessibilityLabel={ONBOARDING_COPY.step(String(index + 1))}
 								hitSlop={6}
 								style={index === step ? styles.dotActive : styles.dot}
 							/>

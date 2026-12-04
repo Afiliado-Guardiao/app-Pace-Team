@@ -43,7 +43,7 @@ export const FeedPost: React.FC<IFeedPostProps> = ({ post, index, onMore }) => {
 					onMore(post);
 				}}
 			/>
-			<Pressable onPress={feed.handleImageTap} accessibilityLabel={`Corrida de ${post.team}`}>
+			<Pressable onPress={feed.handleImageTap} accessibilityLabel={HOME_COPY.runOf(post.team)}>
 				<GlassSurface
 					appearance={styles.imageAppearance}
 					radius={theme.pace.radii.xl}

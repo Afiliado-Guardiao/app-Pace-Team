@@ -1,14 +1,24 @@
 import { IFloatingToastData } from "@/components/pace";
+import { localize } from "@/i18n";
+
+import {
+	STUDIO_TABS_TRANSLATIONS,
+	STUDIO_TOASTS_TRANSLATIONS,
+	STUDIO_TRANSLATIONS,
+} from "./translations";
 
 export type IStudioTab = "cores" | "acessorios" | "efeitos";
 
-export const STUDIO_TABS: readonly { value: IStudioTab; label: string }[] = [
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const STUDIO_TABS_PT: readonly { value: IStudioTab; label: string }[] = [
 	{ value: "cores", label: "Cores" },
 	{ value: "acessorios", label: "Acessórios" },
 	{ value: "efeitos", label: "Efeitos" },
 ];
 
-export const STUDIO_COPY = {
+export const STUDIO_TABS = localize(STUDIO_TABS_PT, STUDIO_TABS_TRANSLATIONS);
+
+export const STUDIO_PT = {
 	title: "BUDDY STUDIO",
 	tagline: "Deixe o seu Buddy com a sua cara.",
 	pro: "PRO",
@@ -26,7 +36,9 @@ export const STUDIO_COPY = {
 	},
 } as const;
 
-export const STUDIO_TOASTS: Record<"applied" | "reset", IFloatingToastData> = {
+export const STUDIO_COPY = localize(STUDIO_PT, STUDIO_TRANSLATIONS);
+
+export const STUDIO_TOASTS_PT: Record<"applied" | "reset", IFloatingToastData> = {
 	applied: {
 		tone: "success",
 		icon: "check",
@@ -35,3 +47,5 @@ export const STUDIO_TOASTS: Record<"applied" | "reset", IFloatingToastData> = {
 	},
 	reset: { tone: "success", icon: "check", title: "Visual conquistado de volta" },
 };
+
+export const STUDIO_TOASTS = localize(STUDIO_TOASTS_PT, STUDIO_TOASTS_TRANSLATIONS);

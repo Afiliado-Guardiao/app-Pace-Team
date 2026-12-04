@@ -4,7 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { ITheme, useTheme } from "@/theme";
 import { ITeamGameLevel } from "@/lib/supabase";
 
-import { GAME_LEVELS } from "../../constants";
+import { GAME_COPY, GAME_LEVELS } from "../../constants";
 
 const createLevelPickerStyles = (theme: ITheme) => {
 	const { colors, typography, spacing, radii } = theme.pace;
@@ -64,7 +64,7 @@ export const LevelPicker: React.FC<ILevelPickerProps> = ({ level, onChange }) =>
 					testID={`team-game-level-${item.level}`}
 					accessibilityRole="radio"
 					accessibilityState={{ selected: item.level === level }}
-					accessibilityLabel={`Nível ${item.label}`}
+					accessibilityLabel={GAME_COPY.level(item.label)}
 					onPress={() => {
 						onChange(item.level);
 					}}
@@ -75,8 +75,8 @@ export const LevelPicker: React.FC<ILevelPickerProps> = ({ level, onChange }) =>
 						<Text style={styles.desc}>{item.desc}</Text>
 					</View>
 					<View style={styles.points}>
-						<Text style={styles.win}>{`ganha +${String(item.win)}`}</Text>
-						<Text style={styles.lose}>{`perde −${String(item.lose)}`}</Text>
+						<Text style={styles.win}>{GAME_COPY.gain(item.win)}</Text>
+						<Text style={styles.lose}>{GAME_COPY.loss(item.lose)}</Text>
 					</View>
 				</Pressable>
 			))}

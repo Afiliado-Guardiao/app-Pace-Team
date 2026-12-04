@@ -3,15 +3,9 @@ import React from "react";
 import { Button, Sheet } from "@/components/pace";
 import { formatMl } from "@/lib/hydration";
 
+import { HYDRO_NOTICE_COPY as COPY } from "./constants";
 import { NoticeBody } from "./NoticeBody";
 import { useHydroNoticeSheet } from "./useHydroNoticeSheet";
-
-const COPY = {
-	title: "Água depois da corrida",
-	log: (ml: string) => `Bebi ${ml} agora`,
-	open: "Abrir o PACE HYDRATION",
-	close: "Fechar",
-} as const;
 
 // Pop-up aberto pela notificação de água: a conta completa daquela corrida
 export const HydroNotice: React.FC = () => {

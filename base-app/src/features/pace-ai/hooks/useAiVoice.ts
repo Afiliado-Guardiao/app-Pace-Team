@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from "react";
 import { ExpoSpeechRecognitionModule, useSpeechRecognitionEvent } from "expo-speech-recognition";
 
 import { IFloatingToastData } from "@/components/pace";
+import { i18n } from "@/i18n";
 
 import { VOICE_ERRORS } from "../constants";
 import { addResult, dictationText, EMPTY_DICTATION } from "../utils/dictation";
@@ -18,8 +19,6 @@ interface IUseAiVoiceReturn {
 	// (sem jogar de novo no campo depois)
 	takeHeard: () => string;
 }
-
-const LANG = "pt-BR";
 
 // Microfone no próprio iPhone. A fala vira texto no campo (não envia
 // sozinha: o atleta pensa, corrige e toca em Enviar). Quem usa o microfone
@@ -77,7 +76,8 @@ export const useAiVoice = (
 			turnOn();
 			// Contínuo: uma pausa para pensar não encerra; para no toque do microfone
 			ExpoSpeechRecognitionModule.start({
-				lang: LANG,
+				// Ditado na língua escolhida no app
+				lang: i18n.language || "pt-BR",
 				interimResults: true,
 				continuous: true,
 				addsPunctuation: true,

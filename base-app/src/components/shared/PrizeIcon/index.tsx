@@ -3,8 +3,19 @@ import { Image, Pressable, View } from "react-native";
 
 import { useTheme } from "@/theme";
 import { IPrizeId, PRIZE_ART, PRIZES } from "@/lib/prizes";
+import { pickText } from "@/i18n";
 
 import { createPrizeIconStyles } from "./styles";
+
+// ", bloqueada" no rótulo de acessibilidade (lido na hora)
+const lockedSuffix = (): string =>
+	pickText(", bloqueada", {
+		"en-US": ", locked",
+		"es-ES": ", bloqueada",
+		"fr-FR": ", verrouillée",
+		"de-DE": ", gesperrt",
+		"it-IT": ", bloccata",
+	});
 
 interface IPrizeIconProps {
 	id: IPrizeId;
@@ -32,7 +43,7 @@ export const PrizeIcon: React.FC<IPrizeIconProps> = ({
 			onPress={onPress}
 			disabled={!onPress}
 			accessibilityRole={onPress ? "button" : "image"}
-			accessibilityLabel={`${prize.title}${isLocked ? ", bloqueada" : ""}`}
+			accessibilityLabel={`${prize.title}${isLocked ? lockedSuffix() : ""}`}
 			testID={testID ?? `prize-${id}`}
 			style={styles.root}
 		>

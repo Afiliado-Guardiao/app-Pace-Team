@@ -6,6 +6,7 @@ import { IFloatingToastData, useFloatingToast } from "@/components/pace";
 import {
 	IRunGoal,
 	IRunMode,
+	IRunPlace,
 	requestRunPermission,
 	startGpsWatch,
 	startTracking,
@@ -27,9 +28,11 @@ interface IUseRunSetupReturn {
 	accuracy: number;
 	position: readonly [number, number] | null;
 	mode: IRunMode;
+	isTreadmill: boolean;
 	goal: IRunGoal;
 	toast: IFloatingToastData | null;
 	setMode: (mode: IRunMode) => void;
+	setPlace: (place: IRunPlace) => void;
 	setGoal: (goal: IRunGoal) => void;
 	handleStart: () => void;
 	openMap: () => void;
@@ -43,6 +46,9 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 	const mode = useRunStore((s) => s.mode);
 	const goal = useRunStore((s) => s.goal);
 	const setMode = useRunStore((s) => s.setMode);
+	const place = useRunStore((s) => s.place);
+	const setPlace = useRunStore((s) => s.setPlace);
+	const isTreadmill = place === "treadmill";
 	const setGoal = useRunStore((s) => s.setGoal);
 	const start = useRunStore((s) => s.start);
 	const fix = useGpsStore((s) => s.fix);
@@ -54,8 +60,9 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 	// Corrida em andamento (app reaberto no meio): volta direto para ela
 	useFocusEffect(
 		useCallback(() => {
-			if (status !== "idle") router.push(ROUTES.RUN_LIVE);
-		}, [status, router]),
+			if (status === "idle") return;
+			router.push(place === "treadmill" ? ROUTES.RUN_TREADMILL : ROUTES.RUN_LIVE);
+		}, [status, router, place]),
 	);
 
 	useEffect(() => {
@@ -75,6 +82,12 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 	}, []);
 
 	const handleStart = useCallback(() => {
+		// Esteira: sem GPS, começa na hora
+		if (isTreadmill) {
+			start();
+			router.push(ROUTES.RUN_TREADMILL);
+			return;
+		}
 		if (gps === "denied") {
 			showToast(RUN_TOASTS.denied);
 			return;
@@ -95,7 +108,7 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 				useRunStore.getState().reset();
 				showToast(RUN_TOASTS.error);
 			});
-	}, [gps, start, router, showToast, mode]);
+	}, [gps, start, router, showToast, mode, isTreadmill]);
 	// O Buddy vivo apertou o INICIAR por você
 	useBuddyAutoStart(gps, handleStart);
 
@@ -104,9 +117,14 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 		accuracy: fix?.accuracy ?? 0,
 		position: fix ? ([fix.lat, fix.lng] as const) : null,
 		mode,
+		isTreadmill,
 		goal,
 		toast,
-		setMode,
+		setMode: (next) => {
+			setPlace("street");
+			setMode(next);
+		},
+		setPlace,
 		setGoal,
 		handleStart,
 		openMap: () => {

@@ -56,7 +56,7 @@ export const SizeField: React.FC<ISizeFieldProps> = ({ field }) => {
 				<Select
 					label={CREATE_TEAM_COPY.otherSizeLabel}
 					icon="users"
-					options={OTHER_SIZE_OPTIONS}
+					options={OTHER_SIZE_OPTIONS()}
 					value={field.size}
 					onChange={field.setOtherSize}
 					testID="create-team-size-list"

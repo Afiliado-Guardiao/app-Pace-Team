@@ -6,6 +6,7 @@ import Animated from "react-native-reanimated";
 import { Icon } from "@/components/pace";
 import { useTheme } from "@/theme";
 
+import { SWIPE_DELETE_COPY } from "./constants";
 import { useSwipeToDelete } from "./hooks/useSwipeToDelete";
 import { createSwipeToDeleteStyles } from "./styles";
 
@@ -36,7 +37,7 @@ export const SwipeToDelete: React.FC<ISwipeToDeleteProps> = ({
 					onPress={swipe.remove}
 					style={styles.trash}
 					accessibilityRole="button"
-					accessibilityLabel="Excluir corrida"
+					accessibilityLabel={SWIPE_DELETE_COPY.remove}
 					testID={`${testID}-trash`}
 				>
 					<Icon name="trash" size={24} color={theme.pace.colors.ink.white} />
@@ -49,7 +50,7 @@ export const SwipeToDelete: React.FC<ISwipeToDeleteProps> = ({
 						onPress={swipe.close}
 						style={styles.cover}
 						accessibilityRole="button"
-						accessibilityLabel="Fechar"
+						accessibilityLabel={SWIPE_DELETE_COPY.close}
 						testID={`${testID}-close`}
 					/>
 				) : null}

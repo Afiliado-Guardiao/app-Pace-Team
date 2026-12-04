@@ -88,9 +88,9 @@ const ContributionRow: React.FC<{
 					</View>
 					<Text style={styles.points}>
 						<CountUp key={member.points} value={formatPoints(member.points)} delay={index * 70} />
-						<Text
-							style={styles.share}
-						>{` pts · ${String(Math.round((member.points / total) * 100))}%`}</Text>
+						<Text style={styles.share}>
+							{VIRADA_COPY.share(Math.round((member.points / total) * 100))}
+						</Text>
 					</Text>
 				</View>
 				<View style={styles.track} onLayout={onLayout}>

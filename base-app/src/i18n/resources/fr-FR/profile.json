@@ -1,0 +1,87 @@
+{
+	"title": "Profil",
+	"header": {
+		"title": "Profil"
+	},
+	"sections": {
+		"personal": {
+			"title": "Informations personnelles",
+			"name": "Nom",
+			"email": "E-mail",
+			"birthday": "Date de naissance",
+			"password": "Mot de passe"
+		},
+		"customization": "Personnalisation",
+		"indication": "Parrainage",
+		"legal": "Mentions légales",
+		"support": "Assistance"
+	},
+	"referral": {
+		"title": "Parrainage",
+		"copy": "Copier",
+		"copied": "Code copié !",
+		"applyPlaceholder": "Saisissez un code",
+		"applyCta": "Appliquer",
+		"count_one": "{{count}} ami parrainé",
+		"count_other": "{{count}} amis parrainés",
+		"usedCode": "Vous avez utilisé le code {{code}}",
+		"applySuccess": "Code appliqué !",
+		"applyError": "Impossible d'appliquer le code",
+		"applyErrorInvalid": "Code invalide ou déjà utilisé"
+	},
+	"menu": {
+		"personalDetails": "Données personnelles",
+		"adjustGoals": "Ajuster les objectifs",
+		"password": "Mot de passe",
+		"affiliate": "Programme d'affiliation",
+		"privacy": "Politique de confidentialité",
+		"terms": "Conditions d'utilisation",
+		"help": "Aide et assistance"
+	},
+	"danger": {
+		"title": "Zone de danger",
+		"description": "Actions irréversibles. Soyez prudent.",
+		"logout": "Se déconnecter",
+		"deleteAccount": "Supprimer le compte"
+	},
+	"alerts": {
+		"edit": {
+			"title": {
+				"name": "Modifier le nom",
+				"email": "Modifier l'e-mail",
+				"birthday": "Modifier la date de naissance"
+			},
+			"placeholder": {
+				"name": "Votre nom",
+				"email": "vous@email.com",
+				"birthday": "AAAA-MM-JJ"
+			},
+			"error": "Impossible d'enregistrer. Réessayez."
+		},
+		"password": {
+			"currentTitle": "Mot de passe actuel",
+			"newTitle": "Nouveau mot de passe",
+			"success": "Mot de passe mis à jour !",
+			"error": "Impossible de mettre à jour le mot de passe."
+		},
+		"comingSoon": {
+			"title": "Bientôt disponible",
+			"message": "Cette fonctionnalité sera bientôt disponible."
+		},
+		"logout": {
+			"title": "Se déconnecter",
+			"message": "Voulez-vous vraiment vous déconnecter ?",
+			"cancel": "Annuler",
+			"confirm": "Confirmer"
+		},
+		"deleteAccount": {
+			"title": "Supprimer le compte",
+			"message": "Cette action est IRRÉVERSIBLE. Toutes vos données seront définitivement supprimées. Êtes-vous sûr ?",
+			"confirmTitle": "Confirmer la suppression",
+			"confirmMessage": "Confirmer la suppression du compte ?",
+			"cancel": "Annuler",
+			"continue": "Continuer",
+			"delete": "Supprimer"
+		}
+	}
+}

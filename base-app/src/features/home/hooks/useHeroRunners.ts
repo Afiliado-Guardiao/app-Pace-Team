@@ -17,7 +17,7 @@ export interface IHeroRunners {
 	hasMates: boolean;
 }
 
-const firstName = (name: string): string => name.trim().split(/\s+/)[0] || "Atleta";
+const firstName = (name: string): string => name.trim().split(/\s+/)[0] || HOME_COPY.athlete;
 
 // Um corredor na pista por integrante online: eu sempre primeiro (o app
 // aberto já me deixa online), depois os colegas

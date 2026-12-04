@@ -6,6 +6,7 @@ import { INotification, NOTIFICATIONS } from "@/lib/pace";
 import { getNotifications, INotificationRow, markNotificationsRead } from "@/lib/supabase";
 import { IS_PREVIEW } from "@/constants/preview";
 
+import { DATA_COPY } from "./copy";
 import { DATA_KEYS } from "./keys";
 import { useMyInvites } from "./useMyInvites";
 import { useVirada } from "./useVirada";
@@ -31,18 +32,17 @@ interface IUseNotificationFeedReturn {
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
-const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 // "agora", "8 min", "2 h", "Ontem" ou o dia da semana
 const timeLabel = (iso: string, now = new Date()): string => {
 	const date = new Date(iso);
 	const diff = now.getTime() - date.getTime();
-	if (diff < MINUTE) return "agora";
+	if (diff < MINUTE) return DATA_COPY.now;
 	if (diff < HOUR) return `${String(Math.floor(diff / MINUTE))} min`;
 	const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 	if (date.getTime() >= startOfToday) return `${String(Math.floor(diff / HOUR))} h`;
-	if (date.getTime() >= startOfToday - 24 * HOUR) return "Ontem";
-	return WEEKDAYS[date.getDay()] ?? "";
+	if (date.getTime() >= startOfToday - 24 * HOUR) return DATA_COPY.yesterday;
+	return DATA_COPY.weekdays[date.getDay()] ?? "";
 };
 
 const isToday = (iso: string, now = new Date()): boolean =>
@@ -78,10 +78,10 @@ const viradaItem = (virada: IViradaView): INotificationEntry => {
 		icon: isLeading ? "trophy" : "flame",
 		tone: isLeading ? "success" : "accent",
 		title: isLeading
-			? `${team.name} lidera em ${team.city}`
-			: `Modo Virada: faltam ${String(scenario.rival - scenario.us + 1)} pts`,
-		sub: isLeading ? scenario.msg : `${rival.name} está logo à frente. Bora correr?`,
-		time: "agora",
+			? DATA_COPY.leads(team.name, team.city)
+			: DATA_COPY.viradaGap(scenario.rival - scenario.us + 1),
+		sub: isLeading ? scenario.msg : DATA_COPY.rivalAhead(rival.name),
+		time: DATA_COPY.now,
 		unread: false,
 		link: "disputa",
 		isStored: false,

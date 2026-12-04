@@ -1,4 +1,14 @@
-export const HISTORY_COPY = {
+import { localize } from "@/i18n";
+
+import {
+	HISTORY_FILTERS_TRANSLATIONS,
+	HISTORY_TRANSLATIONS,
+	MONTH_NAMES_TRANSLATIONS,
+	WEEK_DAYS_TRANSLATIONS,
+} from "./translations";
+
+// Textos em português (base); as outras línguas ficam em translations.ts
+export const HISTORY_PT = {
 	title: "Histórico",
 	calendar: "Calendário",
 	pickMonth: "Escolha o mês e o dia",
@@ -21,12 +31,23 @@ export const HISTORY_COPY = {
 		"O percurso de cada colega aparece se ele ligar Perfil › Privacidade › Compartilhar rotas com a equipe.",
 	invalidNote:
 		"Corridas com sinal de GPS inconsistente ou ritmo fora do padrão humano não pontuam. Você pode pedir revisão.",
+	// "16 de nov" (mês por extenso entra inteiro; cada língua corta como quiser)
+	dayShort: (day: number, month: string): string =>
+		`${String(day)} de ${month.slice(0, 3).toLowerCase()}`,
+	// "16 de novembro" (leitor de tela)
+	dayLong: (day: number, month: string): string => `${String(day)} de ${month.toLowerCase()}`,
+	gameGoalText: (goal: string, km: number, time: string): string =>
+		`${goal} ${String(km)} km em até ${time}`,
 } as const;
 
-// Cabeçalho da grade de dias (começa no domingo)
-export const WEEK_DAYS = ["D", "S", "T", "Q", "Q", "S", "S"] as const;
+export const HISTORY_COPY = localize(HISTORY_PT, HISTORY_TRANSLATIONS);
 
-export const MONTH_NAMES = [
+// Cabeçalho da grade de dias (começa no domingo)
+export const WEEK_DAYS_PT = ["D", "S", "T", "Q", "Q", "S", "S"] as const;
+
+export const WEEK_DAYS = localize(WEEK_DAYS_PT, WEEK_DAYS_TRANSLATIONS);
+
+export const MONTH_NAMES_PT = [
 	"Janeiro",
 	"Fevereiro",
 	"Março",
@@ -41,6 +62,10 @@ export const MONTH_NAMES = [
 	"Dezembro",
 ] as const;
 
-// "Equipe" = corridas de todos da minha equipe
-export const HISTORY_FILTERS = ["Todas", "Validadas", "Pendentes", "Equipe"] as const;
-export const TEAM_FILTER = "Equipe";
+export const MONTH_NAMES = localize(MONTH_NAMES_PT, MONTH_NAMES_TRANSLATIONS);
+
+// Filtros na ordem: todas, validadas, pendentes, equipe ("Equipe" = corridas
+// de todos da minha equipe). O filtro escolhido é o rótulo na língua atual.
+export const HISTORY_FILTERS_PT = ["Todas", "Validadas", "Pendentes", "Equipe"] as const;
+
+export const HISTORY_FILTERS = localize(HISTORY_FILTERS_PT, HISTORY_FILTERS_TRANSLATIONS);
