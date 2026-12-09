@@ -2,7 +2,6 @@ import React from "react";
 import { Text, View } from "react-native";
 
 import { Button, IconButton } from "@/components/pace";
-import { formatDuration, formatKm } from "@/lib/pace";
 
 import { TREADMILL_COPY as C } from "../../constants";
 import { createTreadmillStyles } from "../../styles";
@@ -21,23 +20,11 @@ interface ITreadmillLiveProps {
 	styles: ReturnType<typeof createTreadmillStyles>;
 }
 
-// Esteira correndo: tempo grande, passos e a distância estimada pelos passos
+// Esteira correndo: os números vão na tela do painel (desenho atrás); aqui
+// ficam o aviso de passos e os botões, em cima dos pés
 export const TreadmillLive: React.FC<ITreadmillLiveProps> = ({ run, styles }) => (
-	<View style={styles.live}>
-		<View style={styles.center}>
-			<Text style={styles.time}>{formatDuration(run.seconds)}</Text>
-			<Text style={styles.label}>{run.isPaused ? C.paused : C.total}</Text>
-		</View>
-		<View style={styles.row}>
-			<View>
-				<Text style={styles.value}>{String(run.steps)}</Text>
-				<Text style={styles.small}>{C.steps}</Text>
-			</View>
-			<View>
-				<Text style={styles.value}>{`≈ ${formatKm(run.estimatedKm, 2)} km`}</Text>
-				<Text style={styles.small}>{C.estimate}</Text>
-			</View>
-		</View>
+	<View style={styles.stage}>
+		<View style={styles.spacerTop} />
 		{run.hasMotion === false ? <Text style={styles.warn}>{C.noMotion}</Text> : null}
 		<View style={styles.controls}>
 			{run.isPaused ? (

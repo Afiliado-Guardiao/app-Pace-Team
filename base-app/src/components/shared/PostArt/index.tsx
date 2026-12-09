@@ -16,6 +16,7 @@ import { artPins } from "./pins";
 import { PostLogo } from "./PostLogo";
 import { PostPin } from "./PostPin";
 import { PostTeamBadge } from "./PostTeamBadge";
+import { PostTreadmill } from "./PostTreadmill";
 import { postTrack } from "./route";
 import { createPostArtStyles, POST_ART_RATIO } from "./styles";
 
@@ -50,6 +51,8 @@ interface IPostArtProps {
 		route: readonly (readonly [number, number])[];
 		crew: IRunCrewPin[];
 		lines?: readonly ICrewLine[];
+		// Corrida na esteira: o desenho da esteira no lugar do percurso
+		treadmill?: { isProven: boolean } | null;
 	};
 	style?: StyleProp<ViewStyle>;
 }
@@ -79,6 +82,7 @@ export const PostArt: React.FC<IPostArtProps> = ({
 	const cqw = width / 100;
 	const styles = createPostArtStyles(theme, cqw);
 	const pace = `${formatPace(km > 0 ? seconds / km : 0)} min/km`;
+	const treadmill = track?.treadmill ?? null;
 	const crewArt = track?.lines?.length
 		? postCrewArt({ lines: track.lines, crew: track.crew })
 		: null;
@@ -86,8 +90,8 @@ export const PostArt: React.FC<IPostArtProps> = ({
 	const paths: IPostCrewPath[] = crewArt?.paths ?? [{ d: real ? real.d : ROUTE_D, isOwner: true }];
 	const pins = artPins({ track, real, look: toShareLook(layers.bud) });
 	// Corrida real sem percurso gravado: sem traçado (nada de desenho de exemplo)
-	const hasRoute = layers.route && (crewArt !== null || real !== null || !track);
-	const hasPins = layers.route && pins.length > 0;
+	const hasRoute = layers.route && !treadmill && (crewArt !== null || real !== null || !track);
+	const hasPins = layers.route && !treadmill && pins.length > 0;
 
 	return (
 		<View style={[styles.root, image ? null : styles.overlayOnly, style]} onLayout={onLayout}>
@@ -138,6 +142,9 @@ export const PostArt: React.FC<IPostArtProps> = ({
 								)}
 							</Svg>
 						</View>
+					) : null}
+					{layers.route && treadmill ? (
+						<PostTreadmill isProven={treadmill.isProven} seconds={seconds} km={km} cqw={cqw} />
 					) : null}
 					{hasPins
 						? pins.map((pin) => (

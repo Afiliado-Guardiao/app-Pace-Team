@@ -65,6 +65,17 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 		}, [status, router, place]),
 	);
 
+	// Corrida sempre abre na rua (mapa e todas as opções): a esteira só vale
+	// enquanto o atleta está nesta tela e escolheu "Esteira"
+	useFocusEffect(
+		useCallback(
+			() => () => {
+				if (useRunStore.getState().status === "idle") setPlace("street");
+			},
+			[setPlace],
+		),
+	);
+
 	useEffect(() => {
 		let active = true;
 		const locate = async (): Promise<void> => {

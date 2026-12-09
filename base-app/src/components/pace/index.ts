@@ -6,6 +6,7 @@ export * from "./core";
 export * from "./data";
 export * from "./forms";
 export type { IFloatingToastData } from "./hooks";
+export type { ILayoutSize } from "./hooks";
 export { useFloatingToast, useLayoutSize, useSvgId } from "./hooks";
 export * from "./layout";
 export * from "./navigation";

@@ -143,7 +143,14 @@ export const useRunStore = create<IRunState>()(
 						? { estimatedKm: treadmill.estimatedKm, proofUri: treadmill.proofUri }
 						: {}),
 				};
-				set({ status: "idle", segmentStart: null, elapsedBefore: 0, lastResult: result });
+				// A próxima corrida abre na rua de novo (mapa e todas as opções)
+				set({
+					status: "idle",
+					segmentStart: null,
+					elapsedBefore: 0,
+					lastResult: result,
+					place: "street",
+				});
 				return result;
 			},
 			reset: () => {

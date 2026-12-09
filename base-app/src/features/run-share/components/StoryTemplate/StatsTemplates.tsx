@@ -6,9 +6,8 @@ import { formatDistance, formatPace } from "@/lib/pace";
 import { IShareTemplateId, SHARE_COPY, STORY } from "../../constants";
 import { storyDuration } from "../../utils/storyRoute";
 
-import { StoryCrew } from "./StoryCrew";
+import { StoryArt } from "./StoryArt";
 import { StoryLogo } from "./StoryLogo";
-import { StoryRoute } from "./StoryRoute";
 import { StoryTeamPill } from "./StoryTeamPill";
 import { StoryText } from "./StoryText";
 import { IStoryRun } from "./types";
@@ -48,14 +47,12 @@ export const StatsTemplates: React.FC<IStatsTemplatesProps> = ({ id, run }) => {
 						</StoryText>
 					</React.Fragment>
 				))}
-				<StoryRoute
+				<StoryArt
 					box={CENTRO_BOX}
-					lines={run.lines}
-					lineWidth={7}
-					hasGlow={false}
-					solid={theme.pace.colors.storyRouteSolid}
+					run={run}
+					line={{ width: 7, hasGlow: false, solid: theme.pace.colors.storyRouteSolid }}
+					crewRadius={36}
 				/>
-				<StoryCrew box={CENTRO_BOX} run={run} radius={36} />
 				{run.team ? <StoryTeamPill team={run.team} cx={CX} y={1500} /> : null}
 				<StoryLogo x={CX - 170} y={1690} width={340} />
 			</>
@@ -75,8 +72,7 @@ export const StatsTemplates: React.FC<IStatsTemplatesProps> = ({ id, run }) => {
 						</StoryText>
 					</React.Fragment>
 				))}
-				<StoryRoute box={CLASSICO_BOX} lines={run.lines} lineWidth={13} />
-				<StoryCrew box={CLASSICO_BOX} run={run} />
+				<StoryArt box={CLASSICO_BOX} run={run} line={{ width: 13 }} />
 				{run.team ? <StoryTeamPill team={run.team} cx={CX} y={1460} /> : null}
 				<StoryLogo x={CX - 200} y={1680} width={400} />
 			</>
@@ -111,8 +107,7 @@ export const StatsTemplates: React.FC<IStatsTemplatesProps> = ({ id, run }) => {
 			<StoryText x={STORY.width - 90} y={240} size={36} align="right">
 				{runners}
 			</StoryText>
-			<StoryRoute box={EQUIPE_BOX} lines={run.lines} lineWidth={12} />
-			<StoryCrew box={EQUIPE_BOX} run={run} />
+			<StoryArt box={EQUIPE_BOX} run={run} line={{ width: 12 }} />
 			{run.team ? <StoryTeamPill team={run.team} cx={CX} y={1460} /> : null}
 			<StoryLogo x={CX - 200} y={1680} width={400} />
 		</>

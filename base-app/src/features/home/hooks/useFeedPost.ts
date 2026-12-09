@@ -30,7 +30,12 @@ interface IUseFeedPostReturn {
 	// Perfil do autor (ou a equipe, nos posts da equipe)
 	openAuthor: () => void;
 	// Desenho do percurso com as fotos redondas (o mesmo da tela de postar)
-	track?: { route: readonly (readonly [number, number])[]; crew: IRunCrewPin[] };
+	track?: {
+		route: readonly (readonly [number, number])[];
+		crew: IRunCrewPin[];
+		// Corrida na esteira: o desenho da esteira (com selo se comprovada)
+		treadmill?: { isProven: boolean } | null;
+	};
 }
 
 const FALLBACK_RATIO = 4 / 5;
@@ -95,6 +100,9 @@ export const useFeedPost = (post: IFeedPost): IUseFeedPostReturn => {
 	// percurso de cada um e quem ainda corria já com os números finais).
 	// Posts antigos/solo: o desenho guardado; sem fotos guardadas, a do autor.
 	const track = useMemo(() => {
+		if (post.runPlace === "treadmill") {
+			return { route: [], crew: [], treadmill: { isProven: post.runProof === true } };
+		}
 		const route = post.art?.route;
 		const runners = post.art?.runners ?? [];
 		if (runners.length > 0) {
@@ -114,7 +122,7 @@ export const useFeedPost = (post: IFeedPost): IUseFeedPostReturn => {
 			? [{ image: post.avatarUrl ? { uri: post.avatarUrl } : undefined, name: post.name, at: 1 }]
 			: [];
 		return { route, crew: stored.length > 0 ? fromStoredCrew(stored) : author };
-	}, [post.art, post.avatarUrl, post.name]);
+	}, [post.art, post.avatarUrl, post.name, post.runPlace, post.runProof]);
 
 	return {
 		liked,

@@ -16,6 +16,7 @@ import {
 import { GpsDot } from "@/components/shared/GpsDot";
 import { LanguageFlag } from "@/components/shared/LanguageFlag";
 import { RunMap } from "@/components/shared/RunMap";
+import { TreadmillScene } from "@/components/shared/TreadmillScene";
 import { useTheme } from "@/theme";
 import { ROUTE_CENTER } from "@/lib/run";
 import { IS_PREVIEW } from "@/constants/preview";
@@ -60,14 +61,19 @@ export const RunSetupScreen: React.FC = () => {
 	return (
 		<View style={styles.root} onLayout={onLayout}>
 			<View style={styles.map}>
-				<RunMap
-					route={[]}
-					me={me}
-					showRoute={false}
-					showMe={Boolean(me)}
-					interactive
-					friends={friends}
-				/>
+				{/* Esteira: o desenho da esteira no lugar do mapa */}
+				{setup.isTreadmill ? (
+					<TreadmillScene style={styles.map} />
+				) : (
+					<RunMap
+						route={[]}
+						me={me}
+						showRoute={false}
+						showMe={Boolean(me)}
+						interactive
+						friends={friends}
+					/>
+				)}
 			</View>
 			{size ? (
 				<>
@@ -94,7 +100,9 @@ export const RunSetupScreen: React.FC = () => {
 				</GlassPill>
 				<View style={styles.topActions}>
 					<LanguageFlag />
-					<IconButton icon="map" label={RUN_COPY.map} onPress={setup.openMap} />
+					{setup.isTreadmill ? null : (
+						<IconButton icon="map" label={RUN_COPY.map} onPress={setup.openMap} />
+					)}
 				</View>
 			</View>
 			<View style={styles.bottom}>

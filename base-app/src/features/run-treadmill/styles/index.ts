@@ -1,15 +1,20 @@
 import { ImageStyle, TextStyle, ViewStyle } from "react-native";
 
-import { tracking } from "@/components/pace";
 import { ITheme } from "@/theme";
 
 const SIDE = 22;
-const TIME = 64;
 const PHOTO = 120;
 
 export const createTreadmillStyles = (theme: ITheme, insets: { top: number; bottom: number }) => {
 	const { colors, spacing, typography } = theme.pace;
+	// Texto sobre o desenho da esteira: sombra para ler em cima da lona
+	const shadow: TextStyle = {
+		textShadowColor: colors.textShadow,
+		textShadowOffset: { width: 0, height: 2 },
+		textShadowRadius: 10,
+	};
 	const secondary = (size: number): TextStyle => ({
+		...shadow,
 		fontFamily: typography.fonts.medium,
 		fontSize: size,
 		color: colors.textSecondary,
@@ -24,25 +29,11 @@ export const createTreadmillStyles = (theme: ITheme, insets: { top: number; bott
 			paddingHorizontal: SIDE,
 		} as ViewStyle,
 		live: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing[6] } as ViewStyle,
-		center: { alignItems: "center" } as ViewStyle,
-		time: {
-			fontFamily: typography.numericFonts.bold,
-			fontSize: TIME,
-			lineHeight: TIME,
-			letterSpacing: tracking(-0.02, TIME),
-			fontVariant: [...typography.tabularNums],
-			color: colors.textPrimary,
-		} as TextStyle,
+		scene: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 } as ViewStyle,
+		// Corrida: os números ficam na tela do painel; aviso e botões embaixo
+		stage: { flex: 1, alignItems: "center", gap: spacing[4] } as ViewStyle,
+		spacerTop: { flex: 1 } as ViewStyle,
 		label: { ...secondary(typography.sizes.sm), marginTop: spacing[2] } as TextStyle,
-		row: { flexDirection: "row", gap: spacing[8], alignItems: "flex-end" } as ViewStyle,
-		value: {
-			fontFamily: typography.numericFonts.bold,
-			fontSize: typography.sizes.h2,
-			color: colors.textPrimary,
-			fontVariant: [...typography.tabularNums],
-			textAlign: "center",
-		} as TextStyle,
-		small: { ...secondary(typography.sizes.label), textAlign: "center" } as TextStyle,
 		warn: {
 			...secondary(typography.sizes.sm),
 			color: colors.statusWarning,

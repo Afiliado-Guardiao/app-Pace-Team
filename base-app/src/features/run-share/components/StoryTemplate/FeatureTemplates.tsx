@@ -8,9 +8,8 @@ import { distanceParts, formatKm, formatPace } from "@/lib/pace";
 import { IShareTemplateId, SHARE_COPY, STORY } from "../../constants";
 import { storyDuration } from "../../utils/storyRoute";
 
-import { StoryCrew } from "./StoryCrew";
+import { StoryArt } from "./StoryArt";
 import { StoryLogo } from "./StoryLogo";
-import { StoryRoute } from "./StoryRoute";
 import { StoryTeamPill } from "./StoryTeamPill";
 import { StoryText } from "./StoryText";
 import { IStoryRun } from "./types";
@@ -52,8 +51,12 @@ export const FeatureTemplates: React.FC<IFeatureTemplatesProps> = ({ id, run }) 
 		] as const;
 		return (
 			<>
-				<StoryRoute box={DESTAQUE_BOX} lines={run.lines} lineWidth={11} />
-				{isTeamRun ? <StoryCrew box={DESTAQUE_BOX} run={run} radius={34} /> : null}
+				<StoryArt
+					box={DESTAQUE_BOX}
+					run={run}
+					line={{ width: 11 }}
+					crewRadius={isTeamRun ? 34 : null}
+				/>
 				<StoryText x={CX} y={1040} size={280} weight={800} align="center" spacing={-6}>
 					{km}
 				</StoryText>
@@ -170,8 +173,7 @@ export const FeatureTemplates: React.FC<IFeatureTemplatesProps> = ({ id, run }) 
 			{run.team ? (
 				<StoryTeamPill team={run.team} cx={CX} y={170} options={{ gradient: "storyMarkPeach" }} />
 			) : null}
-			<StoryRoute box={MAPA_BOX} lines={run.lines} lineWidth={16} />
-			{isTeamRun ? <StoryCrew box={MAPA_BOX} run={run} radius={46} /> : null}
+			<StoryArt box={MAPA_BOX} run={run} line={{ width: 16 }} crewRadius={isTeamRun ? 46 : null} />
 			<StoryText
 				x={90}
 				y={1540}

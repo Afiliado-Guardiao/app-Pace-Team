@@ -28,6 +28,12 @@ const initialsOf = (name: string): string =>
 // Pontos provisórios até o servidor confirmar: 8 por km, até 20 km
 const provisionalPoints = (km: number): number => Math.floor(Math.min(km, 20) * 8);
 
+// Esteira: o desenho no lugar do percurso; com a foto do painel, o selo
+const treadmillOf = (
+	result: { place?: string; proofUri?: string | null } | null,
+): IStoryRun["treadmill"] =>
+	result?.place === "treadmill" ? { isProven: Boolean(result.proofUri) } : null;
+
 const DEMO_RUN: IStoryRun = {
 	...SHARE_FALLBACK,
 	points: provisionalPoints(SHARE_FALLBACK.km),
@@ -37,6 +43,7 @@ const DEMO_RUN: IStoryRun = {
 	crew: [],
 	look: null,
 	members: MEMBERS.map((m) => ({ name: m.name, km: m.km, isYou: Boolean(m.you) })),
+	treadmill: null,
 };
 
 const storyTeam = (team: ITeamView | null): IStoryTeam | null =>
@@ -73,7 +80,8 @@ export const useStoryRun = (): IUseStoryRunReturn => {
 					at: DEMO_AT[i] ?? 0,
 				}),
 			);
-			return { run: { ...DEMO_RUN, crew }, isDemo: true };
+			// Prévia: depois de uma corrida na esteira, o story já mostra a esteira
+			return { run: { ...DEMO_RUN, crew, treadmill: treadmillOf(lastResult) }, isDemo: true };
 		}
 		const km = lastResult?.km ?? 0;
 		return {
@@ -92,6 +100,7 @@ export const useStoryRun = (): IUseStoryRunReturn => {
 					km: m.km,
 					isYou: Boolean(m.you),
 				})),
+				treadmill: treadmillOf(lastResult),
 			},
 		};
 	}, [lastResult, team, mates, together, look]);

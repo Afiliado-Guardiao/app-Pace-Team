@@ -36,4 +36,7 @@ export interface IStoryRun {
 	look: IShareLook | null;
 	// Integrantes por km na semana (modelo "Integrantes")
 	members: IStoryMember[];
+	// Corrida na esteira: o desenho da esteira no lugar do percurso; com a
+	// foto do painel (isProven) vai o selo dourado. null = corrida na rua
+	treadmill: { isProven: boolean } | null;
 }
