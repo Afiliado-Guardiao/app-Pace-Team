@@ -131,9 +131,7 @@ export const RunSetupScreen: React.FC = () => {
 						size="sm"
 						icon="footprints"
 						selected={setup.isTreadmill}
-						onPress={() => {
-							setup.setPlace("treadmill");
-						}}
+						onPress={setup.toggleTreadmill}
 						style={styles.mode}
 					>
 						{RUN_COPY.treadmill}

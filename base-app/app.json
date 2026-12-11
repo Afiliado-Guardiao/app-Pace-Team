@@ -3,7 +3,7 @@
 		"name": "PACE TEAM",
 		"slug": "pace-team",
 		"owner": "paceteam-app",
-		"version": "1.0.3",
+		"version": "1.0.4",
 		"orientation": "portrait",
 		"icon": "./assets/brand/app-icon-1024.png",
 		"userInterfaceStyle": "dark",

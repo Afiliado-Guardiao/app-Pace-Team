@@ -33,6 +33,8 @@ interface IUseRunSetupReturn {
 	toast: IFloatingToastData | null;
 	setMode: (mode: IRunMode) => void;
 	setPlace: (place: IRunPlace) => void;
+	// Esteira liga e desliga no mesmo botão (tocar de novo volta para a rua)
+	toggleTreadmill: () => void;
 	setGoal: (goal: IRunGoal) => void;
 	handleStart: () => void;
 	openMap: () => void;
@@ -136,6 +138,9 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 			setMode(next);
 		},
 		setPlace,
+		toggleTreadmill: () => {
+			setPlace(isTreadmill ? "street" : "treadmill");
+		},
 		setGoal,
 		handleStart,
 		openMap: () => {

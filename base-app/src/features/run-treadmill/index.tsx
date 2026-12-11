@@ -10,6 +10,7 @@ import { useTheme } from "@/theme";
 import { TreadmillConfirm } from "./components/TreadmillConfirm";
 import { TreadmillLive } from "./components/TreadmillLive";
 import { TREADMILL_COPY as C } from "./constants";
+import { useLeaveTreadmill } from "./hooks/useLeaveTreadmill";
 import { useRunTreadmill } from "./hooks/useRunTreadmill";
 import { useTreadmillDisplay } from "./hooks/useTreadmillDisplay";
 import { createTreadmillStyles } from "./styles";
@@ -21,6 +22,9 @@ export const RunTreadmillScreen: React.FC = () => {
 	const insets = useSafeAreaInsets();
 	const run = useRunTreadmill();
 	const display = useTreadmillDisplay(run);
+	const leave = useLeaveTreadmill(run.seconds);
+	// Voltar: correndo, sai da esteira; na conferência, volta para a corrida
+	const handleBack = run.phase === "live" ? leave : run.backToRun;
 	const styles = createTreadmillStyles(theme, insets);
 
 	return (
@@ -29,7 +33,7 @@ export const RunTreadmillScreen: React.FC = () => {
 			{run.phase === "live" ? (
 				<TreadmillScene isRunning={!run.isPaused} display={display} style={styles.scene} />
 			) : null}
-			<TopBar title={C.title} />
+			<TopBar title={C.title} onBack={handleBack} />
 			{run.phase === "live" ? (
 				<TreadmillLive run={run} styles={styles} />
 			) : (
