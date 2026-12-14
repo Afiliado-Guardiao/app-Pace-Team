@@ -1,7 +1,12 @@
 import { IRunMode } from "@/lib/run";
 import { localize } from "@/i18n";
 
-import { RUN_MODES_TRANSLATIONS, RUN_TOASTS_TRANSLATIONS, RUN_TRANSLATIONS } from "./translations";
+import {
+	RUN_MODES_TRANSLATIONS,
+	RUN_OPEN_TREADMILL_TRANSLATIONS,
+	RUN_TOASTS_TRANSLATIONS,
+	RUN_TRANSLATIONS,
+} from "./translations";
 
 // Textos em português (base); as outras línguas ficam em translations.ts
 export const RUN_PT = {
@@ -63,3 +68,14 @@ export const RUN_TOASTS_PT = {
 } as const;
 
 export const RUN_TOASTS = localize(RUN_TOASTS_PT, RUN_TOASTS_TRANSLATIONS);
+
+// Corrida na esteira que ficou aberta (app fechado no meio): ao tocar em
+// Corrida, aparecem as opções de sempre e esta pergunta
+export const RUN_OPEN_TREADMILL_PT = {
+	title: "Corrida na esteira aberta",
+	body: "Você começou uma corrida na esteira e não terminou. Quer continuar ela ou descartar e escolher como correr?",
+	keep: "Continuar na esteira",
+	discard: "Descartar",
+} as const;
+
+export const RUN_OPEN_TREADMILL = localize(RUN_OPEN_TREADMILL_PT, RUN_OPEN_TREADMILL_TRANSLATIONS);

@@ -19,6 +19,7 @@ import { ROUTES } from "@/constants/routes";
 
 import { RUN_TOASTS } from "../constants";
 
+import { useActiveRunRedirect } from "./useActiveRunRedirect";
 import { useBuddyAutoStart } from "./useBuddyAutoStart";
 
 export type IGpsState = "searching" | "ready" | "denied";
@@ -44,7 +45,6 @@ interface IUseRunSetupReturn {
 export const useRunSetup = (): IUseRunSetupReturn => {
 	const router = useRouter();
 	const { toast, showToast } = useFloatingToast();
-	const status = useRunStore((s) => s.status);
 	const mode = useRunStore((s) => s.mode);
 	const goal = useRunStore((s) => s.goal);
 	const setMode = useRunStore((s) => s.setMode);
@@ -59,22 +59,20 @@ export const useRunSetup = (): IUseRunSetupReturn => {
 	// posição já conhecida, o INICIAR libera na hora
 	const gps: IGpsState = isDenied ? "denied" : fix ? "ready" : "searching";
 
-	// Corrida em andamento (app reaberto no meio): volta direto para ela
-	useFocusEffect(
-		useCallback(() => {
-			if (status === "idle") return;
-			router.push(place === "treadmill" ? ROUTES.RUN_TREADMILL : ROUTES.RUN_LIVE);
-		}, [status, router, place]),
-	);
+	// Corrida em andamento (app reaberto no meio): rua volta para ela; esteira
+	// pergunta (nunca abre direto na esteira)
+	useActiveRunRedirect();
 
-	// Corrida sempre abre na rua (mapa e todas as opções): a esteira só vale
-	// enquanto o atleta está nesta tela e escolheu "Esteira"
+	// Saiu da Corrida sem correr: na próxima vez ela abre do zero (Livre, na
+	// rua, com o mapa e todas as opções) — o que foi tocado sem querer não fica
 	useFocusEffect(
 		useCallback(
 			() => () => {
-				if (useRunStore.getState().status === "idle") setPlace("street");
+				if (useRunStore.getState().status !== "idle") return;
+				setPlace("street");
+				setMode("free");
 			},
-			[setPlace],
+			[setPlace, setMode],
 		),
 	);
 

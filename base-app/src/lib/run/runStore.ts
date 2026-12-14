@@ -143,13 +143,14 @@ export const useRunStore = create<IRunState>()(
 						? { estimatedKm: treadmill.estimatedKm, proofUri: treadmill.proofUri }
 						: {}),
 				};
-				// A próxima corrida abre na rua de novo (mapa e todas as opções)
+				// A próxima corrida abre do zero: na rua, em Livre (mapa e todas as opções)
 				set({
 					status: "idle",
 					segmentStart: null,
 					elapsedBefore: 0,
 					lastResult: result,
 					place: "street",
+					mode: "free",
 				});
 				return result;
 			},
@@ -189,8 +190,10 @@ export const useRunStore = create<IRunState>()(
 			storage: createJSONStorage(() => AsyncStorage),
 			partialize: (s) => ({
 				status: s.status,
-				mode: s.mode,
-				place: s.place,
+				// Sem corrida em andamento, o app reabre a Corrida do zero (Livre, na
+				// rua); só uma corrida em andamento guarda o jeito escolhido
+				mode: s.status === "idle" ? "free" : s.mode,
+				place: s.status === "idle" ? "street" : s.place,
 				goal: s.goal,
 				points: s.points,
 				meters: s.meters,

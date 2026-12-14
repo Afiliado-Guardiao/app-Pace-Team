@@ -1,6 +1,6 @@
 import type { ICopyTranslations } from "@/i18n";
 
-import type { RUN_MODES_PT, RUN_PT, RUN_TOASTS_PT } from "./index";
+import type { RUN_MODES_PT, RUN_OPEN_TREADMILL_PT, RUN_PT, RUN_TOASTS_PT } from "./index";
 
 export const RUN_TRANSLATIONS: ICopyTranslations<typeof RUN_PT> = {
 	"en-US": {
@@ -229,5 +229,38 @@ export const RUN_TOASTS_TRANSLATIONS: ICopyTranslations<typeof RUN_TOASTS_PT> = 
 			message: "Attivala in Impostazioni → PACE TEAM → Posizione → Mentre usi l'app.",
 		},
 		error: { title: "Impossibile avviare il GPS", message: "Riprova tra un attimo." },
+	},
+};
+
+export const RUN_OPEN_TREADMILL_TRANSLATIONS: ICopyTranslations<typeof RUN_OPEN_TREADMILL_PT> = {
+	"en-US": {
+		title: "Treadmill run still open",
+		body: "You started a treadmill run and didn't finish it. Keep going or discard it and choose how to run?",
+		keep: "Keep treadmill run",
+		discard: "Discard",
+	},
+	"es-ES": {
+		title: "Carrera en cinta abierta",
+		body: "Empezaste una carrera en cinta y no la terminaste. ¿Quieres seguir o descartarla y elegir cómo correr?",
+		keep: "Seguir en la cinta",
+		discard: "Descartar",
+	},
+	"fr-FR": {
+		title: "Course sur tapis encore ouverte",
+		body: "Tu as commencé une course sur tapis sans la terminer. Continuer ou l'abandonner et choisir comment courir ?",
+		keep: "Continuer sur le tapis",
+		discard: "Abandonner",
+	},
+	"de-DE": {
+		title: "Laufbandlauf noch offen",
+		body: "Du hast einen Laufbandlauf begonnen und nicht beendet. Weitermachen oder verwerfen und neu wählen?",
+		keep: "Auf dem Laufband weiter",
+		discard: "Verwerfen",
+	},
+	"it-IT": {
+		title: "Corsa sul tapis roulant aperta",
+		body: "Hai iniziato una corsa sul tapis roulant e non l'hai finita. Vuoi continuare o scartarla e scegliere come correre?",
+		keep: "Continua sul tapis roulant",
+		discard: "Scarta",
 	},
 };
