@@ -18,7 +18,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: macos-15
+    # Fila de Mac com chip Apple lotada (dez/2026): o Intel tem o mesmo macOS 15
+    runs-on: macos-15-intel
     timeout-minutes: 150
     defaults:
       run:
