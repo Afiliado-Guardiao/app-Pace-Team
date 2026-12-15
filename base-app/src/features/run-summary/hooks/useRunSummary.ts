@@ -105,7 +105,10 @@ export const useRunSummary = (variant: IRunSummaryVariant) => {
 				savedId: fromHistory.id,
 			};
 		}
-		if (lastResult && lastResult.km > 0) {
+		// A última corrida só vale para ela mesma: aberta pelo Histórico (?id=),
+		// nunca mostra outra corrida no lugar (só se for a mesma, ainda sem a lista)
+		const isLastRun = !params.id || lastResult?.saved?.id === params.id;
+		if (lastResult && lastResult.km > 0 && isLastRun) {
 			return {
 				seconds: lastResult.seconds,
 				km: lastResult.km,
@@ -135,7 +138,7 @@ export const useRunSummary = (variant: IRunSummaryVariant) => {
 			timedPoints: [],
 			savedId: null,
 		};
-	}, [mate, own, lastResult]);
+	}, [mate, own, lastResult, params.id]);
 	const runner = mate && !mate.isYou ? `${mate.name} · ` : "";
 	// A corrida que acabou de terminar (ainda sem o histórico): esteira e foto
 	const justPlace = { place: lastResult?.place, proof: Boolean(lastResult?.proofUri) };
@@ -154,6 +157,9 @@ export const useRunSummary = (variant: IRunSummaryVariant) => {
 					id: source.savedId,
 					startedAt: source.startedAt,
 					mode: mate || own?.mode === "team" ? "team" : "dist",
+					// Esteira: Compartilhar e Postar saem com a esteira (e o selo)
+					place: own?.place,
+					proof: own?.proof,
 				}
 			: null,
 	);

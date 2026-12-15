@@ -1,6 +1,6 @@
 import type { ICopyTranslations } from "@/i18n";
 
-import type { RUN_SUMMARY_PT } from "./index";
+import type { RUN_SUMMARY_PT, RUN_SUMMARY_TREADMILL_PT } from "./index";
 
 export const RUN_SUMMARY_TRANSLATIONS: ICopyTranslations<typeof RUN_SUMMARY_PT> = {
 	"en-US": {
@@ -216,3 +216,52 @@ export const RUN_SUMMARY_TRANSLATIONS: ICopyTranslations<typeof RUN_SUMMARY_PT> 
 		pts: "pt",
 	},
 };
+
+export const RUN_SUMMARY_TREADMILL_TRANSLATIONS: ICopyTranslations<typeof RUN_SUMMARY_TREADMILL_PT> =
+	{
+		"en-US": {
+			time: "Time",
+			pace: "Pace",
+			provenTitle: "Run verified!",
+			provenBody: "The console photo earned the seal. Now just share or post your treadmill run.",
+			title: "Treadmill run saved",
+			body: "Without the console photo it has no verified seal. Next time, take a photo of the console at the end.",
+			ok: "OK",
+		},
+		"es-ES": {
+			time: "Tiempo",
+			pace: "Ritmo",
+			provenTitle: "¡Carrera comprobada!",
+			provenBody: "La foto del panel te dio el sello. Ahora solo comparte o publica tu cinta.",
+			title: "Carrera en cinta guardada",
+			body: "Sin la foto del panel queda sin el sello de comprobada. La próxima vez, fotografía el panel al final.",
+			ok: "OK",
+		},
+		"fr-FR": {
+			time: "Temps",
+			pace: "Allure",
+			provenTitle: "Course vérifiée !",
+			provenBody: "La photo du tableau de bord vous a valu le sceau. Il ne reste plus qu'à partager ou publier votre tapis.",
+			title: "Course sur tapis enregistrée",
+			body: "Sans la photo du tableau de bord, elle n'a pas le sceau vérifié. La prochaine fois, photographiez le tableau à la fin.",
+			ok: "OK",
+		},
+		"de-DE": {
+			time: "Zeit",
+			pace: "Pace",
+			provenTitle: "Lauf bestätigt!",
+			provenBody: "Das Foto vom Display hat dir das Siegel gebracht. Jetzt einfach dein Laufband teilen oder posten.",
+			title: "Laufband-Lauf gespeichert",
+			body: "Ohne das Foto vom Display gibt es kein Bestätigungssiegel. Fotografiere nächstes Mal am Ende das Display.",
+			ok: "OK",
+		},
+		"it-IT": {
+			time: "Tempo",
+			pace: "Passo",
+			provenTitle: "Corsa verificata!",
+			provenBody: "La foto del display ti ha fatto ottenere il sigillo. Ora condividi o pubblica il tuo tapis roulant.",
+			title: "Corsa sul tapis roulant salvata",
+			body: "Senza la foto del display resta senza il sigillo di verifica. La prossima volta, fotografa il display alla fine.",
+			ok: "OK",
+		},
+	};

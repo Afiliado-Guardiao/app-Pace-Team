@@ -14,6 +14,7 @@ import {
 import { Confetti } from "@/components/shared/Confetti";
 import { RouteCompareCard } from "@/components/shared/RouteCompareCard";
 import { RunMap } from "@/components/shared/RunMap";
+import { TreadmillCard } from "@/components/shared/TreadmillCard";
 import { useTheme } from "@/theme";
 import { formatDistance } from "@/lib/pace";
 import { useReviewAfterRun } from "@/lib/review";
@@ -24,9 +25,11 @@ import { RunStatsCard } from "./components/RunStatsCard";
 import { ShareActions } from "./components/ShareActions";
 import { SplitsCard } from "./components/SplitsCard";
 import { TeamMatesCard } from "./components/TeamMatesCard";
+import { TreadmillProofPopup } from "./components/TreadmillProofPopup";
 import { RUN_SUMMARY_COPY } from "./constants";
 import { IRunSummaryVariant, useRunSummary } from "./hooks/useRunSummary";
 import { useSummaryCompare } from "./hooks/useSummaryCompare";
+import { useSummaryTreadmill } from "./hooks/useSummaryTreadmill";
 import { createRunSummaryStyles, MAP_HEIGHT } from "./styles";
 
 interface IRunSummaryScreenProps {
@@ -42,7 +45,8 @@ export const RunSummaryScreen: React.FC<IRunSummaryScreenProps> = ({ variant }) 
 	// Corrida que acabou de terminar: a janelinha de avaliação da Apple
 	useReviewAfterRun(variant !== "detail");
 	const compare = useSummaryCompare(run);
-	const styles = createRunSummaryStyles(theme, insets);
+	const tm = useSummaryTreadmill(run.isDetail, run);
+	const styles = createRunSummaryStyles(theme, insets, tm.treadmill ? tm.hero.height : null);
 	const halfway = formatDistance(run.km / 2);
 
 	const soloContent = [
@@ -81,32 +85,48 @@ export const RunSummaryScreen: React.FC<IRunSummaryScreenProps> = ({ variant }) 
 
 	return (
 		<View style={styles.root} onLayout={onLayout}>
-			<View style={styles.map} pointerEvents="none">
-				<RunMap
-					route={run.route}
-					progress={1}
-					interactive={false}
-					friends={run.pins}
-					trails={run.trails}
-				/>
-			</View>
-			<View style={styles.map} pointerEvents="none">
-				{size ? (
-					<GradientLayers
-						layers={theme.pace.gradients.summaryMapFade}
-						width={size.width}
-						height={MAP_HEIGHT}
+			{/* Esteira: os pés na esteira (e o selo) no lugar do mapa */}
+			{tm.treadmill ? (
+				<View style={styles.hero} pointerEvents="none">
+					<TreadmillCard
+						width={tm.hero.width}
+						isProven={tm.treadmill.isProven}
+						display={tm.display}
 					/>
-				) : null}
-			</View>
+				</View>
+			) : (
+				<>
+				<View style={styles.map} pointerEvents="none">
+					<RunMap
+						route={run.route}
+						progress={1}
+						interactive={false}
+						friends={run.pins}
+						trails={run.trails}
+					/>
+				</View>
+				<View style={styles.map} pointerEvents="none">
+					{size ? (
+						<GradientLayers
+							layers={theme.pace.gradients.summaryMapFade}
+							width={size.width}
+							height={MAP_HEIGHT}
+						/>
+					) : null}
+				</View>
+				</>
+			)}
 			<ScreenScroll contentStyle={styles.content}>
 				{run.isGroup ? <GroupRunDetail /> : soloContent}
 				{run.canShare ? <ShareActions onShare={run.share} onPost={run.post} /> : null}
 			</ScreenScroll>
-			<View style={styles.tooltip} pointerEvents="none">
-				<Tooltip>{halfway}</Tooltip>
-			</View>
+			{tm.treadmill ? null : (
+				<View style={styles.tooltip} pointerEvents="none">
+					<Tooltip>{halfway}</Tooltip>
+				</View>
+			)}
 			{compare.isRecord && size ? <Confetti height={size.height} /> : null}
+			<TreadmillProofPopup popup={tm.popup} width={tm.popupWidth} display={tm.display} />
 			<View style={styles.topBar}>
 				<TopBar
 					title={run.title}

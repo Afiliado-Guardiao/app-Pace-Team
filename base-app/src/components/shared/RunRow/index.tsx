@@ -6,6 +6,7 @@ import { ITheme, useTheme } from "@/theme";
 import { IRun } from "@/lib/pace";
 
 import { RunTags } from "../RunTags";
+import { TreadmillThumb } from "../TreadmillCard";
 
 import { RUN_ROW_COPY, RUN_ROW_STATUS } from "./constants";
 
@@ -82,6 +83,7 @@ export const RunRow: React.FC<IRunRowProps> = ({ run, seed, onPress }) => {
 	const status = RUN_ROW_STATUS[run.status];
 	const hrText = run.hr ? ` · ${String(run.hr)} bpm` : "";
 	const watchText = run.isWatch ? `${RUN_ROW_COPY.watch}${hrText}` : "";
+	const isTreadmill = run.place === "treadmill";
 
 	return (
 		<Pressable
@@ -92,7 +94,12 @@ export const RunRow: React.FC<IRunRowProps> = ({ run, seed, onPress }) => {
 		>
 			<GlassSurface appearance={styles.appearance} radius={22} style={styles.row}>
 				<View style={styles.thumb}>
-					<MiniRoute seed={seed} size={THUMB} route={run.route} />
+					{/* Esteira: os pés na lona (e o selo); na rua, o percurso */}
+					{isTreadmill ? (
+						<TreadmillThumb size={THUMB} isProven={run.proof === true} />
+					) : (
+						<MiniRoute seed={seed} size={THUMB} route={run.route} />
+					)}
 				</View>
 				<View style={styles.body}>
 					<View style={styles.top}>

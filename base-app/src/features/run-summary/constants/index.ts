@@ -1,6 +1,6 @@
 import { localize } from "@/i18n";
 
-import { RUN_SUMMARY_TRANSLATIONS } from "./translations";
+import { RUN_SUMMARY_TRANSLATIONS, RUN_SUMMARY_TREADMILL_TRANSLATIONS } from "./translations";
 
 // Resultado de exemplo quando não há corrida recente (prévia e histórico)
 export const FALLBACK_RESULT = { seconds: 3252, km: 10.58 } as const;
@@ -51,3 +51,19 @@ export const RUN_SUMMARY_PT = {
 } as const;
 
 export const RUN_SUMMARY_COPY = localize(RUN_SUMMARY_PT, RUN_SUMMARY_TRANSLATIONS);
+
+// Corrida na esteira: o painel do desenho e o pop-up do selo no fim
+export const RUN_SUMMARY_TREADMILL_PT = {
+	time: "Tempo",
+	pace: "Pace",
+	provenTitle: "Corrida comprovada!",
+	provenBody: "A foto do painel garantiu o selo. Agora é só compartilhar ou postar a sua esteira.",
+	title: "Corrida na esteira salva",
+	body: "Sem a foto do painel ela fica sem o selo de comprovada. Na próxima, fotografe o painel no fim.",
+	ok: "OK",
+} as const;
+
+export const RUN_SUMMARY_TREADMILL = localize(
+	RUN_SUMMARY_TREADMILL_PT,
+	RUN_SUMMARY_TREADMILL_TRANSLATIONS,
+);

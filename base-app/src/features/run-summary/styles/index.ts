@@ -8,8 +8,16 @@ const SIDE = 20;
 const CONTENT_TOP = 300;
 const TOOLTIP_TOP = 200;
 const TOOLTIP_LEFT = 120;
+// Esteira: o desenho fica abaixo da barra de cima e o conteúdo logo depois
+const HERO_TOP = 64;
+const HERO_GAP = 20;
 
-export const createRunSummaryStyles = (theme: ITheme, insets: { top: number }) => {
+export const createRunSummaryStyles = (
+	theme: ITheme,
+	insets: { top: number },
+	// Altura do desenho da esteira (null = corrida na rua, com o mapa)
+	heroHeight: number | null = null,
+) => {
 	const { colors, spacing, typography } = theme.pace;
 	const { fonts, sizes } = typography;
 
@@ -18,7 +26,18 @@ export const createRunSummaryStyles = (theme: ITheme, insets: { top: number }) =
 		map: { position: "absolute", top: 0, left: 0, right: 0, height: MAP_HEIGHT } as ViewStyle,
 		topBar: { position: "absolute", top: insets.top + 8, left: SIDE, right: SIDE } as ViewStyle,
 		tooltip: { position: "absolute", top: TOOLTIP_TOP, left: TOOLTIP_LEFT } as ViewStyle,
-		content: { paddingTop: CONTENT_TOP, paddingLeft: SIDE, paddingRight: SIDE } as ViewStyle,
+		hero: {
+			position: "absolute",
+			top: insets.top + HERO_TOP,
+			left: 0,
+			right: 0,
+			alignItems: "center",
+		} as ViewStyle,
+		content: {
+			paddingTop: heroHeight === null ? CONTENT_TOP : HERO_TOP + heroHeight + HERO_GAP,
+			paddingLeft: SIDE,
+			paddingRight: SIDE,
+		} as ViewStyle,
 		meta: {
 			fontFamily: fonts.medium,
 			fontSize: sizes.sm,
