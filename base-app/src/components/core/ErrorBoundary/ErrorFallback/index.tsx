@@ -1,21 +1,23 @@
 // Este componente NÃO pode usar contexts/hooks (useTheme, useTranslation, etc) — é a última linha de defesa e precisa funcionar independente
 
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { errorBoundaryTranslations } from "../translations";
 import { detectErrorBoundaryLanguage } from "../utils/detectLanguage";
+import { buildErrorTrail } from "../utils/errorTrail";
 
 import { createErrorFallbackStyles } from "./styles";
 import { IErrorFallbackProps } from "./types";
 
-export const ErrorFallback: React.FC<IErrorFallbackProps> = ({ error, resetError }) => {
+export const ErrorFallback: React.FC<IErrorFallbackProps> = ({ error, componentStack, resetError }) => {
 	const styles = createErrorFallbackStyles();
 	const fallbackLanguage = detectErrorBoundaryLanguage();
 	const translations = errorBoundaryTranslations[fallbackLanguage];
+	const trail = buildErrorTrail(error, componentStack);
 
 	return (
-		<View style={styles.container}>
+		<ScrollView contentContainerStyle={styles.container}>
 			<View style={styles.card}>
 				<View style={styles.iconContainer}>
 					<Text style={styles.icon}>⚠️</Text>
@@ -32,6 +34,9 @@ export const ErrorFallback: React.FC<IErrorFallbackProps> = ({ error, resetError
 					<Text style={styles.buttonText}>{translations.button}</Text>
 				</Pressable>
 			</View>
-		</View>
+			<Text testID="error-trail" selectable style={styles.trail}>
+				{trail}
+			</Text>
+		</ScrollView>
 	);
 };

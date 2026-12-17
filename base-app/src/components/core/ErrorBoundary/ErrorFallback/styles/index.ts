@@ -5,7 +5,7 @@ import { StyleSheet } from "react-native";
 export const createErrorFallbackStyles = () => {
 	return StyleSheet.create({
 		container: {
-			flex: 1,
+			flexGrow: 1,
 			backgroundColor: "#FAFAFA",
 			alignItems: "center",
 			justifyContent: "center",
@@ -88,6 +88,14 @@ export const createErrorFallbackStyles = () => {
 			fontSize: 16,
 			fontWeight: "700",
 			letterSpacing: 0.5,
+		},
+		trail: {
+			fontSize: 10,
+			color: "#9A9A9A",
+			marginTop: 16,
+			maxWidth: 400,
+			width: "100%",
+			lineHeight: 14,
 		},
 	});
 };

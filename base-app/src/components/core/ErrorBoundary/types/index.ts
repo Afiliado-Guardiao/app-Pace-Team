@@ -5,4 +5,5 @@ export interface IErrorBoundaryProps {
 export interface IErrorBoundaryState {
 	hasError: boolean;
 	error: Error | null;
+	componentStack: string | null;
 }

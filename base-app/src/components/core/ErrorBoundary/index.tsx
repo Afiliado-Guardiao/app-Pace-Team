@@ -10,30 +10,40 @@ export class ErrorBoundary extends Component<IErrorBoundaryProps, IErrorBoundary
 		this.state = {
 			hasError: false,
 			error: null,
+			componentStack: null,
 		};
 	}
 
-	static getDerivedStateFromError(error: Error): IErrorBoundaryState {
+	static getDerivedStateFromError(error: Error): Partial<IErrorBoundaryState> {
 		return {
 			hasError: true,
 			error,
 		};
 	}
 
-	componentDidCatch(_error: Error, _errorInfo: React.ErrorInfo) {
-		// TODO(fase-2): integrar serviço de error tracking
+	// Guarda onde o erro aconteceu (telas e componentes) para mostrar na tela de
+	// erro: no celular não há outro jeito de saber a causa de um erro do Android
+	componentDidCatch(_error: Error, errorInfo: React.ErrorInfo) {
+		this.setState({ componentStack: errorInfo.componentStack ?? null });
 	}
 
 	resetError = () => {
 		this.setState({
 			hasError: false,
 			error: null,
+			componentStack: null,
 		});
 	};
 
 	render(): ReactNode {
 		if (this.state.hasError && this.state.error) {
-			return <ErrorFallback error={this.state.error} resetError={this.resetError} />;
+			return (
+				<ErrorFallback
+					error={this.state.error}
+					componentStack={this.state.componentStack}
+					resetError={this.resetError}
+				/>
+			);
 		}
 
 		return this.props.children;
