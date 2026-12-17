@@ -4,7 +4,8 @@ import { useRouter } from "expo-router";
 
 import { IFloatingToastData, useFloatingToast } from "@/components/pace";
 import { signInWithAppleNative } from "@/lib/auth/appleSignIn";
-import { GOOGLE_SIGN_IN_ENABLED } from "@/lib/auth/providers";
+import { signInWithGoogleNative } from "@/lib/auth/googleSignIn";
+import { APPLE_SIGN_IN_ENABLED, GOOGLE_SIGN_IN_ENABLED } from "@/lib/auth/providers";
 import { startShortSetup } from "@/lib/onboarding";
 import { useStore } from "@/store";
 import { openLegalPage } from "@/constants/legal";
@@ -21,8 +22,11 @@ interface IUseWelcomeScreenReturn {
 	showCatalogShortcut: boolean;
 	handleApple: () => void;
 	handleGoogle: () => void;
-	// Login com Google ainda não configurado (Google Cloud + Supabase)
+	// Google: só aparece onde já foi configurado e testado (providers.ts)
+	showApple: boolean;
 	showGoogle: boolean;
+	// Sem login social (Android hoje): o e-mail vira o botão principal
+	hasSocial: boolean;
 	handleEmail: () => void;
 	handleTerms: () => void;
 	handlePrivacy: () => void;
@@ -45,7 +49,7 @@ const afterSignIn = () => {
 	return ROUTES.SETUP;
 };
 
-// Boas-vindas: Apple (nativo + Supabase), Google (em breve) e e-mail.
+// Boas-vindas: Apple e Google (nativos + Supabase) e e-mail.
 export const useWelcomeScreen = (): IUseWelcomeScreenReturn => {
 	const router = useRouter();
 	const { toast, showToast } = useFloatingToast();
@@ -73,8 +77,20 @@ export const useWelcomeScreen = (): IUseWelcomeScreenReturn => {
 	}, [busy, router, showToast]);
 
 	const handleGoogle = useCallback(() => {
-		showToast(WELCOME_TOASTS.google);
-	}, [showToast]);
+		if (busy) return;
+		setBusy("google");
+		signInWithGoogleNative()
+			.then((result) => {
+				if (result === "ok") router.replace(afterSignIn());
+				if (result === "unavailable") showToast(WELCOME_TOASTS.google);
+			})
+			.catch(() => {
+				showToast(WELCOME_TOASTS.google);
+			})
+			.finally(() => {
+				setBusy(null);
+			});
+	}, [busy, router, showToast]);
 
 	const handleEmail = useCallback(() => {
 		router.push(ROUTES.LOGIN);
@@ -97,7 +113,9 @@ export const useWelcomeScreen = (): IUseWelcomeScreenReturn => {
 		showCatalogShortcut: __DEV__,
 		handleApple,
 		handleGoogle,
+		showApple: APPLE_SIGN_IN_ENABLED,
 		showGoogle: GOOGLE_SIGN_IN_ENABLED,
+		hasSocial: APPLE_SIGN_IN_ENABLED || GOOGLE_SIGN_IN_ENABLED,
 		handleEmail,
 		handleTerms,
 		handlePrivacy,

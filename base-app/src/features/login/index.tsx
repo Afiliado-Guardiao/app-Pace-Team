@@ -75,26 +75,32 @@ export const LoginScreen: React.FC = () => {
 				>
 					{LOGIN_COPY.submit}
 				</Button>
-				<View style={styles.divider}>
-					<View style={styles.dividerLine} />
-					<Text style={styles.dividerText}>{LOGIN_COPY.divider}</Text>
-					<View style={styles.dividerLine} />
-				</View>
-				<View style={styles.socialRow}>
-					<Button variant="glass" fullWidth style={styles.socialItem} onPress={login.handleApple}>
-						{LOGIN_COPY.apple}
-					</Button>
-					{login.showGoogle ? (
-						<Button
-							variant="glass"
-							fullWidth
-							style={styles.socialItem}
-							onPress={login.handleGoogle}
-						>
-							{LOGIN_COPY.google}
-						</Button>
-					) : null}
-				</View>
+				{login.hasSocial ? (
+					<View style={styles.divider}>
+						<View style={styles.dividerLine} />
+						<Text style={styles.dividerText}>{LOGIN_COPY.divider}</Text>
+						<View style={styles.dividerLine} />
+					</View>
+				) : null}
+				{login.hasSocial ? (
+					<View style={styles.socialRow}>
+						{login.showApple ? (
+							<Button variant="glass" fullWidth style={styles.socialItem} onPress={login.handleApple}>
+								{LOGIN_COPY.apple}
+							</Button>
+						) : null}
+						{login.showGoogle ? (
+							<Button
+								variant="glass"
+								fullWidth
+								style={styles.socialItem}
+								onPress={login.handleGoogle}
+							>
+								{LOGIN_COPY.google}
+							</Button>
+						) : null}
+					</View>
+				) : null}
 				<Text style={styles.footer}>
 					{LOGIN_COPY.newHere}
 					<Text style={styles.footerLink} onPress={login.handleSignup} testID="login-signup">

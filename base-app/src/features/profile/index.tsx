@@ -27,6 +27,7 @@ import { ProfileHeader } from "./components/ProfileHeader";
 import { ProfileTotals } from "./components/ProfileTotals";
 import { StatsCard } from "./components/StatsCard";
 import { SubscriptionSection } from "./components/SubscriptionSection";
+import { WatchButton } from "./components/WatchButton";
 import { PROFILE_COPY } from "./constants";
 import { useDeleteAccount } from "./hooks/useDeleteAccount";
 import { useEditProfile } from "./hooks/useEditProfile";
@@ -174,15 +175,7 @@ export const ProfileScreen: React.FC = () => {
 				}
 			>
 				<Text style={styles.settingsText}>{PROFILE_COPY.settingsBody}</Text>
-				<Button
-					fullWidth
-					variant="glass"
-					icon="watch"
-					onPress={profile.openWatch}
-					testID="profile-open-watch"
-				>
-					{PROFILE_COPY.watch}
-				</Button>
+				<WatchButton onPress={profile.openWatch} />
 				<SubscriptionSection actions={subscription} />
 				<LegalLinks />
 			</Sheet>

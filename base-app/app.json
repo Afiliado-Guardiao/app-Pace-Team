@@ -50,7 +50,15 @@
 			},
 			"package": "com.paceteam.app",
 			"edgeToEdgeEnabled": true,
-			"predictiveBackGestureEnabled": false
+			"predictiveBackGestureEnabled": false,
+			"permissions": ["android.permission.ACTIVITY_RECOGNITION"],
+			"blockedPermissions": [
+				"android.permission.ACCESS_BACKGROUND_LOCATION",
+				"android.permission.SYSTEM_ALERT_WINDOW",
+				"android.permission.READ_EXTERNAL_STORAGE",
+				"android.permission.WRITE_EXTERNAL_STORAGE",
+				"com.google.android.gms.permission.AD_ID"
+			]
 		},
 		"web": {
 			"favicon": "./assets/brand/app-icon.png"
@@ -77,7 +85,7 @@
 					"locationAlwaysAndWhenInUsePermission": "O PACE TEAM continua medindo sua corrida com a tela bloqueada. A localização só é usada enquanto uma corrida está em andamento.",
 					"locationAlwaysPermission": "O PACE TEAM continua medindo sua corrida com a tela bloqueada. A localização só é usada enquanto uma corrida está em andamento.",
 					"isIosBackgroundLocationEnabled": true,
-					"isAndroidBackgroundLocationEnabled": true,
+					"isAndroidBackgroundLocationEnabled": false,
 					"isAndroidForegroundServiceEnabled": true
 				}
 			],
@@ -93,7 +101,7 @@
 				"expo-image-picker",
 				{
 					"photosPermission": "O PACE TEAM usa suas fotos para você escolher a foto de perfil e postar fotos das corridas no feed da equipe.",
-					"cameraPermission": false,
+					"cameraPermission": "Usamos a câmera para você tirar a foto da sua equipe e das suas corridas.",
 					"microphonePermission": "O PACE TEAM usa o microfone só quando você toca no botão de voz para conversar com a PACE AI."
 				}
 			],

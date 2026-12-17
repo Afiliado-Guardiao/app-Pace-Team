@@ -86,8 +86,8 @@ export const WELCOME_TOASTS_TRANSLATIONS: ICopyTranslations<typeof WELCOME_TOAST
 			message: "Try again or use email and password.",
 		},
 		google: {
-			title: "Sign in with Google coming soon",
-			message: "Use email and password for now.",
+			title: "Couldn't sign in with Google",
+			message: "Try again or use email and password.",
 		},
 	},
 	"es-ES": {
@@ -100,8 +100,8 @@ export const WELCOME_TOASTS_TRANSLATIONS: ICopyTranslations<typeof WELCOME_TOAST
 			message: "Inténtalo de nuevo o usa correo y contraseña.",
 		},
 		google: {
-			title: "Inicio de sesión con Google muy pronto",
-			message: "Usa correo y contraseña por ahora.",
+			title: "No se pudo entrar con Google",
+			message: "Inténtalo de nuevo o usa correo y contraseña.",
 		},
 	},
 	"fr-FR": {
@@ -115,8 +115,8 @@ export const WELCOME_TOASTS_TRANSLATIONS: ICopyTranslations<typeof WELCOME_TOAST
 			message: "Réessayez ou utilisez e-mail et mot de passe.",
 		},
 		google: {
-			title: "Connexion avec Google bientôt disponible",
-			message: "Utilisez e-mail et mot de passe pour l'instant.",
+			title: "Impossible de se connecter avec Google",
+			message: "Réessayez ou utilisez e-mail et mot de passe.",
 		},
 	},
 	"de-DE": {
@@ -130,8 +130,8 @@ export const WELCOME_TOASTS_TRANSLATIONS: ICopyTranslations<typeof WELCOME_TOAST
 			message: "Versuch es noch mal oder nutze E-Mail und Passwort.",
 		},
 		google: {
-			title: "Anmeldung mit Google kommt bald",
-			message: "Nutze vorerst E-Mail und Passwort.",
+			title: "Anmeldung mit Google fehlgeschlagen",
+			message: "Versuche es erneut oder nutze E-Mail und Passwort.",
 		},
 	},
 	"it-IT": {
@@ -144,8 +144,8 @@ export const WELCOME_TOASTS_TRANSLATIONS: ICopyTranslations<typeof WELCOME_TOAST
 			message: "Riprova o usa e-mail e password.",
 		},
 		google: {
-			title: "Accesso con Google in arrivo",
-			message: "Per ora usa e-mail e password.",
+			title: "Impossibile accedere con Google",
+			message: "Riprova o usa e-mail e password.",
 		},
 	},
 };

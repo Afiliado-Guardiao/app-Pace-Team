@@ -5,7 +5,8 @@ import { useRouter } from "expo-router";
 import { IFloatingToastData, useFloatingToast } from "@/components/pace";
 import { signInWithAppleNative } from "@/lib/auth/appleSignIn";
 import { authErrorMessage } from "@/lib/auth/authErrors";
-import { GOOGLE_SIGN_IN_ENABLED } from "@/lib/auth/providers";
+import { signInWithGoogleNative } from "@/lib/auth/googleSignIn";
+import { APPLE_SIGN_IN_ENABLED, GOOGLE_SIGN_IN_ENABLED } from "@/lib/auth/providers";
 import { signInWithEmail } from "@/lib/supabase";
 import { useStore } from "@/store";
 import { ROUTES } from "@/constants/routes";
@@ -28,7 +29,10 @@ interface IUseLoginScreenReturn {
 	reset: ReturnType<typeof useResetPassword>;
 	handleApple: () => void;
 	handleGoogle: () => void;
+	showApple: boolean;
 	showGoogle: boolean;
+	// Algum login social visível (senão some o "ou" e a fileira)
+	hasSocial: boolean;
 	handleBack: () => void;
 	handleSignup: () => void;
 }
@@ -79,8 +83,15 @@ export const useLoginScreen = (): IUseLoginScreenReturn => {
 	}, [router, showToast]);
 
 	const handleGoogle = useCallback(() => {
-		showToast(LOGIN_TOASTS.google);
-	}, [showToast]);
+		signInWithGoogleNative()
+			.then((result) => {
+				if (result === "ok") router.replace(ROUTES.HOME);
+				if (result === "unavailable") showToast(LOGIN_TOASTS.google);
+			})
+			.catch((error: unknown) => {
+				showToast({ ...LOGIN_TOASTS.google, message: authErrorMessage(error) });
+			});
+	}, [router, showToast]);
 
 	const handleBack = useCallback(() => {
 		if (router.canGoBack()) router.back();
@@ -104,7 +115,9 @@ export const useLoginScreen = (): IUseLoginScreenReturn => {
 		reset,
 		handleApple,
 		handleGoogle,
+		showApple: APPLE_SIGN_IN_ENABLED,
 		showGoogle: GOOGLE_SIGN_IN_ENABLED,
+		hasSocial: APPLE_SIGN_IN_ENABLED || GOOGLE_SIGN_IN_ENABLED,
 		handleBack,
 		handleSignup,
 	};

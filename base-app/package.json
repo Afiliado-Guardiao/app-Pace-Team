@@ -34,6 +34,7 @@
     "@kingstinct/react-native-healthkit": "16.2.0",
     "@quidone/react-native-wheel-picker": "^1.6.1",
     "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-native-google-signin/google-signin": "^16.2.0",
     "@react-native-healthkit/core": "16.2.0",
     "@shopify/react-native-skia": "2.2.12",
     "@supabase/supabase-js": "^2.106.1",

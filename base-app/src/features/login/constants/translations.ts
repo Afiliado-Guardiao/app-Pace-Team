@@ -156,8 +156,8 @@ export const LOGIN_TOASTS_TRANSLATIONS: ICopyTranslations<typeof LOGIN_TOASTS_PT
 			message: "Available in the app installed on iPhone. Use email and password for now.",
 		},
 		google: {
-			title: "Sign in with Google coming soon",
-			message: "Use email and password for now.",
+			title: "Couldn't sign in with Google",
+			message: "Try again or use email and password.",
 		},
 	},
 	"es-ES": {
@@ -167,8 +167,8 @@ export const LOGIN_TOASTS_TRANSLATIONS: ICopyTranslations<typeof LOGIN_TOASTS_PT
 			message: "Disponible en la app instalada en el iPhone. Usa correo y contraseña por ahora.",
 		},
 		google: {
-			title: "Inicio de sesión con Google muy pronto",
-			message: "Usa correo y contraseña por ahora.",
+			title: "No se pudo entrar con Google",
+			message: "Inténtalo de nuevo o usa correo y contraseña.",
 		},
 	},
 	"fr-FR": {
@@ -179,8 +179,8 @@ export const LOGIN_TOASTS_TRANSLATIONS: ICopyTranslations<typeof LOGIN_TOASTS_PT
 				"Disponible dans l'app installée sur iPhone. Utilisez e-mail et mot de passe pour l'instant.",
 		},
 		google: {
-			title: "Connexion avec Google bientôt disponible",
-			message: "Utilisez e-mail et mot de passe pour l'instant.",
+			title: "Impossible de se connecter avec Google",
+			message: "Réessayez ou utilisez e-mail et mot de passe.",
 		},
 	},
 	"de-DE": {
@@ -191,8 +191,8 @@ export const LOGIN_TOASTS_TRANSLATIONS: ICopyTranslations<typeof LOGIN_TOASTS_PT
 				"Verfügbar in der installierten App auf dem iPhone. Nutze vorerst E-Mail und Passwort.",
 		},
 		google: {
-			title: "Anmeldung mit Google kommt bald",
-			message: "Nutze vorerst E-Mail und Passwort.",
+			title: "Anmeldung mit Google fehlgeschlagen",
+			message: "Versuche es erneut oder nutze E-Mail und Passwort.",
 		},
 	},
 	"it-IT": {
@@ -202,8 +202,8 @@ export const LOGIN_TOASTS_TRANSLATIONS: ICopyTranslations<typeof LOGIN_TOASTS_PT
 			message: "Disponibile nell'app installata su iPhone. Per ora usa e-mail e password.",
 		},
 		google: {
-			title: "Accesso con Google in arrivo",
-			message: "Per ora usa e-mail e password.",
+			title: "Impossibile accedere con Google",
+			message: "Riprova o usa e-mail e password.",
 		},
 	},
 };

@@ -1,4 +1,5 @@
 import { i18n } from "./config";
+import { IS_ANDROID, toDeviceWord } from "./deviceWord";
 import { ILocale } from "./types";
 
 // Tradução de um objeto de textos: mesma forma do português, tudo opcional
@@ -26,9 +27,19 @@ const proxyOf = <T extends object>(pt: T, pick: () => unknown): T =>
 			if (typeof key === "symbol") return value;
 			const tr = pick();
 			const translated = isObject(tr) ? (tr as Record<string, unknown>)[key] : undefined;
-			if (typeof value === "string") return typeof translated === "string" ? translated : value;
+			if (typeof value === "string") {
+				return toDeviceWord(typeof translated === "string" ? translated : value, currentLocale());
+			}
 			if (typeof value === "function") {
-				return typeof translated === "function" ? translated : value;
+				const fn = (typeof translated === "function" ? translated : value) as (
+					...args: unknown[]
+				) => unknown;
+				// No iPhone a função volta igual (nada muda lá)
+				if (!IS_ANDROID) return fn;
+				return (...args: unknown[]) => {
+					const out = fn(...args);
+					return typeof out === "string" ? toDeviceWord(out, currentLocale()) : out;
+				};
 			}
 			if (isObject(value)) return proxyOf(value, () => translated);
 			return value;
@@ -45,7 +56,7 @@ export const localize = <T extends object>(pt: T, translations: ICopyTranslation
 
 // Um texto solto (fora de um objeto de textos)
 export const pickText = (pt: string, translations: Partial<Record<ILocale, string>>): string =>
-	translations[currentLocale()] ?? pt;
+	toDeviceWord(translations[currentLocale()] ?? pt, currentLocale());
 
 // Separador decimal da língua: inglês usa ponto (5.20 km); as outras, vírgula
 export const decimalMark = (): string => (currentLocale() === "en-US" ? "." : ",");

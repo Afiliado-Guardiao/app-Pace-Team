@@ -4,7 +4,7 @@ import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { FloatingToast, Logo, useEntrance, VideoBackground } from "@/components/pace";
+import { Button, FloatingToast, Logo, useEntrance, VideoBackground } from "@/components/pace";
 import { useTheme } from "@/theme";
 
 import { ProviderButton } from "./components/ProviderButton";
@@ -61,14 +61,16 @@ export const WelcomeScreen: React.FC = () => {
 					{WELCOME_COPY.termsEnd}
 				</Text>
 				<View style={styles.buttons}>
-					<ProviderButton
-						brand="apple"
-						label={WELCOME_COPY.apple}
-						isBusy={welcome.busy === "apple"}
-						isDisabled={welcome.busy !== null && welcome.busy !== "apple"}
-						onPress={welcome.handleApple}
-						styles={styles}
-					/>
+					{welcome.showApple ? (
+						<ProviderButton
+							brand="apple"
+							label={WELCOME_COPY.apple}
+							isBusy={welcome.busy === "apple"}
+							isDisabled={welcome.busy !== null && welcome.busy !== "apple"}
+							onPress={welcome.handleApple}
+							styles={styles}
+						/>
+					) : null}
 					{welcome.showGoogle ? (
 						<ProviderButton
 							brand="google"
@@ -80,15 +82,21 @@ export const WelcomeScreen: React.FC = () => {
 						/>
 					) : null}
 				</View>
-				<Pressable
-					testID="welcome-email"
-					accessibilityRole="button"
-					accessibilityLabel={WELCOME_COPY.email}
-					onPress={welcome.handleEmail}
-					style={styles.emailLink}
-				>
-					<Text style={styles.emailText}>{WELCOME_COPY.email}</Text>
-				</Pressable>
+				{welcome.hasSocial ? (
+					<Pressable
+						testID="welcome-email"
+						accessibilityRole="button"
+						accessibilityLabel={WELCOME_COPY.email}
+						onPress={welcome.handleEmail}
+						style={styles.emailLink}
+					>
+						<Text style={styles.emailText}>{WELCOME_COPY.email}</Text>
+					</Pressable>
+				) : (
+					<Button size="lg" fullWidth onPress={welcome.handleEmail} testID="welcome-email">
+						{WELCOME_COPY.email}
+					</Button>
+				)}
 				{welcome.showCatalogShortcut ? (
 					<Pressable
 						testID="btn-open-catalog"

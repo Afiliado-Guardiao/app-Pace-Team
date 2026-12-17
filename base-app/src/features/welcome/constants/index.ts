@@ -36,9 +36,9 @@ export const WELCOME_TOASTS_PT = {
 		message: "Tente de novo ou use e-mail e senha.",
 	},
 	google: {
-		tone: "info",
-		title: "Login com Google em breve",
-		message: "Use e-mail e senha por enquanto.",
+		tone: "warning",
+		title: "Não deu para entrar com Google",
+		message: "Tente de novo ou use e-mail e senha.",
 	},
 } as const;
 

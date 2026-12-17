@@ -165,23 +165,23 @@ export async function resetPasswordWithCode(params: {
 	await syncAuthState();
 }
 
-// Login social — prontos para uso quando o app integrar os módulos nativos.
-// Apple: quem fez o onboarding está numa conta provisória (anônima) com
-// perfil, Buddy e equipe. A Apple é ligada a ela (mesmo id, nada se perde).
-// Se essa Apple já tem conta (atleta voltando), entra na conta antiga e a
-// equipe do onboarding vai junto (ou o atleta escolhe, se já tinha equipe).
+// Login social (Apple e Google, pelo token do módulo nativo). Quem fez o
+// onboarding está numa conta provisória (anônima) com perfil, Buddy e equipe:
+// a conta social é ligada a ela (mesmo id, nada se perde). Se essa conta já
+// existe (atleta voltando), entra na conta antiga e a equipe do onboarding vai
+// junto (ou o atleta escolhe, se já tinha equipe).
 // Requer "Allow manual linking" ligado no Supabase (Authentication).
-export async function signInWithApple(params: {
-	idToken: string;
-	nonce?: string;
-}): Promise<ITeamHandoff | null> {
+async function signInWithIdProvider(
+	provider: "apple" | "google",
+	params: { idToken: string; nonce?: string },
+): Promise<ITeamHandoff | null> {
 	const {
 		data: { user },
 	} = await supabase.auth.getUser();
 	let handoff: string | null = null;
 	if (user?.is_anonymous === true) {
 		const linked = await supabase.auth.linkIdentity({
-			provider: "apple",
+			provider,
 			token: params.idToken,
 			nonce: params.nonce,
 		});
@@ -192,7 +192,7 @@ export async function signInWithApple(params: {
 		handoff = await startTeamHandoff().catch(() => null);
 	}
 	const { error } = await supabase.auth.signInWithIdToken({
-		provider: "apple",
+		provider,
 		token: params.idToken,
 		nonce: params.nonce,
 	});
@@ -204,13 +204,15 @@ export async function signInWithApple(params: {
 	return result ? { ...result, token } : null;
 }
 
-export async function signInWithGoogle(params: { idToken: string }): Promise<void> {
-	const { error } = await supabase.auth.signInWithIdToken({
-		provider: "google",
-		token: params.idToken,
-	});
-	if (error) throw error;
-	await syncAuthState();
+export function signInWithApple(params: {
+	idToken: string;
+	nonce?: string;
+}): Promise<ITeamHandoff | null> {
+	return signInWithIdProvider("apple", params);
+}
+
+export function signInWithGoogle(params: { idToken: string }): Promise<ITeamHandoff | null> {
+	return signInWithIdProvider("google", params);
 }
 
 // Logout: encerra a sessão e recria uma anônima (para um novo onboarding).

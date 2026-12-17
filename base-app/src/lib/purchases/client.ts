@@ -8,7 +8,12 @@ import Purchases, {
 
 import { i18n } from "@/i18n/config";
 
-import { IS_PURCHASES_ENABLED, PREMIUM_ENTITLEMENT, REVENUECAT_IOS_KEY } from "./config";
+import {
+	IS_LOCKED_WITHOUT_PURCHASES,
+	IS_PURCHASES_ENABLED,
+	PREMIUM_ENTITLEMENT,
+	REVENUECAT_KEY,
+} from "./config";
 import { IPlan, IPurchaseResult, ISubscriptionStatus } from "./types";
 
 // Tudo o que fala com o RevenueCat (StoreKit 2 por baixo). O RevenueCat é a
@@ -20,13 +25,15 @@ const FREE: ISubscriptionStatus = {
 	expiresAt: null,
 	productId: null,
 };
-// Assinatura desligada (sem chave / prévia): o app abre liberado
-const UNLOCKED: ISubscriptionStatus = {
+// Assinatura desligada (sem chave / prévia): o app abre liberado, menos no
+// Android sem a chave da Google Play, onde o Team Pro fica fechado
+const OPEN: ISubscriptionStatus = {
 	isActive: true,
 	willRenew: false,
 	expiresAt: null,
 	productId: null,
 };
+const UNLOCKED = IS_LOCKED_WITHOUT_PURCHASES ? FREE : OPEN;
 
 let configured = false;
 
@@ -53,7 +60,7 @@ const markSynced = (userId: string | null): void => {
 
 export function configurePurchases(): void {
 	if (!IS_PURCHASES_ENABLED || configured) return;
-	Purchases.configure({ apiKey: REVENUECAT_IOS_KEY });
+	Purchases.configure({ apiKey: REVENUECAT_KEY });
 	configured = true;
 }
 
