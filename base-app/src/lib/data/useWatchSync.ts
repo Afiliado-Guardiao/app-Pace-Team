@@ -25,8 +25,9 @@ const refreshAfterImport = (client: QueryClient): void => {
 };
 
 interface IUseWatchSyncReturn {
-	// Busca agora; devolve quantas corridas entraram (null se falhar)
-	syncNow: () => Promise<number | null>;
+	// Busca agora; devolve quantas corridas entraram (null se falhar).
+	// `isUserAsked`: o atleta tocou para buscar
+	syncNow: (isUserAsked?: boolean) => Promise<number | null>;
 }
 
 // Relógio conectado: busca as corridas novas do app Saúde quando o app abre
@@ -35,17 +36,20 @@ export const useWatchSync = (isAuto = false): IUseWatchSyncReturn => {
 	const client = useQueryClient();
 	const isConnected = useWatchStore((s) => s.connectedAt !== null);
 
-	const syncNow = useCallback(async (): Promise<number | null> => {
-		if (IS_PREVIEW || !useWatchStore.getState().connectedAt) return 0;
-		try {
-			const imported = await syncWatchRuns();
-			if (imported > 0) refreshAfterImport(client);
-			return imported;
-		} catch {
-			// Sem internet (ou o servidor fora): tenta de novo na próxima abertura
-			return null;
-		}
-	}, [client]);
+	const syncNow = useCallback(
+		async (isUserAsked = false): Promise<number | null> => {
+			if (IS_PREVIEW || !useWatchStore.getState().connectedAt) return 0;
+			try {
+				const imported = await syncWatchRuns(isUserAsked);
+				if (imported > 0) refreshAfterImport(client);
+				return imported;
+			} catch {
+				// Sem internet (ou o servidor fora): tenta de novo na próxima abertura
+				return null;
+			}
+		},
+		[client],
+	);
 
 	useEffect(() => {
 		if (!isAuto || !isConnected) return;

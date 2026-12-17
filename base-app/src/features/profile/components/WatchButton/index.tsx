@@ -9,10 +9,11 @@ interface IWatchButtonProps {
 	onPress: () => void;
 }
 
-// Relógio e Apple Saúde: só no iPhone (o Android não tem o app Saúde).
-export const WatchButton: React.FC<IWatchButtonProps> = ({ onPress }) =>
-	Platform.OS === "android" ? null : (
-		<Button fullWidth variant="glass" icon="watch" onPress={onPress} testID="profile-open-watch">
-			{PROFILE_COPY.watch}
-		</Button>
-	);
+// Relógio: Apple Saúde no iPhone, Health Connect no Android
+const IS_ANDROID = Platform.OS === "android";
+
+export const WatchButton: React.FC<IWatchButtonProps> = ({ onPress }) => (
+	<Button fullWidth variant="glass" icon="watch" onPress={onPress} testID="profile-open-watch">
+		{IS_ANDROID ? PROFILE_COPY.watchAndroid : PROFILE_COPY.watch}
+	</Button>
+);

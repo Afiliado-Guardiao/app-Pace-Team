@@ -16,6 +16,7 @@ export const PROFILE_PT = {
 	privacy: "Privacidade",
 	settings: "Configurações",
 	watch: "Relógio e Apple Saúde",
+	watchAndroid: "Relógio e Health Connect",
 	edit: "Editar perfil",
 	runs: "Corridas",
 	km: "Km",

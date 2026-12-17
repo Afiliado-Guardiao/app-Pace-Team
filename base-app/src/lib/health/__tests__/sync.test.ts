@@ -9,7 +9,7 @@ jest.mock("@/lib/supabase", () => ({
 	importWatchRun: (run: unknown) => mockImport(run),
 }));
 jest.mock("../native", () => ({
-	fetchRunningWorkouts: (since: Date) => mockFetch(since),
+	fetchRunningWorkouts: (since: Date, canAsk: boolean) => mockFetch(since, canAsk),
 }));
 
 const workout = (uuid: string, meters: number): IHealthWorkout => ({

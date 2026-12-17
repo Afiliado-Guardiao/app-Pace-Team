@@ -51,7 +51,13 @@
 			"package": "com.paceteam.app",
 			"edgeToEdgeEnabled": true,
 			"predictiveBackGestureEnabled": false,
-			"permissions": ["android.permission.ACTIVITY_RECOGNITION"],
+			"permissions": [
+				"android.permission.ACTIVITY_RECOGNITION",
+				"android.permission.health.READ_EXERCISE",
+				"android.permission.health.READ_EXERCISE_ROUTES",
+				"android.permission.health.READ_DISTANCE",
+				"android.permission.health.READ_HEART_RATE"
+			],
 			"blockedPermissions": [
 				"android.permission.ACCESS_BACKGROUND_LOCATION",
 				"android.permission.SYSTEM_ALERT_WINDOW",
@@ -134,11 +140,15 @@
 					"speechRecognitionPermission": "O PACE TEAM transforma a sua voz em texto no próprio iPhone para você conversar com a PACE AI."
 				}
 			],
+			"react-native-health-connect",
 			[
 				"expo-build-properties",
 				{
 					"ios": {
 						"deploymentTarget": "16.4"
+					},
+					"android": {
+						"minSdkVersion": 26
 					}
 				}
 			]

@@ -24,11 +24,11 @@ const importOne = async (run: IWatchRun): Promise<boolean> => {
 	}
 };
 
-const importAll = async (): Promise<number> => {
+const importAll = async (canAsk: boolean): Promise<number> => {
 	const { connectedAt, lastSyncAt, markSynced } = useWatchStore.getState();
 	if (connectedAt === null) return 0;
 	const startedSync = Date.now();
-	const workouts = await fetchRunningWorkouts(syncStart(connectedAt, lastSyncAt));
+	const workouts = await fetchRunningWorkouts(syncStart(connectedAt, lastSyncAt), canAsk);
 	let imported = 0;
 	// Uma por vez: o banco recusa a repetida (mesmo código ou mesmo horário)
 	for (const workout of workouts) {
@@ -40,9 +40,10 @@ const importAll = async (): Promise<number> => {
 };
 
 // Busca as corridas novas do relógio e manda para o PACE TEAM. Devolve
-// quantas entraram. Duas chamadas juntas esperam a mesma busca.
-export const syncWatchRuns = (): Promise<number> => {
-	running ??= importAll().finally(() => {
+// quantas entraram. Duas chamadas juntas esperam a mesma busca. `canAsk`:
+// o atleta tocou para buscar (no Android, pode pedir o percurso da corrida).
+export const syncWatchRuns = (canAsk = false): Promise<number> => {
+	running ??= importAll(canAsk).finally(() => {
 		running = null;
 	});
 	return running;

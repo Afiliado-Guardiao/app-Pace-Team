@@ -1,9 +1,9 @@
-import { IHealthWorkout } from "./types";
+import { IHealthAccess, IHealthWorkout } from "./types";
 
-// Prévia web: o app Saúde só existe no iPhone.
+// Prévia web: não há app de saúde.
 export const isHealthAvailable = (): boolean => false;
 
-export const askHealthAccess = (): Promise<boolean> => Promise.resolve(false);
+export const askHealthAccess = (): Promise<IHealthAccess> => Promise.resolve("missing");
 
-export const fetchRunningWorkouts = (_since: Date): Promise<IHealthWorkout[]> =>
+export const fetchRunningWorkouts = (_since: Date, _canAsk = false): Promise<IHealthWorkout[]> =>
 	Promise.resolve([]);

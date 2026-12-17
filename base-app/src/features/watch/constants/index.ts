@@ -1,6 +1,16 @@
+import { Platform } from "react-native";
+
 import { IFloatingToastData } from "@/components/pace";
 import { localize } from "@/i18n";
 
+import {
+	WATCH_ANDROID_BRANDS_PT,
+	WATCH_ANDROID_BRANDS_TRANSLATIONS,
+	WATCH_ANDROID_PT,
+	WATCH_ANDROID_TOASTS_PT,
+	WATCH_ANDROID_TOASTS_TRANSLATIONS,
+	WATCH_ANDROID_TRANSLATIONS,
+} from "./android";
 import {
 	WATCH_BRANDS_TRANSLATIONS,
 	WATCH_TOASTS_TRANSLATIONS,
@@ -40,7 +50,24 @@ export const WATCH_PT = {
 	minutesAgo: (minutes: string): string => `há ${minutes} min`,
 } as const;
 
-export const WATCH_COPY = localize(WATCH_PT, WATCH_TRANSLATIONS);
+const IS_ANDROID = Platform.OS === "android";
+
+// Android: troca só os textos do Apple Saúde pelos do Health Connect, em cada língua
+const withAndroid = <T extends object>(base: T, extra: object): T => {
+	const out: Record<string, object> = {};
+	for (const [locale, tr] of Object.entries(base)) {
+		const more: unknown = (extra as Record<string, unknown>)[locale];
+		out[locale] = { ...(tr as object), ...(more as object) };
+	}
+	return out as T;
+};
+
+export const WATCH_COPY = IS_ANDROID
+	? localize(
+			{ ...WATCH_PT, ...WATCH_ANDROID_PT },
+			withAndroid(WATCH_TRANSLATIONS, WATCH_ANDROID_TRANSLATIONS),
+		)
+	: localize(WATCH_PT, WATCH_TRANSLATIONS);
 
 export const WATCH_TOASTS_PT = {
 	connected: {
@@ -66,6 +93,12 @@ export const WATCH_TOASTS_PT = {
 
 export const WATCH_TOASTS = localize(WATCH_TOASTS_PT, WATCH_TOASTS_TRANSLATIONS);
 
+// Só no Android: Health Connect ausente e acesso negado
+export const WATCH_ANDROID_TOASTS = localize(
+	WATCH_ANDROID_TOASTS_PT,
+	WATCH_ANDROID_TOASTS_TRANSLATIONS,
+);
+
 export const importedToast = (count: number): IFloatingToastData => ({
 	tone: "success",
 	icon: "watch",
@@ -84,4 +117,6 @@ export const WATCH_BRANDS_PT: readonly { name: string; how: string }[] = [
 	{ name: "Strava", how: "No Strava, ligue o Apple Saúde em Configurações › Aplicativos." },
 ];
 
-export const WATCH_BRANDS = localize(WATCH_BRANDS_PT, WATCH_BRANDS_TRANSLATIONS);
+export const WATCH_BRANDS = IS_ANDROID
+	? localize(WATCH_ANDROID_BRANDS_PT, WATCH_ANDROID_BRANDS_TRANSLATIONS)
+	: localize(WATCH_BRANDS_PT, WATCH_BRANDS_TRANSLATIONS);

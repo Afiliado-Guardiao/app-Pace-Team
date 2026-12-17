@@ -29,3 +29,7 @@ export interface IHealthWorkout {
 	// O relógio marcou como treino indoor (esteira)
 	isIndoor?: boolean;
 }
+
+// Resultado do pedido de acesso: liberou, negou (só o Android conta) ou o
+// app de saúde do celular não está instalado / precisa atualizar
+export type IHealthAccess = "granted" | "denied" | "missing";

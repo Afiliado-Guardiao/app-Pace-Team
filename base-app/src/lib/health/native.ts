@@ -8,7 +8,7 @@ import {
 	WorkoutTypeIdentifier,
 } from "@kingstinct/react-native-healthkit";
 
-import { IHealthWorkout } from "./types";
+import { IHealthAccess, IHealthWorkout } from "./types";
 
 const HEART_RATE = "HKQuantityTypeIdentifierHeartRate";
 const DISTANCE = "HKQuantityTypeIdentifierDistanceWalkingRunning";
@@ -30,9 +30,11 @@ export const isHealthAvailable = (): boolean => {
 
 // Abre a tela da Apple para o corredor liberar as corridas. A Apple não conta
 // se ele negou (privacidade): o app só percebe que não vem nenhuma corrida.
-export const askHealthAccess = async (): Promise<boolean> => {
-	if (!isHealthAvailable()) return false;
-	return requestAuthorization({ toRead: READ });
+export const askHealthAccess = async (): Promise<IHealthAccess> => {
+	if (!isHealthAvailable()) return "missing";
+	// A Apple não conta se negou: segue como liberado (a tela mostra onde conferir)
+	await requestAuthorization({ toRead: READ }).catch(() => false);
+	return "granted";
 };
 
 const avgHrOf = async (w: WorkoutProxyTyped): Promise<number | null> => {
@@ -94,7 +96,11 @@ const toPlain = async (w: WorkoutProxyTyped): Promise<IHealthWorkout> => ({
 });
 
 // Corridas (e só corridas) salvas no app Saúde a partir de `since`
-export const fetchRunningWorkouts = async (since: Date): Promise<IHealthWorkout[]> => {
+// `_canAsk`: só o Android usa (pede o percurso de cada corrida ao atleta)
+export const fetchRunningWorkouts = async (
+	since: Date,
+	_canAsk = false,
+): Promise<IHealthWorkout[]> => {
 	if (!isHealthAvailable()) return [];
 	const workouts = await queryWorkoutSamples({
 		limit: MAX_WORKOUTS,
