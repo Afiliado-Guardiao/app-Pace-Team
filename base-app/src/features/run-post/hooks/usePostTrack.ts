@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { IRunCrew, useLastRunCrew } from "@/lib/data";
-import { useRunStore } from "@/lib/run";
+import { useShareRun } from "@/lib/run";
 import { IS_PREVIEW } from "@/constants/preview";
 
 export interface IPostTrack extends IRunCrew {
@@ -14,7 +14,7 @@ export interface IPostTrack extends IRunCrew {
 // esteira, que mostra o desenho da esteira).
 export const usePostTrack = (): IPostTrack | undefined => {
 	const crew = useLastRunCrew();
-	const last = useRunStore((s) => s.lastResult);
+	const last = useShareRun();
 	const isTreadmill = last?.place === "treadmill";
 	const isProven = Boolean(last?.proofUri);
 

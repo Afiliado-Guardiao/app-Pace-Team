@@ -35,7 +35,9 @@ const createBuddyBubbleStyles = (theme: ITheme, tail: "bottom" | "left", isWide:
 			lineHeight: isWide ? 20 : 18,
 			color: colors.textOnLight,
 		},
-		hidden: { color: "transparent" },
+		// Quase invisível (e não "transparent"): no Android um trecho de texto
+		// com cor transparente herda a cor do texto e aparecia tudo de uma vez
+		hidden: { color: "rgba(0,0,0,0.004)" },
 		cursor: { color: colors.orange[500] },
 		tail: {
 			position: "absolute" as const,

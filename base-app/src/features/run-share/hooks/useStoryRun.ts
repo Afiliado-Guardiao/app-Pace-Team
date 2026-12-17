@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { useShareLook } from "@/lib/buddy";
 import { IRunCrewPin, ITeamView, useLastRunCrew, useMyTeam, useTeamOnline } from "@/lib/data";
 import { MEMBERS, MY_TEAM } from "@/lib/pace";
-import { ROUTE, useRunStore } from "@/lib/run";
+import { ROUTE, useShareRun } from "@/lib/run";
 import { IS_PREVIEW } from "@/constants/preview";
 
 import { IStoryRun, IStoryTeam } from "../components/StoryTemplate";
@@ -63,7 +63,7 @@ const DEMO_AT = [0.92, 0.66, 0.4, 0.16] as const;
 // Story da última corrida: métricas, o percurso de cada um que correu (a
 // mesma turma em todo celular, vinda do servidor) e a equipe atual.
 export const useStoryRun = (): IUseStoryRunReturn => {
-	const lastResult = useRunStore((s) => s.lastResult);
+	const lastResult = useShareRun();
 	const { team } = useMyTeam();
 	const { mates } = useTeamOnline();
 	const together = useLastRunCrew();

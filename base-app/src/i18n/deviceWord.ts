@@ -38,7 +38,13 @@ const RULES: Record<ILocale, readonly IRule[]> = {
 
 export const IS_ANDROID = Platform.OS === "android";
 
+// Frase que fala da Siri (só existe no iPhone): no Android ela sai do texto
+// ("... Pergunte também pela Siri." some; um item só da Siri vira "")
+const SIRI_SENTENCE = /\s*[^.]*\bSiri\b[^.]*\.?/g;
+
 export const toDeviceWord = (text: string, locale: ILocale): string => {
-	if (!IS_ANDROID || !text.includes("iPhone")) return text;
-	return RULES[locale].reduce((acc, [re, to]) => acc.replace(re, to), text);
+	if (!IS_ANDROID) return text;
+	const noSiri = text.includes("Siri") ? text.replace(SIRI_SENTENCE, "").trim() : text;
+	if (!noSiri.includes("iPhone")) return noSiri;
+	return RULES[locale].reduce((acc, [re, to]) => acc.replace(re, to), noSiri);
 };

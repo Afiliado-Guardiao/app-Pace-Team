@@ -2,17 +2,7 @@ import React from "react";
 import { Text, useWindowDimensions, View } from "react-native";
 
 import Animated from "react-native-reanimated";
-import Svg, {
-	Circle,
-	ClipPath,
-	Defs,
-	G,
-	Line,
-	LinearGradient,
-	Path,
-	Rect,
-	Stop,
-} from "react-native-svg";
+import Svg, { Circle, Defs, Line, LinearGradient, Path, Stop } from "react-native-svg";
 
 import { Icon, useSvgId } from "@/components/pace";
 import { useTheme } from "@/theme";
@@ -47,9 +37,18 @@ export const RiseChart: React.FC = () => {
 	const { colors } = styles;
 	const t = useDrawProgress(DRAW_MS, DRAW_DELAY);
 	const trophy = useTrophyGlow(t >= 1);
-	const clip = useSvgId("rise-clip");
 	const fade = useSvgId("rise-fade");
 	const shown = REVEAL.from + (REVEAL.to - REVEAL.from) * t;
+	// A linha aparece da esquerda para a direita: uma caixa que vai abrindo e
+	// corta o resto. É uma View (e não ClipPath do SVG) porque no Android o
+	// recorte do SVG não se redesenha quando muda — a linha ficava escondida
+	const revealBox = {
+		...styles.svg,
+		width: shown * s,
+		height: RISE.h * s,
+		overflow: "hidden" as const,
+	};
+	const box = `0 0 ${String(RISE.w)} ${String(RISE.h)}`;
 
 	return (
 		<View style={styles.root}>
@@ -58,23 +57,17 @@ export const RiseChart: React.FC = () => {
 			<Text style={styles.dayOne}>{C.boostDayOne}</Text>
 			<Text style={styles.monthTwo}>{C.boostMonthTwo}</Text>
 			<Text style={styles.axis}>{C.boostAxis}</Text>
-			<Svg
-				width={RISE.w * s}
-				height={RISE.h * s}
-				viewBox={`0 0 ${String(RISE.w)} ${String(RISE.h)}`}
-				style={styles.svg}
-			>
-				<Defs>
-					<ClipPath id={clip}>
-						<Rect width={shown} height={RISE.h} />
-					</ClipPath>
-					<LinearGradient id={fade} x1="0" y1="0" x2="0" y2="1">
-						<Stop offset="0" stopColor={colors.evolutionArea} stopOpacity={1} />
-						<Stop offset="1" stopColor={colors.evolutionArea} stopOpacity={0} />
-					</LinearGradient>
-				</Defs>
+			<Svg width={RISE.w * s} height={RISE.h * s} viewBox={box} style={styles.svg}>
 				<Line x1={30} y1={BASE_Y} x2={560} y2={BASE_Y} stroke={colors.barTrack} strokeWidth={2} />
-				<G clipPath={`url(#${clip})`}>
+			</Svg>
+			<View style={revealBox} pointerEvents="none">
+				<Svg width={RISE.w * s} height={RISE.h * s} viewBox={box}>
+					<Defs>
+						<LinearGradient id={fade} x1="0" y1="0" x2="0" y2="1">
+							<Stop offset="0" stopColor={colors.evolutionArea} stopOpacity={1} />
+							<Stop offset="1" stopColor={colors.evolutionArea} stopOpacity={0} />
+						</LinearGradient>
+					</Defs>
 					<Path d={WITH_AREA} fill={`url(#${fade})`} />
 					<Path
 						d={WITHOUT_PATH}
@@ -106,7 +99,9 @@ export const RiseChart: React.FC = () => {
 						strokeLinecap="round"
 						fill="none"
 					/>
-				</G>
+				</Svg>
+			</View>
+			<Svg width={RISE.w * s} height={RISE.h * s} viewBox={box} style={styles.svg}>
 				<Circle
 					cx={START.x}
 					cy={START.y}

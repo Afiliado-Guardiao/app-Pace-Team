@@ -7,6 +7,8 @@ import { IProFeatureInfo, IProFeatureKey, PRO_FEATURES } from "../constants";
 
 interface IUseProFeatureScreenReturn {
 	feature: IProFeatureInfo;
+	// Itens da lista (no Android some o que é só do iPhone, como a Siri)
+	bullets: readonly string[];
 	isPro: boolean;
 	// Já dá para abrir o recurso (liberado e pronto no app)
 	canOpen: boolean;
@@ -34,6 +36,7 @@ export const useProFeatureScreen = (): IUseProFeatureScreenReturn => {
 
 	return {
 		feature: PRO_FEATURES[key],
+		bullets: PRO_FEATURES[key].bullets.filter((text) => text !== ""),
 		isPro,
 		canOpen: isPro,
 		open: () => {

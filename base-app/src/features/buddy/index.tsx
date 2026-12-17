@@ -35,9 +35,9 @@ export const BuddyScreen: React.FC = () => {
 				</View>
 			</View>
 			<ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-				<ShortcutGuide />
+				{screen.hasIphoneExtras ? <ShortcutGuide /> : null}
 				<BuddyWardrobe />
-				<AlarmCard />
+				{screen.hasIphoneExtras ? <AlarmCard /> : null}
 			</ScrollView>
 		</View>
 	);

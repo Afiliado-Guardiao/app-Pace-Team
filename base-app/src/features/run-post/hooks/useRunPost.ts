@@ -8,7 +8,7 @@ import { IPostArtLayers } from "@/components/shared/PostArt";
 import { useShareLook } from "@/lib/buddy";
 import { routeShape, toStoredCrew, useMyTeam, usePostActions } from "@/lib/data";
 import { pickFromGallery } from "@/lib/media";
-import { useRunStore } from "@/lib/run";
+import { useShareRun } from "@/lib/run";
 import { useStore } from "@/store";
 import { IS_PREVIEW } from "@/constants/preview";
 import { ROUTES } from "@/constants/routes";
@@ -29,7 +29,7 @@ const IS_WEB = Platform.OS === "web";
 // Postar a foto da corrida: câmera → edição (camadas e legenda) → feed.
 export const useRunPost = () => {
 	const router = useRouter();
-	const lastResult = useRunStore((s) => s.lastResult);
+	const lastResult = useShareRun();
 	const addMyPost = useStore((s) => s.addMyPost);
 	const setHasJustPosted = useStore((s) => s.setHasJustPosted);
 	const { publish: publishMutation } = usePostActions();

@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+
 import { IBuddyAccessoryId } from "@/lib/buddy/constants";
 import { localize } from "@/i18n";
 
@@ -22,7 +24,7 @@ export type ISetupStep =
 	| "pro"
 	| "done";
 
-export const SETUP_STEPS: readonly ISetupStep[] = [
+const ALL_SETUP_STEPS: readonly ISetupStep[] = [
 	"boost",
 	"plan",
 	"profile",
@@ -35,6 +37,11 @@ export const SETUP_STEPS: readonly ISetupStep[] = [
 	"pro",
 	"done",
 ];
+
+// "Me chame quando quiser" (toque duplo atrás, Siri, água pela Siri e
+// relógio) só existe no iPhone: no Android a etapa nem aparece
+export const SETUP_STEPS: readonly ISetupStep[] =
+	Platform.OS === "android" ? ALL_SETUP_STEPS.filter((step) => step !== "call") : ALL_SETUP_STEPS;
 
 // Guarda o progresso no aparelho (fechou o app, volta na mesma etapa)
 export const SETUP_KEYS = {

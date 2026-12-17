@@ -77,7 +77,7 @@ export const ProFeatureScreen: React.FC = () => {
 				</View>
 				<GlassCard>
 					<View style={styles.list}>
-						{feature.bullets.map((text) => (
+						{screen.bullets.map((text) => (
 							<View key={text} style={styles.row}>
 								<Icon name="check" size={18} color={styles.check} />
 								<Text style={styles.bullet}>{text}</Text>

@@ -25,3 +25,4 @@ export { currentFix, requestRunPermission, startTracking, stopTracking } from ".
 export type { ITreadmillKmCheck } from "./treadmill";
 export { checkTreadmillKm, maxTreadmillKm, parseKm, stepsToKm, TREADMILL } from "./treadmill";
 export { useGpsWarmup } from "./useGpsWarmup";
+export { useShareRun } from "./useShareRun";
