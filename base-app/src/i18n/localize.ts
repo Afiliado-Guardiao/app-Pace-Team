@@ -36,8 +36,10 @@ const proxyOf = <T extends object>(pt: T, pick: () => unknown): T =>
 				) => unknown;
 				// No iPhone a função volta igual (nada muda lá)
 				if (!IS_ANDROID) return fn;
-				return (...args: unknown[]) => {
-					const out = fn(...args);
+				// function (não seta): mantém o "this" — listas de textos usam
+				// .map/.filter pelo Proxy e o método precisa saber qual lista é
+				return function (this: unknown, ...args: unknown[]) {
+					const out = Reflect.apply(fn, this, args);
 					return typeof out === "string" ? toDeviceWord(out, currentLocale()) : out;
 				};
 			}
