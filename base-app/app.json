@@ -45,7 +45,7 @@
 		},
 		"android": {
 			"adaptiveIcon": {
-				"foregroundImage": "./assets/brand/app-icon-tile.png",
+				"foregroundImage": "./assets/brand/app-icon-android.png",
 				"backgroundColor": "#171717"
 			},
 			"package": "com.paceteam.app",

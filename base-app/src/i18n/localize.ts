@@ -56,6 +56,41 @@ export const localize = <T extends object>(pt: T, translations: ICopyTranslation
 		return locale === "pt-BR" ? undefined : translations[locale];
 	});
 
+const isPlain = (v: unknown): v is Record<string, unknown> => isObject(v) && !Array.isArray(v);
+
+// Junta textos: o que vier em "extra" troca o da base, nível por nível
+const mergeTexts = (base: unknown, extra: unknown): unknown => {
+	if (!isPlain(base) || !isPlain(extra)) return extra ?? base;
+	const out: Record<string, unknown> = { ...base };
+	for (const [key, value] of Object.entries(extra)) out[key] = mergeTexts(base[key], value);
+	return out;
+};
+
+// Textos que mudam só no Android (ex.: Apple → Google Play), em cada língua
+export interface IAndroidCopy<T> {
+	pt: ITranslation<T>;
+	translations: ICopyTranslations<T>;
+}
+
+// No iPhone volta exatamente o localize de sempre; no Android, os mesmos
+// textos com as trocas de "android" por cima
+export const localizeWithAndroid = <T extends object>(
+	pt: T,
+	translations: ICopyTranslations<T>,
+	android: IAndroidCopy<T>,
+): T => {
+	if (!IS_ANDROID) return localize(pt, translations);
+	const locales = Object.keys(translations) as (keyof ICopyTranslations<T>)[];
+	const merged: ICopyTranslations<T> = {};
+	for (const locale of locales) {
+		merged[locale] = mergeTexts(
+			translations[locale],
+			android.translations[locale],
+		) as ICopyTranslations<T>[typeof locale];
+	}
+	return localize(mergeTexts(pt, android.pt) as T, merged);
+};
+
 // Um texto solto (fora de um objeto de textos)
 export const pickText = (pt: string, translations: Partial<Record<ILocale, string>>): string =>
 	toDeviceWord(translations[currentLocale()] ?? pt, currentLocale());

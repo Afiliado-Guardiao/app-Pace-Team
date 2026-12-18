@@ -1,5 +1,6 @@
-import { localize } from "@/i18n";
+import { localize, localizeWithAndroid } from "@/i18n";
 
+import { SUBSCRIPTION_ANDROID } from "./android";
 import {
 	DELETE_TRANSLATIONS,
 	EDIT_TRANSLATIONS,
@@ -67,7 +68,11 @@ export const SUBSCRIPTION_PT = {
 	error: { tone: "danger", icon: "alert-circle", title: "Não deu certo agora. Tente de novo." },
 } as const;
 
-export const SUBSCRIPTION_COPY = localize(SUBSCRIPTION_PT, SUBSCRIPTION_TRANSLATIONS);
+export const SUBSCRIPTION_COPY = localizeWithAndroid(
+	SUBSCRIPTION_PT,
+	SUBSCRIPTION_TRANSLATIONS,
+	SUBSCRIPTION_ANDROID,
+);
 
 export const EDIT_PT = {
 	title: "Editar perfil",

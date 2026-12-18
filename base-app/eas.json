@@ -24,7 +24,8 @@
 				"EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_HK0n-mAQro9sOUTopAi2-Q_y_2QY9GA",
 				"EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_RMnLoFbaUkLOxXQgmdoorKbApAK",
 				"EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "266468803462-pude8kifj2eien88k8qk375jcmhfg9me.apps.googleusercontent.com",
-				"EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "266468803462-c2ak97bmmrp9gf6et2ntpcjchorck1mc.apps.googleusercontent.com"
+				"EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "266468803462-c2ak97bmmrp9gf6et2ntpcjchorck1mc.apps.googleusercontent.com",
+				"EXPO_PUBLIC_GOOGLE_SIGN_IN": "android"
 			}
 		},
 		"production": {
@@ -34,8 +35,10 @@
 				"EXPO_PUBLIC_SUPABASE_URL": "https://vtupfqsguvrioxeyyyeg.supabase.co",
 				"EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_HK0n-mAQro9sOUTopAi2-Q_y_2QY9GA",
 				"EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_RMnLoFbaUkLOxXQgmdoorKbApAK",
+				"EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_WvGRbHjAyejBdZEEHmURKnMRnDQ",
 				"EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "266468803462-pude8kifj2eien88k8qk375jcmhfg9me.apps.googleusercontent.com",
-				"EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "266468803462-c2ak97bmmrp9gf6et2ntpcjchorck1mc.apps.googleusercontent.com"
+				"EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "266468803462-c2ak97bmmrp9gf6et2ntpcjchorck1mc.apps.googleusercontent.com",
+				"EXPO_PUBLIC_GOOGLE_SIGN_IN": "android"
 			}
 		}
 	},

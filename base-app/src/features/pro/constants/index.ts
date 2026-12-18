@@ -1,5 +1,6 @@
-import { localize } from "@/i18n";
+import { localize, localizeWithAndroid } from "@/i18n";
 
+import { PRO_ANDROID, PRO_TOASTS_ANDROID } from "./android";
 import {
 	PRO_PILLARS_TRANSLATIONS,
 	PRO_STATUS_TRANSLATIONS,
@@ -44,7 +45,7 @@ export const PRO_PT = {
 	doneCta: "Bora!",
 } as const;
 
-export const PRO_COPY = localize(PRO_PT, PRO_TRANSLATIONS);
+export const PRO_COPY = localizeWithAndroid(PRO_PT, PRO_TRANSLATIONS, PRO_ANDROID);
 
 // Cartão de status: o que muda para cada situação do atleta
 export const PRO_STATUS_PT = {
@@ -97,7 +98,11 @@ export const PRO_TOASTS_PT = {
 	error: { tone: "danger", icon: "alert-circle", title: "Não deu certo agora. Tente de novo." },
 } as const;
 
-export const PRO_TOASTS = localize(PRO_TOASTS_PT, PRO_TOASTS_TRANSLATIONS);
+export const PRO_TOASTS = localizeWithAndroid(
+	PRO_TOASTS_PT,
+	PRO_TOASTS_TRANSLATIONS,
+	PRO_TOASTS_ANDROID,
+);
 
 // Os quatro pilares do Team Pro
 export const PRO_PILLARS_PT = [
